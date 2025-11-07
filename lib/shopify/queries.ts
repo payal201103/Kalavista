@@ -1,0 +1,1781 @@
+// Product Queries
+export const GET_PRODUCTS_QUERY = `
+  query getProducts($first: Int!, $after: String, $sortKey: ProductSortKeys, $reverse: Boolean, $query: String) {
+    products(first: $first, after: $after, sortKey: $sortKey, reverse: $reverse, query: $query) {
+      edges {
+        node {
+          id
+          title
+          handle
+          description
+          images(first: 10) {
+            edges {
+              node {
+                id
+                url
+                altText
+                width
+                height
+              }
+            }
+          }
+          variants(first: 250) {
+            edges {
+              node {
+                id
+                title
+                price {
+                  amount
+                  currencyCode
+                }
+                compareAtPrice {
+                  amount
+                  currencyCode
+                }
+                availableForSale
+                quantityAvailable
+                selectedOptions {
+                  name
+                  value
+                }
+                image {
+                  id
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+          }
+          priceRange {
+            minVariantPrice {
+              amount
+              currencyCode
+            }
+            maxVariantPrice {
+              amount
+              currencyCode
+            }
+          }
+          compareAtPriceRange {
+            minVariantPrice {
+              amount
+              currencyCode
+            }
+          }
+          tags
+          vendor
+          productType
+          createdAt
+          updatedAt
+        }
+      }
+      pageInfo {
+        hasNextPage
+        hasPreviousPage
+        startCursor
+        endCursor
+      }
+    }
+  }
+`;
+
+export const GET_PRODUCT_QUERY = `
+  query getProduct($handle: String!) {
+    product(handle: $handle) {
+      id
+      title
+      handle
+      description
+      images(first: 20) {
+        edges {
+          node {
+            id
+            url
+            altText
+            width
+            height
+          }
+        }
+      }
+      variants(first: 250) {
+        edges {
+          node {
+            id
+            title
+            price {
+              amount
+              currencyCode
+            }
+            compareAtPrice {
+              amount
+              currencyCode
+            }
+            availableForSale
+            quantityAvailable
+            selectedOptions {
+              name
+              value
+            }
+            image {
+              id
+              url
+              altText
+              width
+              height
+            }
+          }
+        }
+      }
+      priceRange {
+        minVariantPrice {
+          amount
+          currencyCode
+        }
+        maxVariantPrice {
+          amount
+          currencyCode
+        }
+      }
+      compareAtPriceRange {
+        minVariantPrice {
+          amount
+          currencyCode
+        }
+      }
+      tags
+      vendor
+      productType
+      createdAt
+      updatedAt
+      options {
+        id
+        name
+        values
+      }
+    }
+  }
+`;
+
+export const GET_PRODUCT_RECOMMENDATIONS_QUERY = `
+  query getProductRecommendations($productId: ID!) {
+    productRecommendations(productId: $productId) {
+      id
+      title
+      handle
+      images(first: 1) {
+        edges {
+          node {
+            id
+            url
+            altText
+            width
+            height
+          }
+        }
+      }
+      priceRange {
+        minVariantPrice {
+          amount
+          currencyCode
+        }
+      }
+      compareAtPriceRange {
+        minVariantPrice {
+          amount
+          currencyCode
+        }
+      }
+    }
+  }
+`;
+
+// Collection Queries
+export const GET_COLLECTIONS_QUERY = `
+  query getCollections($first: Int!) {
+    collections(first: $first) {
+      edges {
+        node {
+          id
+          title
+          handle
+          description
+          image {
+            id
+            url
+            altText
+            width
+            height
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const GET_COLLECTION_QUERY = `
+  query getCollection($handle: String!, $first: Int!, $after: String, $sortKey: ProductCollectionSortKeys, $reverse: Boolean, $filters: [ProductFilter!]) {
+    collection(handle: $handle) {
+      id
+      title
+      handle
+      description
+      image {
+        id
+        url
+        altText
+        width
+        height
+      }
+      products(first: $first, after: $after, sortKey: $sortKey, reverse: $reverse, filters: $filters) {
+        edges {
+          node {
+            id
+            title
+            handle
+            images(first: 1) {
+              edges {
+                node {
+                  id
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+            priceRange {
+              minVariantPrice {
+                amount
+                currencyCode
+              }
+            }
+            compareAtPriceRange {
+              minVariantPrice {
+                amount
+                currencyCode
+              }
+            }
+            tags
+            vendor
+            availableForSale
+          }
+        }
+        pageInfo {
+          hasNextPage
+          hasPreviousPage
+          startCursor
+          endCursor
+        }
+      }
+    }
+  }
+`;
+
+export const GET_COLLECTION_PRODUCTS_BY_ID_QUERY = `
+  query getCollectionProducts($first: Int!, $after: String, $sortKey: ProductCollectionSortKeys, $reverse: Boolean, $globalId: ID!) {
+    collection(id: $globalId) {
+      id
+      title
+      handle
+      description
+      image {
+        id
+        url
+        altText
+        width
+        height
+      }
+      products(first: $first, after: $after, sortKey: $sortKey, reverse: $reverse) {
+        edges {
+          node {
+            id
+            title
+            handle
+            description
+            images(first: 10) {
+              edges {
+                node {
+                  id
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+            variants(first: 250) {
+              edges {
+                node {
+                  id
+                  title
+                  price {
+                    amount
+                    currencyCode
+                  }
+                  availableForSale
+                  selectedOptions {
+                    name
+                    value
+                  }
+                  image {
+                    id
+                    url
+                    altText
+                    width
+                    height
+                  }
+                }
+              }
+            }
+            priceRange {
+              minVariantPrice {
+                amount
+                currencyCode
+              }
+              maxVariantPrice {
+                amount
+                currencyCode
+              }
+            }
+            tags
+            vendor
+            productType
+            createdAt
+            updatedAt
+          }
+        }
+        pageInfo {
+          hasNextPage
+          hasPreviousPage
+          startCursor
+          endCursor
+        }
+      }
+    }
+  }
+`;
+
+// Cart Queries
+export const GET_CART_QUERY = `
+  query getCart($cartId: ID!) {
+    cart(id: $cartId) {
+      id
+      lines(first: 100) {
+        edges {
+          node {
+            id
+            quantity
+            merchandise {
+              ... on ProductVariant {
+                id
+                title
+                price {
+                  amount
+                  currencyCode
+                }
+                product {
+                  id
+                  title
+                  handle
+                  images(first: 1) {
+                    edges {
+                      node {
+                        id
+                        url
+                        altText
+                        width
+                        height
+                      }
+                    }
+                  }
+                }
+                selectedOptions {
+                  name
+                  value
+                }
+                image {
+                  id
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+            estimatedCost {
+              totalAmount {
+                amount
+                currencyCode
+              }
+            }
+          }
+        }
+      }
+      estimatedCost {
+        totalAmount {
+          amount
+          currencyCode
+        }
+        subtotalAmount {
+          amount
+          currencyCode
+        }
+        totalTaxAmount {
+          amount
+          currencyCode
+        }
+        totalDutyAmount {
+          amount
+          currencyCode
+        }
+      }
+      checkoutUrl
+      createdAt
+      updatedAt
+    }
+  }
+`;
+
+export const CREATE_CART_MUTATION = `
+  mutation createCart($cartInput: CartInput!) {
+    cartCreate(input: $cartInput) {
+      cart {
+        id
+        lines(first: 100) {
+          edges {
+            node {
+              id
+              quantity
+              merchandise {
+                ... on ProductVariant {
+                  id
+                  title
+                  price {
+                    amount
+                    currencyCode
+                  }
+                  product {
+                    id
+                    title
+                    handle
+                    images(first: 1) {
+                      edges {
+                        node {
+                          id
+                          url
+                          altText
+                          width
+                          height
+                        }
+                      }
+                    }
+                  }
+                  selectedOptions {
+                    name
+                    value
+                  }
+                  image {
+                    id
+                    url
+                    altText
+                    width
+                    height
+                  }
+                }
+              }
+              estimatedCost {
+                totalAmount {
+                  amount
+                  currencyCode
+                }
+              }
+            }
+          }
+        }
+        estimatedCost {
+          totalAmount {
+            amount
+            currencyCode
+          }
+          subtotalAmount {
+            amount
+            currencyCode
+          }
+          totalTaxAmount {
+            amount
+            currencyCode
+          }
+          totalDutyAmount {
+            amount
+            currencyCode
+          }
+        }
+        checkoutUrl
+        createdAt
+        updatedAt
+      }
+      userErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+export const ADD_TO_CART_MUTATION = `
+  mutation addToCart($cartId: ID!, $lines: [CartLineInput!]!) {
+    cartLinesAdd(cartId: $cartId, lines: $lines) {
+      cart {
+        id
+        lines(first: 100) {
+          edges {
+            node {
+              id
+              quantity
+              merchandise {
+                ... on ProductVariant {
+                  id
+                  title
+                  price {
+                    amount
+                    currencyCode
+                  }
+                  product {
+                    id
+                    title
+                    handle
+                    images(first: 1) {
+                      edges {
+                        node {
+                          id
+                          url
+                          altText
+                          width
+                          height
+                        }
+                      }
+                    }
+                  }
+                  selectedOptions {
+                    name
+                    value
+                  }
+                  image {
+                    id
+                    url
+                    altText
+                    width
+                    height
+                  }
+                }
+              }
+              estimatedCost {
+                totalAmount {
+                  amount
+                  currencyCode
+                }
+              }
+            }
+          }
+        }
+        estimatedCost {
+          totalAmount {
+            amount
+            currencyCode
+          }
+          subtotalAmount {
+            amount
+            currencyCode
+          }
+          totalTaxAmount {
+            amount
+            currencyCode
+          }
+          totalDutyAmount {
+            amount
+            currencyCode
+          }
+        }
+        checkoutUrl
+        createdAt
+        updatedAt
+      }
+      userErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+export const UPDATE_CART_MUTATION = `
+  mutation updateCart($cartId: ID!, $lines: [CartLineUpdateInput!]!) {
+    cartLinesUpdate(cartId: $cartId, lines: $lines) {
+      cart {
+        id
+        lines(first: 100) {
+          edges {
+            node {
+              id
+              quantity
+              merchandise {
+                ... on ProductVariant {
+                  id
+                  title
+                  price {
+                    amount
+                    currencyCode
+                  }
+                  product {
+                    id
+                    title
+                    handle
+                    images(first: 1) {
+                      edges {
+                        node {
+                          id
+                          url
+                          altText
+                          width
+                          height
+                        }
+                      }
+                    }
+                  }
+                  selectedOptions {
+                    name
+                    value
+                  }
+                  image {
+                    id
+                    url
+                    altText
+                    width
+                    height
+                  }
+                }
+              }
+              estimatedCost {
+                totalAmount {
+                  amount
+                  currencyCode
+                }
+              }
+            }
+          }
+        }
+        estimatedCost {
+          totalAmount {
+            amount
+            currencyCode
+          }
+          subtotalAmount {
+            amount
+            currencyCode
+          }
+          totalTaxAmount {
+            amount
+            currencyCode
+          }
+          totalDutyAmount {
+            amount
+            currencyCode
+          }
+        }
+        checkoutUrl
+        createdAt
+        updatedAt
+      }
+      userErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+export const REMOVE_FROM_CART_MUTATION = `
+  mutation removeFromCart($cartId: ID!, $lineIds: [ID!]!) {
+    cartLinesRemove(cartId: $cartId, lineIds: $lineIds) {
+      cart {
+        id
+        lines(first: 100) {
+          edges {
+            node {
+              id
+              quantity
+              merchandise {
+                ... on ProductVariant {
+                  id
+                  title
+                  price {
+                    amount
+                    currencyCode
+                  }
+                  product {
+                    id
+                    title
+                    handle
+                    images(first: 1) {
+                      edges {
+                        node {
+                          id
+                          url
+                          altText
+                          width
+                          height
+                        }
+                      }
+                    }
+                  }
+                  selectedOptions {
+                    name
+                    value
+                  }
+                  image {
+                    id
+                    url
+                    altText
+                    width
+                    height
+                  }
+                }
+              }
+              estimatedCost {
+                totalAmount {
+                  amount
+                  currencyCode
+                }
+              }
+            }
+          }
+        }
+        estimatedCost {
+          totalAmount {
+            amount
+            currencyCode
+          }
+          subtotalAmount {
+            amount
+            currencyCode
+          }
+          totalTaxAmount {
+            amount
+            currencyCode
+          }
+          totalDutyAmount {
+            amount
+            currencyCode
+          }
+        }
+        checkoutUrl
+        createdAt
+        updatedAt
+      }
+      userErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+// Customer Queries
+export const CUSTOMER_QUERY = `
+  query getCustomer($customerAccessToken: String!) {
+    customer(customerAccessToken: $customerAccessToken) {
+      id
+      email
+      firstName
+      lastName
+      displayName
+      phone
+      createdAt
+      updatedAt
+      defaultAddress {
+        id
+        firstName
+        lastName
+        company
+        address1
+        address2
+        city
+        province
+        country
+        zip
+        phone
+      }
+      addresses(first: 10) {
+        edges {
+          node {
+            id
+            firstName
+            lastName
+            company
+            address1
+            address2
+            city
+            province
+            country
+            zip
+            phone
+          }
+        }
+      }
+      orders(first: 20) {
+        edges {
+          node {
+            id
+            orderNumber
+            email
+            phone
+            processedAt
+            fulfillmentStatus
+            financialStatus
+            totalPrice {
+              amount
+              currencyCode
+            }
+            subtotalPrice {
+              amount
+              currencyCode
+            }
+            totalTax {
+              amount
+              currencyCode
+            }
+            totalShippingPrice {
+              amount
+              currencyCode
+            }
+            lineItems(first: 250) {
+              edges {
+                node {
+                  title
+                  quantity
+                  variant {
+                    id
+                    title
+                    price {
+                      amount
+                      currencyCode
+                    }
+                    product {
+                      id
+                      title
+                      handle
+                      images(first: 1) {
+                        edges {
+                          node {
+                            id
+                            url
+                            altText
+                            width
+                            height
+                          }
+                        }
+                      }
+                    }
+                    selectedOptions {
+                      name
+                      value
+                    }
+                    image {
+                      id
+                      url
+                      altText
+                      width
+                      height
+                    }
+                  }
+                  originalTotalPrice {
+                    amount
+                    currencyCode
+                  }
+                  discountedTotalPrice {
+                    amount
+                    currencyCode
+                  }
+                }
+              }
+            }
+            shippingAddress {
+              id
+              firstName
+              lastName
+              company
+              address1
+              address2
+              city
+              province
+              country
+              zip
+              phone
+            }
+            billingAddress {
+              id
+              firstName
+              lastName
+              company
+              address1
+              address2
+              city
+              province
+              country
+              zip
+              phone
+            }
+            statusUrl
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const CREATE_CUSTOMER_MUTATION = `
+  mutation createCustomer($input: CustomerCreateInput!) {
+    customerCreate(input: $input) {
+      customer {
+        id
+        email
+        firstName
+        lastName
+        displayName
+      }
+      customerUserErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+export const CREATE_CUSTOMER_ACCESS_TOKEN_MUTATION = `
+  mutation createCustomerAccessToken($input: CustomerAccessTokenCreateInput!) {
+    customerAccessTokenCreate(input: $input) {
+      customerAccessToken {
+        accessToken
+        expiresAt
+      }
+      customerUserErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+export const DELETE_CUSTOMER_ACCESS_TOKEN_MUTATION = `
+  mutation deleteCustomerAccessToken($customerAccessToken: String!) {
+    customerAccessTokenDelete(customerAccessToken: $customerAccessToken) {
+      deletedAccessToken
+      deletedCustomerAccessTokenId
+      userErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+export const CUSTOMER_RECOVER_MUTATION = `
+  mutation customerRecover($email: String!) {
+    customerRecover(email: $email) {
+      customerUserErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+// Order Queries (for customers to view their orders)
+export const GET_ORDER_QUERY = `
+  query getOrder($id: ID!) {
+    node(id: $id) {
+      ... on Order {
+        id
+        name
+        orderNumber
+        email
+        phone
+        processedAt
+        fulfillmentStatus
+        financialStatus
+        cancelledAt
+        cancelReason
+        totalPrice {
+          amount
+          currencyCode
+        }
+        subtotalPrice {
+          amount
+          currencyCode
+        }
+        totalTax {
+          amount
+          currencyCode
+        }
+        totalShippingPrice {
+          amount
+          currencyCode
+        }
+        totalRefunded {
+          amount
+          currencyCode
+        }
+        currencyCode
+        lineItems(first: 250) {
+          edges {
+            node {
+              title
+              quantity
+              variant {
+                id
+                title
+                price {
+                  amount
+                  currencyCode
+                }
+                product {
+                  id
+                  title
+                  handle
+                  images(first: 1) {
+                    edges {
+                      node {
+                        id
+                        url
+                        altText
+                        width
+                        height
+                      }
+                    }
+                  }
+                }
+                selectedOptions {
+                  name
+                  value
+                }
+                image {
+                  id
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+              originalTotalPrice {
+                amount
+                currencyCode
+              }
+              discountedTotalPrice {
+                amount
+                currencyCode
+              }
+            }
+          }
+        }
+        discountApplications(first: 10) {
+          edges {
+            node {
+              allocationMethod
+              targetSelection
+              targetType
+              ... on DiscountCodeApplication {
+                code
+                applicable
+              }
+              ... on AutomaticDiscountApplication {
+                title
+              }
+            }
+          }
+        }
+        shippingAddress {
+          id
+          firstName
+          lastName
+          company
+          address1
+          address2
+          city
+          province
+          country
+          zip
+          phone
+        }
+        billingAddress {
+          id
+          firstName
+          lastName
+          company
+          address1
+          address2
+          city
+          province
+          country
+          zip
+          phone
+        }
+        fulfillments(first: 10) {
+          trackingCompany
+          trackingInfo {
+            number
+            url
+          }
+          trackingUrls
+        }
+        statusUrl
+      }
+    }
+  }
+`;
+
+// Checkout Queries and Mutations
+export const CREATE_CHECKOUT_MUTATION = `
+  mutation checkoutCreate($input: CheckoutCreateInput!) {
+    checkoutCreate(input: $input) {
+      checkout {
+        id
+        webUrl
+        totalTax {
+          amount
+          currencyCode
+        }
+        totalPrice {
+          amount
+          currencyCode
+        }
+        subtotalPrice {
+          amount
+          currencyCode
+        }
+        lineItems(first: 250) {
+          edges {
+            node {
+              id
+              title
+              quantity
+              variant {
+                id
+                title
+                price {
+                  amount
+                  currencyCode
+                }
+                product {
+                  id
+                  title
+                  handle
+                }
+                selectedOptions {
+                  name
+                  value
+                }
+              }
+            }
+          }
+        }
+        shippingAddress {
+          firstName
+          lastName
+          company
+          address1
+          address2
+          city
+          province
+          country
+          zip
+          phone
+        }
+        billingAddress {
+          firstName
+          lastName
+          company
+          address1
+          address2
+          city
+          province
+          country
+          zip
+          phone
+        }
+        availableShippingRates {
+          ready
+          shippingRates {
+            handle
+            title
+            price {
+              amount
+              currencyCode
+            }
+          }
+        }
+        shippingLine {
+          handle
+          title
+          price {
+            amount
+            currencyCode
+          }
+        }
+        appliedGiftCards {
+          id
+          balance {
+            amount
+            currencyCode
+          }
+          amountUsed {
+            amount
+            currencyCode
+          }
+        }
+        discountApplications(first: 10) {
+          edges {
+            node {
+              allocationMethod
+              targetSelection
+              targetType
+              ... on DiscountCodeApplication {
+                code
+                applicable
+              }
+            }
+          }
+        }
+      }
+      checkoutUserErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+export const UPDATE_CHECKOUT_MUTATION = `
+  mutation checkoutLineItemsUpdate($checkoutId: ID!, $lineItems: [CheckoutLineItemUpdateInput!]!) {
+    checkoutLineItemsUpdate(checkoutId: $checkoutId, lineItems: $lineItems) {
+      checkout {
+        id
+        webUrl
+        totalTax {
+          amount
+          currencyCode
+        }
+        totalPrice {
+          amount
+          currencyCode
+        }
+        subtotalPrice {
+          amount
+          currencyCode
+        }
+        lineItems(first: 250) {
+          edges {
+            node {
+              id
+              title
+              quantity
+              variant {
+                id
+                title
+                price {
+                  amount
+                  currencyCode
+                }
+                product {
+                  id
+                  title
+                  handle
+                }
+              }
+            }
+          }
+        }
+      }
+      userErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+export const CHECKOUT_SHIPPING_ADDRESS_UPDATE_MUTATION = `
+  mutation checkoutShippingAddressUpdate($checkoutId: ID!, $shippingAddress: MailingAddressInput!) {
+    checkoutShippingAddressUpdate(checkoutId: $checkoutId, shippingAddress: $shippingAddress) {
+      checkout {
+        id
+        shippingAddress {
+          firstName
+          lastName
+          company
+          address1
+          address2
+          city
+          province
+          country
+          zip
+          phone
+        }
+        availableShippingRates {
+          ready
+          shippingRates {
+            handle
+            title
+            price {
+              amount
+              currencyCode
+            }
+          }
+        }
+      }
+      checkoutUserErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+export const CHECKOUT_SHIPPING_LINE_UPDATE_MUTATION = `
+  mutation checkoutShippingLineUpdate($checkoutId: ID!, $shippingRateHandle: String!) {
+    checkoutShippingLineUpdate(checkoutId: $checkoutId, shippingRateHandle: $shippingRateHandle) {
+      checkout {
+        id
+        totalTax {
+          amount
+          currencyCode
+        }
+        totalPrice {
+          amount
+          currencyCode
+        }
+        subtotalPrice {
+          amount
+          currencyCode
+        }
+        shippingLine {
+          handle
+          title
+          price {
+            amount
+            currencyCode
+          }
+        }
+      }
+      checkoutUserErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+export const CHECKOUT_DISCOUNT_CODE_APPLY_MUTATION = `
+  mutation checkoutDiscountCodeApply($discountCode: String!, $checkoutId: ID!) {
+    checkoutDiscountCodeApply(discountCode: $discountCode, checkoutId: $checkoutId) {
+      checkout {
+        id
+        totalTax {
+          amount
+          currencyCode
+        }
+        totalPrice {
+          amount
+          currencyCode
+        }
+        subtotalPrice {
+          amount
+          currencyCode
+        }
+        discountApplications(first: 10) {
+          edges {
+            node {
+              allocationMethod
+              targetSelection
+              targetType
+              ... on DiscountCodeApplication {
+                code
+                applicable
+              }
+            }
+          }
+        }
+      }
+      checkoutUserErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+export const CHECKOUT_DISCOUNT_CODE_REMOVE_MUTATION = `
+  mutation checkoutDiscountCodeRemove($checkoutId: ID!) {
+    checkoutDiscountCodeRemove(checkoutId: $checkoutId) {
+      checkout {
+        id
+        totalTax {
+          amount
+          currencyCode
+        }
+        totalPrice {
+          amount
+          currencyCode
+        }
+        subtotalPrice {
+          amount
+          currencyCode
+        }
+        discountApplications(first: 10) {
+          edges {
+            node {
+              allocationMethod
+              targetSelection
+              targetType
+              ... on DiscountCodeApplication {
+                code
+                applicable
+              }
+            }
+          }
+        }
+      }
+      checkoutUserErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+export const GET_CHECKOUT_QUERY = `
+  query getCheckout($id: ID!) {
+    node(id: $id) {
+      ... on Checkout {
+        id
+        webUrl
+        ready
+        requiresShipping
+        totalTax {
+          amount
+          currencyCode
+        }
+        totalPrice {
+          amount
+          currencyCode
+        }
+        subtotalPrice {
+          amount
+          currencyCode
+        }
+        lineItems(first: 250) {
+          edges {
+            node {
+              id
+              title
+              quantity
+              variant {
+                id
+                title
+                price {
+                  amount
+                  currencyCode
+                }
+                product {
+                  id
+                  title
+                  handle
+                  images(first: 1) {
+                    edges {
+                      node {
+                        id
+                        url
+                        altText
+                        width
+                        height
+                      }
+                    }
+                  }
+                }
+                selectedOptions {
+                  name
+                  value
+                }
+                image {
+                  id
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+          }
+        }
+        shippingAddress {
+          firstName
+          lastName
+          company
+          address1
+          address2
+          city
+          province
+          country
+          zip
+          phone
+        }
+        billingAddress {
+          firstName
+          lastName
+          company
+          address1
+          address2
+          city
+          province
+          country
+          zip
+          phone
+        }
+        availableShippingRates {
+          ready
+          shippingRates {
+            handle
+            title
+            price {
+              amount
+              currencyCode
+            }
+          }
+        }
+        shippingLine {
+          handle
+          title
+          price {
+            amount
+            currencyCode
+          }
+        }
+        appliedGiftCards {
+          id
+          balance {
+            amount
+            currencyCode
+          }
+          amountUsed {
+            amount
+            currencyCode
+          }
+        }
+        discountApplications(first: 10) {
+          edges {
+            node {
+              allocationMethod
+              targetSelection
+              targetType
+              ... on DiscountCodeApplication {
+                code
+                applicable
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const GET_MENU_QUERY = `
+  query getMenu($handle: String!) {
+    menu(handle: $handle) {
+      id
+      title
+      handle
+      items {
+        id
+        title
+        type
+        url
+        items {
+          id
+          title
+          type
+          url
+        }
+      }
+    }
+  }
+`;
+
+export const GET_MENUS_QUERY = `
+  query getMenus($first: Int!) {
+    menus(first: $first) {
+      edges {
+        node {
+          id
+          title
+          handle
+          items {
+            id
+            title
+            type
+            url
+            items {
+              id
+              title
+              type
+              url
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+// Discount Queries
+export const GET_DISCOUNT_CODE_QUERY = `
+  query GetDiscountCode($code: String!) {
+    discountCodeNodes(first: 1, query: $code) {
+      nodes {
+        id
+        codeDiscount {
+          ... on DiscountCodeBasic {
+            status
+            title
+            startsAt
+            endsAt
+            summary
+          }
+          ... on DiscountCodeBxgy {
+            status
+            title
+            startsAt
+            endsAt
+            summary
+          }
+          ... on DiscountCodeFreeShipping {
+            status
+            title
+            startsAt
+            endsAt
+            summary
+          }
+        }
+      }
+    }
+  }
+`;
+
+// Order Creation Mutation (Admin API) - Updated structure
+export const CREATE_ORDER_MUTATION = `
+  mutation orderCreate($order: OrderCreateOrderInput!) {
+    orderCreate(order: $order) {
+      userErrors {
+        field
+        message
+      }
+      order {
+        id
+        name
+        email
+        phone
+        createdAt
+        updatedAt
+        displayFinancialStatus
+        displayFulfillmentStatus
+        tags
+        note
+        currencyCode
+        totalPriceSet {
+          shopMoney {
+            amount
+            currencyCode
+          }
+        }
+        totalTaxSet {
+          shopMoney {
+            amount
+            currencyCode
+          }
+        }
+        totalDiscountsSet {
+          shopMoney {
+            amount
+            currencyCode
+          }
+        }
+        customer {
+          id
+          defaultEmailAddress {
+            emailAddress
+          }
+          firstName
+          lastName
+        }
+        shippingAddress {
+          firstName
+          lastName
+          address1
+          address2
+          city
+          provinceCode
+          countryCodeV2
+          zip
+          phone
+          company
+        }
+        billingAddress {
+          firstName
+          lastName
+          address1
+          address2
+          city
+          provinceCode
+          countryCodeV2
+          zip
+          phone
+          company
+        }
+        lineItems(first: 250) {
+          nodes {
+            id
+            title
+            quantity
+            variant {
+              id
+              title
+              sku
+              price
+            }
+            originalUnitPriceSet {
+              shopMoney {
+                amount
+                currencyCode
+              }
+            }
+          }
+        }
+        discountCodes
+        discountApplications(first: 5) {
+          nodes {
+            value {
+              ... on MoneyV2 {
+                amount
+                currencyCode
+              }
+              ... on PricingPercentageValue {
+                percentage
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
