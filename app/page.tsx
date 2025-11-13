@@ -5,11 +5,13 @@ import { getFeaturedProducts, formatPrice, getProductImage } from '@/lib/shopify
 import { getCollections } from '@/lib/shopify/collections';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import HeroSection from '@/components/landing/HeroSection';
+import AboutUs from '@/components/landing/AboutUs';
 
 async function FeaturedProducts() {
   try {
     const { products } = await getFeaturedProducts(8);
-    
+
     if (products.length === 0) {
       return null;
     }
@@ -30,7 +32,7 @@ async function FeaturedProducts() {
                 product.priceRange.minVariantPrice.amount,
                 product.priceRange.minVariantPrice.currencyCode
               );
-              
+
               return (
                 <Link key={product.id} href={`/products/${product.handle}`}>
                   <Card className="overflow-hidden hover:shadow-lg transition-shadow">
@@ -70,7 +72,7 @@ async function FeaturedProducts() {
 async function FeaturedCollections() {
   try {
     const collections = await getCollections(6);
-    
+
     if (collections.length === 0) {
       return null;
     }
@@ -87,7 +89,7 @@ async function FeaturedCollections() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {collections.map((collection) => {
               const image = collection.image;
-              
+
               return (
                 <Link key={collection.id} href={`/collections/${collection.handle}`}>
                   <Card className="overflow-hidden hover:shadow-lg transition-shadow">
@@ -131,22 +133,9 @@ async function FeaturedCollections() {
 export default function HomePage() {
   return (
     <>
-      {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-r from-primary/10 to-primary/5">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Welcome to Our Store</h1>
-          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Discover amazing products with exceptional quality and service.
-          </p>
-          <div className="flex gap-4 justify-center">
-            <Button asChild size="lg">
-              <Link href="/products">Shop Now</Link>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link href="/collections">Browse Collections</Link>
-            </Button>
-          </div>
-        </div>
+      <section>
+        <HeroSection />
+        <AboutUs />
       </section>
 
       {/* Featured Products */}

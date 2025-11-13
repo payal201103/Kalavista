@@ -5,6 +5,7 @@ import { Inter } from 'next/font/google';
 import Link from 'next/link';
 import { Toaster } from 'sonner';
 import Navbar from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -27,46 +28,7 @@ export default function RootLayout({
           <main className="min-h-screen">
             {children}
           </main>
-          <footer className="border-t mt-12">
-            <div className="container mx-auto px-4 py-8">
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div>
-                  <h3 className="font-semibold mb-4">Shop</h3>
-                  <ul className="space-y-2 text-sm">
-                    <li><Link href="/products">All Products</Link></li>
-                    <li><Link href="/collections">Collections</Link></li>
-                    <li><Link href="/search">Search</Link></li>
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="font-semibold mb-4">Customer</h3>
-                  <ul className="space-y-2 text-sm">
-                    <li><Link href="/login">Login</Link></li>
-                    <li><Link href="/register">Register</Link></li>
-                    <li><Link href="/profile">Profile</Link></li>
-                    <li><Link href="/orders">Orders</Link></li>
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="font-semibold mb-4">Support</h3>
-                  <ul className="space-y-2 text-sm">
-                    <li><Link href="/help-center">Help Center</Link></li>
-                    <li><Link href="/support">Contact Support</Link></li>
-                    <li><Link href="/shipping-info">Shipping Info</Link></li>
-                    <li><Link href="/returns-exchanges">Returns</Link></li>
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="font-semibold mb-4">Legal</h3>
-                  <ul className="space-y-2 text-sm">
-                    <li><Link href="/terms-of-service">Terms</Link></li>
-                    <li><Link href="/privacy-policy">Privacy</Link></li>
-                    <li><Link href="/cookie-policy">Cookies</Link></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </footer>
+          <Footer />
           <Toaster />
         </CartDrawerProvider>
       </body>
