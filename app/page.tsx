@@ -9,6 +9,9 @@ import HeroSection from '@/components/landing/HeroSection';
 import AboutUs from '@/components/landing/AboutUs';
 import FeaturedCollections from '@/components/collection/FeaturedCollections';
 import WhoToWork from '@/components/landing/WhoToWork';
+import WhyShopWithUs from '@/components/landing/WhyShopWithUs';
+import CustomerReviews from '@/components/landing/CustomerReviews';
+import FaqSection from '@/components/landing/FaqSection';
 
 async function FeaturedProducts() {
   try {
@@ -100,6 +103,9 @@ export default function HomePage() {
       </Suspense>
       <section>
         <WhoToWork />
+        <WhyShopWithUs />
+        <CustomerReviews />
+        <FaqSection />
       </section>
     </>
   );

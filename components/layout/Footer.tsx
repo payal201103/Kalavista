@@ -3,7 +3,7 @@ import { Facebook, Linkedin, Youtube, Instagram } from 'lucide-react';
 export default function Footer() {
     return (
         <footer className="bg-[#323232] text-white py-12 px-6">
-            <div className="mx-20">
+            <div className="lg:mx-20">
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-8">
                     {/* Brand Section */}
                     <div>
