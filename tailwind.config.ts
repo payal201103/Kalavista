@@ -17,6 +17,14 @@ const config: Config = {
       },
     },
     extend: {
+      fontFamily: {
+        // use CSS variables set by next/font in layout and mirrored in globals.css
+        barlow: ['var(--font-barlow)'],
+        bangers: ['var(--font-bangers)'],
+        comicNeue: ['var(--font-comic-neue)'],
+        // set default sans to barlow for utility classes that use 'font-sans'
+        sans: ['var(--font-barlow)'],
+      },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',

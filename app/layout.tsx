@@ -22,7 +22,7 @@ const barlow = Barlow({
 const comicNeue = Comic_Neue({
   subsets: ['latin'],
   weight: ['400', '700'],
-  variable: '--font-comicNeue',
+  variable: '--font-comic-neue',
 });
 
 const bangers = Bangers({
