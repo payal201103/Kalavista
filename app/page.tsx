@@ -8,6 +8,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import HeroSection from '@/components/landing/HeroSection';
 import AboutUs from '@/components/landing/AboutUs';
 import FeaturedCollections from '@/components/collection/FeaturedCollections';
+import WhoToWork from '@/components/landing/WhoToWork';
 
 async function FeaturedProducts() {
   try {
@@ -97,6 +98,9 @@ export default function HomePage() {
       <Suspense fallback={null}>
         <FeaturedCollections />
       </Suspense>
+      <section>
+        <WhoToWork />
+      </section>
     </>
   );
 }
