@@ -46,7 +46,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${barlow.variable} ${comicNeue.variable} ${bangers.variable} font-sans bg-[#fef9f4]`}
+        className={`${inter.variable} ${barlow.variable} ${comicNeue.variable} ${bangers.variable} font-sans`}
       >
         <CartDrawerProvider>
           <Navbar />
