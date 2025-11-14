@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef } from "react";
 import { getCollections } from "@/lib/shopify/collections";
 import Link from "next/link";
-import { Card } from "../ui/card";
+import { Card, CardContent } from "../ui/card";
 import Image from "next/image";
 import { Button } from "../ui/button";
-import { ChevronsLeft, ChevronsRight } from "lucide-react";
+import { ArrowRight, ChevronsLeft, ChevronsRight } from "lucide-react";
+import { useEffect, useState } from "react";
 
 interface Collection {
     id: string;
@@ -14,92 +14,142 @@ interface Collection {
     title: string;
     image?: {
         url: string;
-        altText?: string | null;
-    } | null;
+        altText?: string;
+    };
 }
 
-export default async function FeaturedCollections() {
-    const collections: Collection[] = await getCollections(6);
-    if (!collections || collections.length === 0) return null;
+export default function FeaturedCollections() {
+    const [collections, setCollections] = useState<Collection[]>([]);
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const [itemsPerView, setItemsPerView] = useState(4);
 
-    return <ClientCarousel collections={collections} />;
-}
+    useEffect(() => {
+        // Fetch collections
+        const fetchCollections = async () => {
+            try {
+                const data = await getCollections(6);
+                setCollections(data);
+            } catch (error) {
+                console.error('Error loading collections:', error);
+            }
+        };
+        fetchCollections();
 
-function ClientCarousel({ collections }: { collections: Collection[] }) {
-    const scrollRef = useRef<HTMLDivElement | null>(null);
+        // Handle responsive items per view
+        const handleResize = () => {
+            if (window.innerWidth < 640) {
+                setItemsPerView(1);
+            } else if (window.innerWidth < 1024) {
+                setItemsPerView(2);
+            } else {
+                setItemsPerView(4);
+            }
+        };
 
-    const scroll = (direction: "left" | "right") => {
-        const container = scrollRef.current;
-        if (!container) return;
+        handleResize();
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
 
-        const scrollAmount = container.offsetWidth / 1.2;
-        container.scrollBy({
-            left: direction === "left" ? -scrollAmount : scrollAmount,
-            behavior: "smooth",
-        });
+    const maxIndex = Math.max(0, collections.length - itemsPerView);
+
+    const handlePrevious = () => {
+        setCurrentIndex((prev) => Math.max(0, prev - 1));
     };
 
+    const handleNext = () => {
+        setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
+    };
+
+    if (collections.length === 0) {
+        return null;
+    }
+
+    const progressPercentage = maxIndex > 0 ? (currentIndex / maxIndex) * 100 : 0;
+
     return (
-        <section className="py-16 ">
+        <section className="py-16">
             <div className="lg:mx-20 px-4">
-                <div className="text-center mb-10">
+                <div className="text-center">
                     <h2 className="text-4xl md:text-9xl font-bold text-[#B50141]/10">
                         Collection List
                     </h2>
                 </div>
 
-                <div className="relative">
-                    {/* Carousel */}
-                    <div
-                        ref={scrollRef}
-                        className="flex overflow-x-auto space-x-6 scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+                <div className="relative overflow-hidden">
+                    <div 
+                        className="flex gap-6"
+                        style={{ 
+                            transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)`,
+                        }}
                     >
-                        {collections.map((collection) => (
-                            <Link
-                                key={collection.id}
-                                href={`/collections/${collection.handle}`}
-                                className="flex-shrink-0 w-[80%] sm:w-[45%] md:w-[30%] lg:w-[23%]"
-                            >
-                                <Card className="overflow-hidden rounded-3xl border-0 shadow-2xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
-                                    {collection.image && (
-                                        <div className="relative aspect-[3/4]">
-                                            <Image
-                                                src={collection.image.url}
-                                                alt={collection.image.altText || collection.title}
-                                                fill
-                                                className="object-cover"
-                                            />
-                                            <div className="absolute bottom-4 left-4">
-                                                <div className="text-white px-4 py-1 rounded-md flex items-center gap-2 text-sm font-medium uppercase">
-                                                    <span>Shop Now</span>
-                                                    <span className="text-">→</span>
+                        {collections.map((collection) => {
+                            const image = collection.image;
+
+                            return (
+                                <div 
+                                    key={collection.id}
+                                    className="flex-shrink-0"
+                                    style={{ width: `calc(${100 / itemsPerView}% - ${(itemsPerView - 1) * 24 / itemsPerView}px)` }}
+                                >
+                                    <Link href={`/collections/${collection.handle}`}>
+                                        <Card className="overflow-hidden rounded-3xl border-0 shadow-2xl hover:shadow-2xl transition-all duration-300">
+                                            {image && (
+                                                <div className="relative aspect-[3/4]">
+                                                    <Image
+                                                        src={image.url}
+                                                        alt={image.altText || collection.title}
+                                                        fill
+                                                        className="object-cover"
+                                                    />
+                                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+
+                                                    {/* Shop Now Badge */}
+                                                    <div className="absolute bottom-4 left-4">
+                                                        <div className="text-white px-4 py-1 rounded-md flex items-center gap-2 text-sm font-bold uppercase">
+                                                            <span>Shop Now</span>
+                                                            <span className="text-xs">
+                                                                <ArrowRight className="w-4 h-4" />
+                                                            </span>
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        </div>
-                                    )}
-                                </Card>
-                            </Link>
-                        ))}
+                                            )}
+                                        </Card>
+                                    </Link>
+                                </div>
+                            );
+                        })}
                     </div>
 
-                    {/* Navigation Buttons */}
-                    <div className="absolute top-1/2 -translate-y-1/2 flex items-center justify-between w-full px-2 pointer-events-none">
-                        <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => scroll("left")}
-                            className="bg-[#D3D3D3]/70 hover:bg-white rounded-full h-10 w-10 transition-all pointer-events-auto"
-                        >
-                            <ChevronsLeft className="h-5 w-5 text-gray-700" />
-                        </Button>
-                        <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => scroll("right")}
-                            className="bg-[#D3D3D3]/70 hover:bg-white rounded-full h-10 w-10 transition-all pointer-events-auto"
-                        >
-                            <ChevronsRight className="h-5 w-5 text-gray-700" />
-                        </Button>
+                    {/* Carousel Navigation Bar */}
+                    <div className="mt-8 flex items-center justify-between">
+                        <div className="h-1 w-96 bg-[#D3D3D3] rounded-lg relative overflow-hidden shadow-lg">
+                            <div 
+                                className="h-full bg-[#B50141] transition-all duration-300 rounded-lg"
+                                style={{ width: `${progressPercentage}%` }}
+                            />
+                        </div>
+                        <div className="flex space-x-4">
+                            <Button
+                                variant="ghost"
+                                size="icon"
+                                className="bg-[#D3D3D3] hover:bg-white rounded-full h-8 w-8 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                onClick={handlePrevious}
+                                disabled={currentIndex === 0}
+                            >
+                                <ChevronsLeft className="h-5 w-5 text-gray-700" />
+                            </Button>
+                            <Button
+                                variant="ghost"
+                                size="icon"
+                                className="bg-[#D3D3D3] hover:bg-white rounded-full h-8 w-8 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                onClick={handleNext}
+                                disabled={currentIndex >= maxIndex}
+                            >
+                                <ChevronsRight className="h-5 w-5 text-gray-700" />
+                            </Button>
+                        </div>
                     </div>
                 </div>
             </div>
