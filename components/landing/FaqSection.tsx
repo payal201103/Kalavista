@@ -9,6 +9,14 @@ export default function FaqSection() {
             answer: "You can return any item within 30 days of purchase."
         },
         {
+            question: "What is your return policy?",
+            answer: "You can return any item within 30 days of purchase."
+        },
+        {
+            question: "What is your return policy?",
+            answer: "You can return any item within 30 days of purchase."
+        },
+        {
             question: "Do you offer international shipping?",
             answer: "Yes, we ship to most countries worldwide."
         },
@@ -19,8 +27,8 @@ export default function FaqSection() {
     ];
 
     return (
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 
-                        flex flex-col lg:flex-row gap-10 lg:gap-20">
+        <div className="container mx-auto px-4 sm:px-6 border mb-12 rounded-xl lg:px-8 py-12 
+                        flex flex-col items-center justify-center lg:flex-row gap-10 lg:gap-20">
 
             {/* Left Text */}
             <div className="lg:w-1/2">
