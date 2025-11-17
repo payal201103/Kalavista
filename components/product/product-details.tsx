@@ -13,6 +13,7 @@ import { formatPrice, isProductOnSale, getVariantByOptions } from '@/lib/shopify
 import { CartManager } from '@/lib/shopify/cart';
 import { useCartDrawer } from '@/contexts/cart-drawer-context';
 import { useGlobalCartEvents } from '@/lib/global-cart-events';
+import BuyNowButton from '../BuyNowButton';
 
 interface ProductDetailsProps {
   product: ShopifyProduct;
@@ -33,7 +34,6 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
-
   const cartManager = CartManager.getInstance();
   const { openDrawer } = useCartDrawer();
   const { notifyItemAdded } = useGlobalCartEvents();
@@ -155,11 +155,10 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
               <button
                 key={image.id}
                 onClick={() => setSelectedImageIndex(index)}
-                className={`relative aspect-square overflow-hidden rounded-md border-2 transition-colors ${
-                  selectedImageIndex === index
-                    ? 'border-primary'
-                    : 'border-transparent hover:border-gray-300'
-                }`}
+                className={`relative aspect-square overflow-hidden rounded-md border-2 transition-colors ${selectedImageIndex === index
+                  ? 'border-primary'
+                  : 'border-transparent hover:border-gray-300'
+                  }`}
               >
                 <Image
                   src={image.url}
@@ -177,20 +176,20 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
       {/* Product Info */}
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-bold mb-2">{product.title}</h1>
+          <h1 className="text-5xl font-normal font-bangers text-[#323232] mb-2">{product.title}</h1>
           {product.vendor && (
             <p className="text-muted-foreground mb-4">by {product.vendor}</p>
           )}
-          
+
           <div className="flex items-center space-x-4 mb-4">
-            <span className="text-2xl font-bold">
+            <span className="text-2xl text-[#626262] font-bold">
               {formatPrice(
                 selectedVariant?.price.amount || product.priceRange.minVariantPrice.amount,
                 selectedVariant?.price.currencyCode || product.priceRange.minVariantPrice.currencyCode
               )}
             </span>
             {onSale && selectedVariant?.compareAtPrice && (
-              <span className="text-lg text-muted-foreground line-through">
+              <span className="text-lg text-[#6262624D]/50 line-through">
                 {formatPrice(
                   selectedVariant.compareAtPrice.amount,
                   selectedVariant.compareAtPrice.currencyCode
@@ -230,9 +229,8 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                     size="sm"
                     disabled={!isAvailable}
                     onClick={() => handleOptionChange(optionName, value)}
-                    className={`${
-                      !isAvailable ? 'opacity-50 cursor-not-allowed' : ''
-                    }`}
+                    className={`${!isAvailable ? 'opacity-50 cursor-not-allowed' : ''
+                      }`}
                   >
                     {value}
                   </Button>
@@ -244,49 +242,91 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
 
         {/* Quantity Selector */}
         <div className="space-y-2">
-          <label className="text-sm font-medium">Quantity</label>
-          <div className="flex items-center space-x-2">
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={() => handleQuantityChange(-1)}
-              disabled={quantity <= 1}
-            >
-              <Minus className="h-4 w-4" />
-            </Button>
-            <span className="w-12 text-center font-medium">{quantity}</span>
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={() => handleQuantityChange(1)}
-              disabled={quantity >= (selectedVariant?.quantityAvailable || 99)}
-            >
-              <Plus className="h-4 w-4" />
-            </Button>
+          <label className="text-sm font-medium">Quantity:</label>
+
+          <div className="flex items-center justify-between h-12 w-full">
+
+            {/* Quantity Box */}
+            <div className="flex items-center bg-[#323232] text-white rounded-full px-4 h-12 gap-3">
+
+              {/* Minus Button */}
+              <Button
+                variant="ghost"
+                size="icon"
+                className="rounded-full hover:bg-white/20 text-white h-10 w-10"
+                onClick={() => handleQuantityChange(-1)}
+                disabled={quantity <= 1}
+              >
+                <Minus className="h-5 w-5" />
+              </Button>
+
+              {/* Quantity Number */}
+              <span className="w-10 text-center font-semibold text-lg">
+                {quantity}
+              </span>
+
+              {/* Plus Button */}
+              <Button
+                variant="ghost"
+                size="icon"
+                className="rounded-full hover:bg-white/20 text-white h-10 w-10"
+                onClick={() => handleQuantityChange(1)}
+                disabled={quantity >= (selectedVariant?.quantityAvailable || 99)}
+              >
+                <Plus className="h-5 w-5" />
+              </Button>
+            </div>
+
+            {/* Wishlist + Share Buttons */}
+            <div className="flex items-center gap-3">
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={handleWishlist}
+                className="rounded-full h-12 w-12"
+              >
+                <Heart
+                  className={`h-5 w-5 ${isWishlisted ? "fill-red-500 text-red-500" : ""
+                    }`}
+                />
+              </Button>
+
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={handleShare}
+                className="rounded-full h-12 w-12"
+              >
+                <Share2 className="h-5 w-5" />
+              </Button>
+            </div>
+
           </div>
         </div>
 
-        {/* Add to Cart */}
-        <div className="flex gap-3">
+        {/* Add to Cart + Buy Now */}
+        <div className="flex gap-3 w-full">
+          {/* Add to Cart */}
           <Button
             onClick={handleAddToCart}
             disabled={!selectedVariant?.availableForSale || isAddingToCart}
-            className="flex-1"
-            size="lg"
+            className="bg-[#323232] rounded-full hover:bg-[#323232]/90 text-white flex-1 h-12"
           >
             <ShoppingCart className="mr-2 h-4 w-4" />
-            {isAddingToCart ? 'Adding...' : 'Add to Cart'}
+            {isAddingToCart ? "Adding..." : "Add to Cart"}
           </Button>
-          <Button variant="outline" size="lg" onClick={handleWishlist}>
-            <Heart className={`h-4 w-4 ${isWishlisted ? 'fill-red-500 text-red-500' : ''}`} />
-          </Button>
-          <Button variant="outline" size="lg" onClick={handleShare}>
-            <Share2 className="h-4 w-4" />
-          </Button>
+
+          {/* Buy Now */}
+          <BuyNowButton
+            variantId={selectedVariant?.id || null}
+            productId={product.id}
+            quantity={quantity}
+            isCustomTailored={false}
+          />
         </div>
 
         {/* Product Features */}
-        <div className="grid grid-cols-3 gap-4 py-6 border-y">
+        {/* <div className="grid grid-cols-3 gap-4 py-6 border-y">
           <div className="text-center">
             <Truck className="h-6 w-6 mx-auto mb-2 text-muted-foreground" />
             <p className="text-sm font-medium">Free Shipping</p>
@@ -302,7 +342,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
             <p className="text-sm font-medium">Warranty</p>
             <p className="text-xs text-muted-foreground">1-year guarantee</p>
           </div>
-        </div>
+        </div> */}
 
         {/* Product Tabs */}
         <Tabs defaultValue="description" className="w-full">

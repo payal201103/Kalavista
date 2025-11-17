@@ -89,7 +89,7 @@ export default function Navbar() {
                                 <a href="/" className="hover:text-gray-400 transition-colors py-2">
                                     Home
                                 </a>
-                                <a href="/products" className="hover:text-gray-400 transition-colors py-2">
+                                <a href="/shop" className="hover:text-gray-400 transition-colors py-2">
                                     Shop
                                 </a>
                                 <a href="/collections" className="hover:text-gray-400 transition-colors py-2">
