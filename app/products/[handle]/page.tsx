@@ -106,18 +106,40 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <Suspense fallback={<div className="animate-pulse rounded-md bg-muted w-full h-[500px]" />}>
-        <ProductDetailsWrapper handle={handle} />
-      </Suspense>
-
-      {productId && (
-        <div className="mt-16">
-          <Suspense fallback={null}>
-            <ProductRecommendationsWrapper productId={productId} />
-          </Suspense>
+    <>
+      {/* Banner */}
+      <div className="w-full">
+        <div className="relative w-full h-[200px] sm:h-[300px] lg:h-[700px]">
+          <Image
+            src="/images/product/banner.jpg"
+            alt="Banner"
+            fill
+            className="object-cover bg-white rounded-b-2xl"
+            priority
+          />
+          <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bangers text-[#323232] drop-shadow-lg">
+              MARVEL
+            </h1>
+            <p className="text-gray-700 text-base sm:text-lg lg:text-xl font-medium">
+              Your one-stop shop for all your needs.
+            </p>
+          </div>
         </div>
-      )}
-    </div>
+      </div>
+      <div className="lg:mx-20 px-4 py-8">
+        <Suspense fallback={<div className="animate-pulse rounded-md bg-muted w-full h-[500px]" />}>
+          <ProductDetailsWrapper handle={handle} />
+        </Suspense>
+
+        {productId && (
+          <div className="mt-16">
+            <Suspense fallback={null}>
+              <ProductRecommendationsWrapper productId={productId} />
+            </Suspense>
+          </div>
+        )}
+      </div>
+    </>
   );
 }
