@@ -14,6 +14,7 @@ import CustomerReviews from '@/components/landing/CustomerReviews';
 import FaqSection from '@/components/landing/FaqSection';
 import FeaturedProducts from '@/components/landing/FeaturedProducts';
 import ColorKit from '@/components/landing/ColorKit';
+import BestSellerCard from '@/components/bestSellers/bestseller-card';
 
 
 export default function HomePage() {
@@ -48,7 +49,7 @@ export default function HomePage() {
       </Suspense>
 
       <section>
-
+        <BestSellerCard />
         <WhyShopWithUs />
         <CustomerReviews />
         <FaqSection />
