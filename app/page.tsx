@@ -13,6 +13,7 @@ import WhyShopWithUs from '@/components/landing/WhyShopWithUs';
 import CustomerReviews from '@/components/landing/CustomerReviews';
 import FaqSection from '@/components/landing/FaqSection';
 import FeaturedProducts from '@/components/landing/FeaturedProducts';
+import ColorKit from '@/components/landing/ColorKit';
 
 
 export default function HomePage() {
@@ -21,6 +22,15 @@ export default function HomePage() {
       <section>
         <HeroSection />
         <AboutUs />
+      </section>
+
+      {/* Collections */}
+      <Suspense fallback={null}>
+        <FeaturedCollections />
+      </Suspense>
+      <section>
+        <ColorKit />
+        <WhoToWork />
       </section>
 
       {/* Featured Products */}
@@ -37,12 +47,8 @@ export default function HomePage() {
         <FeaturedProducts />
       </Suspense>
 
-      {/* Collections */}
-      <Suspense fallback={null}>
-        <FeaturedCollections />
-      </Suspense>
       <section>
-        <WhoToWork />
+
         <WhyShopWithUs />
         <CustomerReviews />
         <FaqSection />
