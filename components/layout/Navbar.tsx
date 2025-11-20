@@ -1,5 +1,6 @@
 "use client";
 import { Search, User, Heart, ShoppingCart, Menu, X } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 
 export default function Navbar() {
@@ -11,40 +12,50 @@ export default function Navbar() {
                 <div className="lg:mx-20 px-6 py-4">
                     <div className="flex items-center justify-between">
                         {/* Logo */}
-                        <div className="text-2xl font-bold text-[#FFFFFF]">
-                            Kalavista
-                        </div>
+                        <Link href="/">
+                            <div className="text-2xl font-bold text-[#FFFFFF]">
+                                Kalavista
+                            </div>
+                        </Link>
 
                         {/* Desktop Navigation Links */}
                         <div className="hidden md:flex gap-8 text-lg font-medium text-[#FFFFFF]">
-                            <a href="/" className="hover:text-gray-400 transition-colors">
+                            <Link href="/" className="hover:text-gray-400 transition-colors">
                                 Home
-                            </a>
-                            <a href="/products" className="hover:text-gray-400 transition-colors">
+                            </Link>
+                            <Link href="/products" className="hover:text-gray-400 transition-colors">
                                 Shop
-                            </a>
-                            <a href="/collections" className="hover:text-gray-400 transition-colors">
+                            </Link>
+                            <Link href="/collections" className="hover:text-gray-400 transition-colors">
                                 New Arrivals
-                            </a>
-                            <a href="/cart" className="hover:text-gray-400 transition-colors">
+                            </Link>
+                            <Link href="/contact" className="hover:text-gray-400 transition-colors">
                                 Contact
-                            </a>
+                            </Link>
                         </div>
 
                         {/* Icons */}
                         <div className="flex items-center gap-4">
-                            <button className="hidden sm:block hover:text-gray-400 transition-colors" aria-label="Search">
-                                <Search size={24} className="text-[#FFFFFF]" />
-                            </button>
-                            <button className="hidden sm:block hover:text-gray-400 transition-colors" aria-label="Profile">
-                                <User size={24} className="text-[#FFFFFF]" />
-                            </button>
-                            <button className="hidden sm:block hover:text-gray-400 transition-colors" aria-label="Wishlist">
-                                <Heart size={24} className="text-[#FFFFFF]" />
-                            </button>
-                            <button className="hover:text-gray-400 transition-colors" aria-label="Cart">
-                                <ShoppingCart size={24} className="text-[#FFFFFF]" />
-                            </button>
+                            <Link href={"/search"}>
+                                <button className="hidden sm:block hover:text-gray-400 transition-colors" aria-label="Search">
+                                    <Search size={24} className="text-[#FFFFFF]" />
+                                </button>
+                            </Link>
+                            <Link href={"/login"}>
+                                <button className="hidden sm:block hover:text-gray-400 transition-colors" aria-label="Profile">
+                                    <User size={24} className="text-[#FFFFFF]" />
+                                </button>
+                            </Link>
+                            <Link href={"/wishlist"}>
+                                <button className="hidden sm:block hover:text-gray-400 transition-colors" aria-label="Wishlist">
+                                    <Heart size={24} className="text-[#FFFFFF]" />
+                                </button>
+                            </Link>
+                            <Link href={"/cart"}>
+                                <button className="hover:text-gray-400 transition-colors" aria-label="Cart">
+                                    <ShoppingCart size={24} className="text-[#FFFFFF]" />
+                                </button>
+                            </Link>
 
                             {/* Mobile Menu Button */}
                             <button
@@ -73,9 +84,11 @@ export default function Navbar() {
                     <div className={`md:hidden fixed top-0 left-0 h-full w-64 bg-[#323232] z-50 transform transition-transform duration-300 ${isMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
                         <div className="p-6">
                             <div className="flex justify-between items-center mb-8">
-                                <div className="text-2xl font-bold text-[#FFFFFF]">
-                                    Kalavista
-                                </div>
+                                <Link href="/">
+                                    <div className="text-2xl font-bold text-[#FFFFFF]">
+                                        Kalavista
+                                    </div>
+                                </Link>
                                 <button
                                     onClick={() => setIsMenuOpen(false)}
                                     className="hover:text-gray-400 transition-colors"
@@ -86,18 +99,18 @@ export default function Navbar() {
                             </div>
 
                             <div className="flex flex-col gap-4 text-lg font-medium text-[#FFFFFF]">
-                                <a href="/" className="hover:text-gray-400 transition-colors py-2">
+                                <Link href="/" className="hover:text-gray-400 transition-colors py-2">
                                     Home
-                                </a>
-                                <a href="/shop" className="hover:text-gray-400 transition-colors py-2">
+                                </Link>
+                                <Link href="/shop" className="hover:text-gray-400 transition-colors py-2">
                                     Shop
-                                </a>
-                                <a href="/collections" className="hover:text-gray-400 transition-colors py-2">
+                                </Link>
+                                <Link href="/collections" className="hover:text-gray-400 transition-colors py-2">
                                     New Arrivals
-                                </a>
-                                <a href="/cart" className="hover:text-gray-400 transition-colors py-2">
+                                </Link>
+                                <Link href="/cart" className="hover:text-gray-400 transition-colors py-2">
                                     Contact
-                                </a>
+                                </Link>
 
                                 {/* Mobile-only icons */}
                                 <div className="sm:hidden flex gap-6 pt-6 mt-6 border-t border-gray-600">
