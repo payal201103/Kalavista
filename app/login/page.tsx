@@ -22,7 +22,7 @@ export default function LoginPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!email || !password) {
       toast.error('Please fill in all fields');
       return;
@@ -44,12 +44,12 @@ export default function LoginPage() {
 
   return (
     <div className="container mx-auto px-4 py-16 flex items-center justify-center min-h-[calc(100vh-200px)]">
-      <Card className="w-full max-w-md">
+      <Card className="w-full max-w-md border-b-4 border-r-black border-b-black rounded-3xl border-r-4">
         <CardHeader className="space-y-1">
-          <CardTitle className="text-2xl font-bold text-center">Sign In</CardTitle>
-          <CardDescription className="text-center">
+          <CardTitle className="text-2xl font-bold text-center">Login</CardTitle>
+          {/* <CardDescription className="text-center">
             Enter your email and password to access your account
-          </CardDescription>
+          </CardDescription> */}
         </CardHeader>
         <form onSubmit={handleSubmit}>
           <CardContent className="space-y-4">
@@ -108,7 +108,7 @@ export default function LoginPage() {
           <CardFooter className="flex flex-col space-y-4">
             <Button type="submit" className="w-full" disabled={isLoading}>
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Sign In
+              Login
             </Button>
             <div className="text-center text-sm text-muted-foreground">
               Don't have an account?{' '}

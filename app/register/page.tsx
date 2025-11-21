@@ -28,9 +28,15 @@ export default function RegisterPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
+    // Validation
     if (!firstName || !lastName || !email || !password || !confirmPassword) {
       toast.error('Please fill in all fields');
+      return;
+    }
+
+    if (!email.includes('@')) {
+      toast.error('Please enter a valid email address');
       return;
     }
 
@@ -51,15 +57,23 @@ export default function RegisterPage() {
 
     setIsLoading(true);
     try {
+      // Create account in Shopify
       await customerManager.signUp({
         email,
         password,
         firstName,
         lastName,
       });
+
       toast.success('Account created successfully!');
-      router.push('/');
+
+      // Redirect to login page after successful registration
+      setTimeout(() => {
+        router.push('/login');
+      }, 1000);
+
     } catch (error) {
+      console.error('Registration error:', error);
       toast.error('Failed to create account', {
         description: error instanceof Error ? error.message : 'Please try again.',
       });
@@ -70,9 +84,9 @@ export default function RegisterPage() {
 
   return (
     <div className="container mx-auto px-4 py-16 flex items-center justify-center min-h-[calc(100vh-200px)]">
-      <Card className="w-full max-w-md">
+      <Card className="w-full max-w-md border-b-4 border-r-black border-b-black rounded-3xl border-r-4">
         <CardHeader className="space-y-1">
-          <CardTitle className="text-2xl font-bold text-center">Create Account</CardTitle>
+          <CardTitle className="text-2xl font-bold text-center">Sign Up</CardTitle>
           <CardDescription className="text-center">
             Enter your information to create a new account
           </CardDescription>
