@@ -45,7 +45,7 @@ export default async function FeaturedProducts() {
                             return (
                                 <Card
                                     key={product.id}
-                                    className="overflow-hidden rounded-3xl border border-r-4 border-r-black border-b-4 border-b-black hover:shadow-xl transition-all"
+                                    className="overflow-hidden rounded-3xl border hover:border-r-4 hover:border-r-black hover:border-b-4 hover:border-b-black hover:shadow-xl transition-all"
                                 >
                                     <Link href={`/products/${product.handle}`}>
                                         <div className="relative aspect-square">

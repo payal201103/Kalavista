@@ -71,15 +71,15 @@ export default function FeaturedCollections() {
         <section className="py-16">
             <div className="lg:mx-20 px-4">
                 <div className="text-center">
-                    <h2 className="text-4xl md:text-9xl font-bold text-[#B50141]/10">
+                    <h2 className="text-4xl md:text-9xl font-bold bg-gradient-to-t via-[#B50141]/10 from-white to-[#B50141]/10 text-transparent bg-clip-text">
                         Collection List
                     </h2>
                 </div>
 
                 <div className="relative overflow-hidden">
-                    <div 
+                    <div
                         className="flex gap-6"
-                        style={{ 
+                        style={{
                             transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)`,
                         }}
                     >
@@ -87,7 +87,7 @@ export default function FeaturedCollections() {
                             const image = collection.image;
 
                             return (
-                                <div 
+                                <div
                                     key={collection.id}
                                     className="flex-shrink-0"
                                     style={{ width: `calc(${100 / itemsPerView}% - ${(itemsPerView - 1) * 24 / itemsPerView}px)` }}
@@ -125,7 +125,7 @@ export default function FeaturedCollections() {
                     {/* Carousel Navigation Bar */}
                     <div className="mt-8 flex items-center justify-between">
                         <div className="h-1 w-96 bg-[#D3D3D3] rounded-lg relative overflow-hidden shadow-lg">
-                            <div 
+                            <div
                                 className="h-full bg-[#B50141] transition-all duration-300 rounded-lg"
                                 style={{ width: `${progressPercentage}%` }}
                             />

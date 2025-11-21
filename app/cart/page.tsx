@@ -79,7 +79,7 @@ export default function CartPage() {
   if (isLoading) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <h1 className="text-3xl font-bold mb-8">Shopping Cart</h1>
+        {/* <h1 className="text-3xl font-bold mb-8">Shopping Cart</h1> */}
         <CartSkeleton />
       </div>
     );
@@ -95,7 +95,7 @@ export default function CartPage() {
             Discover amazing products and add them to your cart to get started.
           </p>
           <Button asChild size="lg">
-            <Link href="/">
+            <Link href="/products">
               Continue Shopping
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
@@ -292,7 +292,7 @@ export default function CartPage() {
               {/* Security & Trust Indicators */}
               <div className="mt-6 pt-6 border-t">
                 <div className="text-xs text-muted-foreground text-center">
-                  <p className="mb-2">🔒 Secure checkout with Shopify</p>
+                  <p className="mb-2"> Secure checkout with Shopify</p>
                   <p>Free shipping on orders over $50</p>
                 </div>
               </div>

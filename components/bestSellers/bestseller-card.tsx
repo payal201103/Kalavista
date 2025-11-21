@@ -12,9 +12,10 @@ export default async function BestSellerCard() {
         <>
             <section>
                 <div className="text-center">
-                    <h2 className="text-4xl md:text-9xl font-bold text-[#B50141]/10">
-                        POPILARS
+                    <h2 className="text-4xl md:text-9xl font-bold bg-gradient-to-t via-[#B50141]/10 from-white to-[#B50141]/10 text-transparent bg-clip-text">
+                        POPULARS
                     </h2>
+
                 </div>
 
                 <div className=" text-center">
