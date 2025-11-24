@@ -98,8 +98,11 @@ export default function Navbar() {
                             <Link href="/products" className="hover:text-gray-400 transition-colors">
                                 Shop
                             </Link>
-                            <Link href="/collections" className="hover:text-gray-400 transition-colors">
+                            <Link href="/arrivals" className="hover:text-gray-400 transition-colors">
                                 New Arrivals
+                            </Link>
+                            <Link href="/collections">
+                                Collection
                             </Link>
                             <Link href="/contact" className="hover:text-gray-400 transition-colors">
                                 Contact

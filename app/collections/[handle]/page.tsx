@@ -161,7 +161,7 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
     }
 
     return (
-      <div className="container mx-auto px-4 py-8">
+      <div className="lg:mx-20 px-4 py-8">
         <CollectionHeader collection={collection} />
         
         <div className="flex flex-col lg:flex-row gap-8">

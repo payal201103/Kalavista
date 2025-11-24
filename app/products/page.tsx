@@ -8,7 +8,8 @@ import { Button } from '@/components/ui/button';
 import AddToCartButton from '@/components/AddToCartButton';
 import ProductFilters, { FilterState } from '@/components/ProductFilters';
 import { getProducts, formatPrice, getProductImage } from '@/lib/shopify/products';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Heart } from 'lucide-react';
+import { useWishlist } from '@/contexts/WishlistContext'; // Import the wishlist hook
 
 // Types
 interface Product {
@@ -29,6 +30,14 @@ interface Product {
   };
   tags?: string[];
   availableForSale?: boolean;
+  images?: {
+    edges: Array<{
+      node: {
+        url: string;
+        altText?: string;
+      };
+    }>;
+  };
 }
 
 function ProductsContent() {
@@ -38,10 +47,11 @@ function ProductsContent() {
   const [error, setError] = useState(false);
   const [collections, setCollections] = useState<string[]>([]);
   const [maxPrice, setMaxPrice] = useState(10000);
+  const { isInWishlist, addToWishlist, removeFromWishlist } = useWishlist();
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 9; // 3x3 grid
+  const itemsPerPage = 9;
 
   const [filters, setFilters] = useState<FilterState>({
     inStockOnly: false,
@@ -50,6 +60,35 @@ function ProductsContent() {
     onlyKids: false,
     adults: false,
   });
+
+  // Updated wishlist toggle handler
+  const toggleWishlist = (product: Product, e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (isInWishlist(product.id)) {
+      removeFromWishlist(product.id);
+    } else {
+      const image = getProductImage(product);
+      const firstVariant = product.variants.edges[0].node;
+      const price = formatPrice(
+        product.priceRange.minVariantPrice.amount,
+        product.priceRange.minVariantPrice.currencyCode
+      );
+
+      addToWishlist({
+        id: product.id,
+        title: product.title,
+        handle: product.handle,
+        price: price,
+        image: image?.url || '/placeholder.png',
+        variantId: firstVariant?.id,
+        variant: firstVariant?.title,
+        availableForSale: firstVariant?.availableForSale ?? false,
+        product: product as any,
+      });
+    }
+  };
 
   // Load products
   useEffect(() => {
@@ -258,7 +297,7 @@ function ProductsContent() {
       </div>
 
       {/* Products Grid with Filters */}
-      <div className="container mx-auto px-4 py-8">
+      <div className="lg:mx-20 px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Filters Sidebar */}
           <div className="lg:col-span-1">
@@ -283,8 +322,6 @@ function ProductsContent() {
               </div>
             ) : (
               <>
-
-
                 {/* Products Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
                   {currentProducts.map((product) => {
@@ -294,17 +331,21 @@ function ProductsContent() {
                       product.priceRange.minVariantPrice.currencyCode
                     );
                     const variant = product.variants.edges[0].node;
+                    const isInWishlistNow = isInWishlist(product.id);
 
                     return (
-                      <Link key={product.id} href={`/products/${product.handle}`}>
-                        <Card className="overflow-hidden hover:shadow-lg transition-shadow border border-r-4 border-r-black border-b-4 border-b-black rounded-3xl">
+                      <Card
+                        key={product.id}
+                        className="overflow-hidden hover:shadow-lg transition-all border hover:border-r-4 hover:border-r-black hover:border-b-4 hover:border-b-black rounded-3xl flex flex-col"
+                      >
+                        <Link href={`/products/${product.handle}`} className="flex-grow flex flex-col">
                           <div className="relative aspect-square">
                             {image ? (
                               <Image
                                 src={image.url}
                                 alt={image.altText || product.title}
                                 fill
-                                className="object-cover"
+                                className="object-cover !rounded-3xl p-3"
                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                               />
                             ) : (
@@ -312,32 +353,47 @@ function ProductsContent() {
                                 <span className="text-gray-400">No image</span>
                               </div>
                             )}
+
+                            {/* Wishlist Heart Button */}
+                            <button
+                              onClick={(e) => toggleWishlist(product, e)}
+                              className="absolute top-6 right-6 z-10 bg-white rounded-full p-2 shadow-md hover:scale-110 transition-transform"
+                              aria-label="Add to wishlist"
+                            >
+                              <Heart
+                                className={`h-5 w-5 ${isInWishlistNow ? 'fill-red-500 text-red-500' : 'text-gray-600'}`}
+                              />
+                            </button>
                           </div>
-                          <CardContent className="p-4">
-                            <h3 className="font-normal mb-2 font-bangers text-xl text-[#323232] line-clamp-2">
+
+                          <CardContent className="p-4 flex-grow flex flex-col">
+                            <h3 className="font-normal mb-1 font-bangers text-xl text-[#323232] line-clamp-2">
                               {product.title}
                             </h3>
                             <p className="font-comicNeue text-sm mb-1">
                               6-inch-scale Marvel
                             </p>
-                            <p className="text-lg font-bold">{price}</p>
-                            {product.vendor && (
-                              <p className="text-sm text-muted-foreground mt-1">
-                                {product.vendor}
-                              </p>
-                            )}
+                            <div className="mt-auto">
+                              <p className="text-lg font-bold">{price}</p>
+                              {product.vendor && (
+                                <p className="text-sm text-muted-foreground">
+                                  {product.vendor}
+                                </p>
+                              )}
+                            </div>
                           </CardContent>
-                          <div className="p-4 pt-0">
-                            <AddToCartButton
-                              variantId={variant.id}
-                              variant={variant}
-                              productTitle={product.title}
-                              quantity={1}
-                              className="w-full rounded-full bg-[#323232] text-white"
-                            />
-                          </div>
-                        </Card>
-                      </Link>
+                        </Link>
+
+                        <div className="p-4 pt-0 mt-auto">
+                          <AddToCartButton
+                            variantId={variant.id}
+                            variant={variant}
+                            productTitle={product.title}
+                            quantity={1}
+                            className="w-full rounded-full bg-[#323232] text-white"
+                          />
+                        </div>
+                      </Card>
                     );
                   })}
                 </div>
