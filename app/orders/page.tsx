@@ -183,7 +183,7 @@ function OrdersContent() {
               </p>
               {!searchTerm && statusFilter === 'all' && (
                 <Button asChild>
-                  <Link href="/">Start Shopping</Link>
+                  <Link href="/shop">Start Shopping</Link>
                 </Button>
               )}
             </CardContent>

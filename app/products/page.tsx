@@ -9,7 +9,7 @@ import AddToCartButton from '@/components/AddToCartButton';
 import ProductFilters, { FilterState } from '@/components/ProductFilters';
 import { getProducts, formatPrice, getProductImage } from '@/lib/shopify/products';
 import { ChevronLeft, ChevronRight, Heart } from 'lucide-react';
-import { useWishlist } from '@/contexts/WishlistContext'; // Import the wishlist hook
+import { useWishlist } from '@/contexts/WishlistContext';
 
 // Types
 interface Product {

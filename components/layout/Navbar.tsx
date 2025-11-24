@@ -5,6 +5,7 @@ import { useCart } from "@/contexts/CartProvider";
 import { useCartNotification } from "@/contexts/CartContext";
 import { useWishlist } from "@/contexts/WishlistContext";
 import Link from "next/link";
+import { CustomerManager } from "@/lib/shopify/customers";
 
 // Demo component with mock data - remove this and use your actual hooks
 function useMockCart() {
@@ -36,7 +37,7 @@ function useMockWishlist() {
 
 export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
     // REPLACE THESE WITH YOUR ACTUAL HOOKS:
     const { itemCount } = useCart();
     const { notification } = useCartNotification();
@@ -44,6 +45,15 @@ export default function Navbar() {
 
     const cartItemCount = itemCount || 0;
     const wishlistCount = wishlistItems?.length || 0;
+
+    useEffect(() => {
+        const customerManager = CustomerManager.getInstance();
+        const checkLogin = async () => {
+            const customer = await customerManager.getCurrentCustomer();
+            setIsLoggedIn(!!customer);
+        };
+        checkLogin();
+    }, []);
 
     // Prevent body scroll when mobile menu is open
     useEffect(() => {
@@ -111,14 +121,19 @@ export default function Navbar() {
 
                         {/* Icons */}
                         <div className="flex items-center gap-4">
-                            <Link href={"/search"}>
+                            <Link href="/search">
                                 <button className="hidden sm:block hover:text-gray-400 transition-colors" aria-label="Search">
                                     <Search size={24} className="text-[#FFFFFF]" />
                                 </button>
                             </Link>
-                            <button className="hidden sm:block hover:text-gray-400 transition-colors" aria-label="Profile">
-                                <User size={24} className="text-[#FFFFFF]" />
-                            </button>
+                            <Link
+                                href={isLoggedIn ? "/profile" : "/login"}
+                                aria-label={isLoggedIn ? "Profile" : "Login"}
+                            >
+                                <button className="hidden sm:block hover:text-gray-400 transition-colors" aria-label="Profile">
+                                    <User size={24} className="text-[#FFFFFF]" />
+                                </button>
+                            </Link>
                             <Link
                                 href="/wishlist"
                                 className="hidden sm:block hover:text-gray-400 transition-colors relative"
