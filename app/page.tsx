@@ -15,6 +15,7 @@ import FaqSection from '@/components/landing/FaqSection';
 import FeaturedProducts from '@/components/landing/FeaturedProducts';
 import ColorKit from '@/components/landing/ColorKit';
 import BestSellerCard from '@/components/bestSellers/bestseller-card';
+import PopUpCard from '@/components/landing/Popup-card';
 
 
 export default function HomePage() {
@@ -47,6 +48,11 @@ export default function HomePage() {
       }>
         <FeaturedProducts />
       </Suspense>
+
+      {/* Pop-up Card */}
+      <section>
+        <PopUpCard />
+      </section>
 
       <section>
         <BestSellerCard />
