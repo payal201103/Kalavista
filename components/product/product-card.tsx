@@ -6,10 +6,12 @@ import Link from 'next/link';
 import { ShoppingCart, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Card, CardContent } from '@/components/ui/card';
 import { ShopifyProduct } from '@/types/shopify';
 import { formatPrice, isProductOnSale, getProductImage } from '@/lib/shopify/products';
 import { useCart } from '@/contexts/CartProvider';
 import { useCartNotification } from '@/contexts/CartNotificationContext';
+import { useWishlist } from '@/contexts/WishlistContext';
 
 interface ProductCardProps {
   product: ShopifyProduct;
@@ -18,13 +20,14 @@ interface ProductCardProps {
 
 export default function ProductCard({ product, className = '' }: ProductCardProps) {
   const [isLoading, setIsLoading] = useState(false);
-  const [isWishlisted, setIsWishlisted] = useState(false);
   const { addItem } = useCart();
   const { showNotification } = useCartNotification();
+  const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
 
   const primaryImage = getProductImage(product);
   const variant = product?.variants?.edges[0]?.node;
   const onSale = isProductOnSale(product);
+  const isWishlisted = isInWishlist(product.id);
 
   const handleAddToCart = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -35,7 +38,6 @@ export default function ProductCard({ product, className = '' }: ProductCardProp
     setIsLoading(true);
     try {
       await addItem(variant.id, 1);
-      // Show notification
       showNotification(product.title);
     } catch (error) {
       console.error('Error adding to cart:', error);
@@ -47,81 +49,90 @@ export default function ProductCard({ product, className = '' }: ProductCardProp
   const handleWishlist = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    setIsWishlisted(!isWishlisted);
-    // You could implement wishlist functionality here
+
+    if (isWishlisted) {
+      removeFromWishlist(product.id);
+    } else {
+      addToWishlist(product);
+    }
   };
 
   return (
-    <div className={`group relative bg-white rounded-lg border hover:shadow-lg transition-shadow duration-300 ${className}`}>
-      <Link href={`/products/${product.handle}`}>
-        <div className="relative aspect-square overflow-hidden rounded-t-lg">
+    <Card
+      className={`overflow-hidden rounded-3xl border hover:border-r-4 hover:border-r-black hover:border-b-4 hover:border-b-black hover:shadow-xl transition-all flex flex-col ${className}`}
+    >
+      <Link href={`/products/${product.handle}`} className="flex-grow flex flex-col">
+        {/* Image Section */}
+        <div className="relative aspect-square">
           {primaryImage ? (
             <Image
               src={primaryImage.url}
               alt={primaryImage.altText || product.title}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
+              className="object-cover !rounded-3xl p-3 transition-transform duration-300"
             />
           ) : (
-            <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-              <span className="text-gray-400">No image</span>
+            <div className="w-full h-full bg-gray-200 flex items-center justify-center m-3 rounded-3xl">
+              <span className="text-gray-400 font-comicNeue">No image</span>
             </div>
           )}
 
-          {/* Sale badge */}
+          {/* Sale Badge */}
           {onSale && (
-            <Badge className="absolute top-2 left-2 bg-red-500 hover:bg-red-600">
-              Sale
+            <Badge className="absolute top-5 left-5 bg-red-500 hover:bg-red-600 text-white font-bangers text-sm px-3 py-1 rounded-full z-10">
+              SALE
             </Badge>
           )}
 
-          {/* Wishlist button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="absolute top-2 right-2 h-8 w-8 bg-white/80 hover:bg-white transition-colors"
+          {/* Sold Out Badge */}
+          {!variant?.availableForSale && (
+            <Badge className="absolute top-5 left-5 bg-gray-800 hover:bg-gray-900 text-white font-bangers text-sm px-3 py-1 rounded-full z-10">
+              SOLD OUT
+            </Badge>
+          )}
+
+          {/* Wishlist Heart Button */}
+          <button
             onClick={handleWishlist}
+            className="absolute top-6 right-6 z-10 bg-white rounded-full p-2 shadow-md hover:scale-110 transition-transform"
+            aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
           >
             <Heart
-              className={`h-4 w-4 ${isWishlisted ? 'fill-red-500 text-red-500' : 'text-gray-600'
+              className={`h-5 w-5 transition-colors ${isWishlisted ? 'fill-red-500 text-red-500' : 'text-gray-600'
                 }`}
             />
-            <span className="sr-only">Add to wishlist</span>
-          </Button>
-
-          {/* Quick add to cart overlay */}
-          <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-            <Button
-              onClick={handleAddToCart}
-              disabled={!variant?.availableForSale || isLoading}
-              className="bg-white text-black hover:bg-gray-100"
-            >
-              <ShoppingCart className="h-4 w-4 mr-2" />
-              {isLoading ? 'Adding...' : 'Quick Add'}
-            </Button>
-          </div>
+          </button>
         </div>
 
-        <div className="p-4">
-          <h3 className="font-medium text-sm mb-1 line-clamp-2 group-hover:text-primary transition-colors">
+        {/* Content Section */}
+        <CardContent className="p-4 flex-grow flex flex-col">
+          <h3 className="font-normal mb-1 font-bangers text-xl text-[#323232] line-clamp-2">
             {product.title}
           </h3>
 
-          {product.vendor && (
-            <p className="text-xs text-muted-foreground mb-2">{product.vendor}</p>
+          <p className="font-comicNeue text-sm text-muted-foreground mb-2">
+            {product.vendor || '6-inch-scale Marvel'}
+          </p>
+
+          {/* Variant count indicator */}
+          {product?.variants?.edges?.length > 1 && (
+            <p className="text-xs text-muted-foreground mb-2 font-comicNeue">
+              {product.variants.edges.length} variants available
+            </p>
           )}
 
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <span className="font-semibold">
+          {/* Price Section - pushed to bottom */}
+          <div className="mt-auto">
+            <div className="flex items-center gap-2">
+              <span className="text-lg font-bold text-[#323232]">
                 {formatPrice(
                   product.priceRange.minVariantPrice.amount,
                   product.priceRange.minVariantPrice.currencyCode
                 )}
               </span>
               {onSale && variant?.compareAtPrice && (
-                <span className="text-sm text-muted-foreground line-through">
+                <span className="text-sm text-muted-foreground line-through font-comicNeue">
                   {formatPrice(
                     variant.compareAtPrice.amount,
                     variant.compareAtPrice.currencyCode
@@ -129,22 +140,21 @@ export default function ProductCard({ product, className = '' }: ProductCardProp
                 </span>
               )}
             </div>
-
-            {!variant?.availableForSale && (
-              <Badge variant="secondary" className="text-xs">
-                Sold Out
-              </Badge>
-            )}
           </div>
-
-          {/* Variant count indicator */}
-          {product?.variants?.edges?.length > 1 && (
-            <p className="text-xs text-muted-foreground mt-2">
-              {product.variants.edges.length} variants available
-            </p>
-          )}
-        </div>
+        </CardContent>
       </Link>
-    </div>
+
+      {/* Add to Cart Button Section */}
+      <div className="p-4 pt-0 mt-auto">
+        <Button
+          onClick={handleAddToCart}
+          disabled={!variant?.availableForSale || isLoading}
+          className="w-full rounded-full bg-[#323232] text-white hover:bg-[#323232]/90 font-comicNeue disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <ShoppingCart className="h-4 w-4 mr-2" />
+          {isLoading ? 'Adding...' : !variant?.availableForSale ? 'Sold Out' : 'Add to Cart'}
+        </Button>
+      </div>
+    </Card>
   );
 }

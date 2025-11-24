@@ -45,9 +45,9 @@ export default async function FeaturedProducts() {
                             return (
                                 <Card
                                     key={product.id}
-                                    className="overflow-hidden rounded-3xl border hover:border-r-4 hover:border-r-black hover:border-b-4 hover:border-b-black hover:shadow-xl transition-all"
+                                    className="overflow-hidden rounded-3xl border hover:border-r-4 hover:border-r-black hover:border-b-4 hover:border-b-black hover:shadow-xl transition-all flex flex-col"
                                 >
-                                    <Link href={`/products/${product.handle}`}>
+                                    <Link href={`/products/${product.handle}`} className="flex-grow flex flex-col">
                                         <div className="relative aspect-square">
                                             {image && (
                                                 <Image
@@ -59,16 +59,16 @@ export default async function FeaturedProducts() {
                                             )}
                                         </div>
 
-                                        <CardContent className="p-4">
+                                        <CardContent className="p-4 flex-grow flex flex-col">
                                             <h3 className="font-normal mb-1 font-bangers text-xl text-[#323232]">
                                                 {product.title}
                                             </h3>
                                             <p className="font-comicNeue text-sm mb-1">6-inch-scale Marvel</p>
-                                            <p className="text-lg font-bold">{price}</p>
+                                            <p className="text-lg font-bold mt-auto">{price}</p>
                                         </CardContent>
                                     </Link>
 
-                                    <div className="p-4 pt-0">
+                                    <div className="p-4 pt-0 mt-auto">
                                         <AddToCartButton
                                             variantId={variant.id}
                                             variant={variant}

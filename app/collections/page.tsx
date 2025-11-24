@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 async function CollectionsContent() {
   try {
-    const collections = await getCollections(50); // Get up to 50 collections
+    const collections = await getCollections(50);
 
     return (
       <div className="container mx-auto px-4 py-8">
@@ -30,39 +30,34 @@ async function CollectionsContent() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {collections.map((collection) => (
-              <Link key={collection.id} href={`/collections/${collection.handle}`}>
-                <Card className="group overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    {collection.image ? (
+              <Link
+                key={collection.id}
+                href={`/collections/${collection.handle}`}
+              >
+                <Card className="group relative overflow-hidden rounded-2xl bg-black shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer h-96">
+
+                  {/* IMAGE */}
+                  <div className="relative w-full h-full">
+                    {collection.image && (
                       <Image
                         src={collection.image.url}
                         alt={collection.image.altText || collection.title}
                         fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className="object-cover object-center transition duration-300"
                       />
-                    ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                        <span className="text-gray-400 text-lg font-medium">{collection.title}</span>
-                      </div>
                     )}
-                    <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300" />
                   </div>
-                  <CardContent className="p-6">
-                    <h2 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">
-                      {collection.title}
-                    </h2>
-                    {collection.description && (
-                      <p className="text-muted-foreground text-sm line-clamp-2">
-                        {collection.description}
-                      </p>
-                    )}
-                    <div className="mt-4 flex items-center text-sm text-muted-foreground">
-                      <span>View Collection →</span>
-                    </div>
-                  </CardContent>
+
+                  {/* TEXT */}
+                  <div className="absolute bottom-4 left-4 text-white z-10">
+                    <h2 className="text-xl font-bold tracking-wide">{collection.title}</h2>
+                    <span className="text-sm opacity-80">Shop Now</span>
+                  </div>
+
                 </Card>
               </Link>
+
+
             ))}
           </div>
         )}
