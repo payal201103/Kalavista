@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function WhyShopWithUs() {
     return (
         <section className="bg-white py-12">
@@ -17,35 +19,74 @@ export default function WhyShopWithUs() {
 
                     {/* Card 1 */}
                     <div className="border border-r-4 border-b-4 border-black rounded-lg p-6">
-                        <div>{/* icon */}</div>
-                        <h1 className="text-[#323232] font-bangers text-2xl mt-4">
-                            Quality Products
-                        </h1>
-                        <p className="text-sm font-comicNeue text-[#626262]">
-                            We ensure the highest quality for our products.
-                        </p>
+                        <div className="flex items-start gap-4">
+                            {/* Icon */}
+                            <Image
+                                src="/images/icons/quality.svg"
+                                alt="Quality Icon"
+                                width={64}
+                                height={64}
+                                className="object-contain"
+                            />
+                            
+                            {/* Text */}
+                            <div>
+                                <h1 className="text-[#323232] font-bangers text-2xl">
+                                    Quality Products
+                                </h1>
+                                <p className="text-sm font-comicNeue text-[#626262]">
+                                    We ensure the highest quality for our products.
+                                </p>
+                            </div>
+                        </div>
                     </div>
 
                     {/* Card 2 */}
                     <div className="border border-r-4 border-b-4 border-black rounded-lg p-6">
-                        <div>{/* icon */}</div>
-                        <h1 className="text-[#323232] font-bangers text-2xl mt-4">
-                            Customer Support
-                        </h1>
-                        <p className="text-sm font-comicNeue text-[#626262]">
-                            Our team is here to assist you 24/7.
-                        </p>
+                        <div className="flex items-start gap-4">
+                            {/* Icon */}
+                            <Image
+                                src="/images/icons/support.svg"
+                                alt="Customer Support Icon"
+                                width={64}
+                                height={64}
+                                className="object-contain"
+                            />
+
+                            {/* Text */}
+                            <div>
+                                <h1 className="text-[#323232] font-bangers text-2xl">
+                                    Customer Support
+                                </h1>
+                                <p className="text-sm font-comicNeue text-[#626262]">
+                                    Our team is here to assist you 24/7.
+                                </p>
+                            </div>
+                        </div>
                     </div>
 
                     {/* Card 3 */}
                     <div className="border border-r-4 border-b-4 border-black rounded-lg p-6">
-                        <div>{/* icon */}</div>
-                        <h1 className="text-[#323232] font-bangers text-2xl mt-4">
-                            Exchange
-                        </h1>
-                        <p className="text-sm font-comicNeue text-[#626262]">
-                            Our team is here to assist you 24/7.
-                        </p>
+                        <div className="flex items-start gap-4">
+                            {/* Icon */}
+                            <Image
+                                src="/images/icons/exchange.svg"
+                                alt="Exchange Icon"
+                                width={64}
+                                height={64}
+                                className="object-contain"
+                            />
+
+                            {/* Text */}
+                            <div>
+                                <h1 className="text-[#323232] font-bangers text-2xl">
+                                    Exchange
+                                </h1>
+                                <p className="text-sm font-comicNeue text-[#626262]">
+                                    Our team is here to assist you 24/7.
+                                </p>
+                            </div>
+                        </div>
                     </div>
 
                 </div>
