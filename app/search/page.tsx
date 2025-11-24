@@ -89,7 +89,7 @@ function SearchPageContent() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search for products..."
-                className="w-full pl-12 pr-12 py-4 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-[#47102f] text-lg"
+                className="w-full pl-12 pr-12 py-4 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-[#323232] text-lg"
               />
               {searchQuery && (
                 <button
@@ -116,7 +116,7 @@ function SearchPageContent() {
             <p className="text-red-600 mb-4">{error}</p>
             <button
               onClick={() => router.push('/search')}
-              className="text-[#47102f] hover:underline"
+              className="text-[#323232] hover:underline"
             >
               Try again
             </button>
@@ -150,7 +150,7 @@ function SearchPageContent() {
                     </p>
                     <p className="text-gray-500 text-sm font-jost">
                       Try different keywords or browse our{' '}
-                      <a href="/shop" className="text-[#47102f] hover:underline">
+                      <a href="/shop" className="text-[#323232] hover:underline">
                         shop
                       </a>
                     </p>
@@ -178,9 +178,9 @@ function SearchPageContent() {
 export default function SearchPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#fef9f4] flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#47102f] mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#323232] mx-auto mb-4"></div>
           <p className="text-gray-600">Loading search...</p>
         </div>
       </div>
