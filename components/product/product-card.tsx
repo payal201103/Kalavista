@@ -8,9 +8,8 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ShopifyProduct } from '@/types/shopify';
 import { formatPrice, isProductOnSale, getProductImage } from '@/lib/shopify/products';
-import { CartManager } from '@/lib/shopify/cart';
-import { useCartDrawer } from '@/contexts/cart-drawer-context';
-import { useGlobalCartEvents } from '@/lib/global-cart-events';
+import { useCart } from '@/contexts/CartProvider';
+import { useCartNotification } from '@/contexts/CartNotificationContext';
 
 interface ProductCardProps {
   product: ShopifyProduct;
@@ -20,10 +19,9 @@ interface ProductCardProps {
 export default function ProductCard({ product, className = '' }: ProductCardProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
-  const { openDrawer } = useCartDrawer();
-  const { notifyItemAdded } = useGlobalCartEvents();
+  const { addItem } = useCart();
+  const { showNotification } = useCartNotification();
 
-  const cartManager = CartManager.getInstance();
   const primaryImage = getProductImage(product);
   const variant = product?.variants?.edges[0]?.node;
   const onSale = isProductOnSale(product);
@@ -36,9 +34,9 @@ export default function ProductCard({ product, className = '' }: ProductCardProp
 
     setIsLoading(true);
     try {
-      await cartManager.addItem(variant.id, 1);
-      // Notify global cart events system (this will auto-open the cart drawer)
-      notifyItemAdded(product.id, variant.id, 1);
+      await addItem(variant.id, 1);
+      // Show notification
+      showNotification(product.title);
     } catch (error) {
       console.error('Error adding to cart:', error);
     } finally {
@@ -86,9 +84,8 @@ export default function ProductCard({ product, className = '' }: ProductCardProp
             onClick={handleWishlist}
           >
             <Heart
-              className={`h-4 w-4 ${
-                isWishlisted ? 'fill-red-500 text-red-500' : 'text-gray-600'
-              }`}
+              className={`h-4 w-4 ${isWishlisted ? 'fill-red-500 text-red-500' : 'text-gray-600'
+                }`}
             />
             <span className="sr-only">Add to wishlist</span>
           </Button>
@@ -110,7 +107,7 @@ export default function ProductCard({ product, className = '' }: ProductCardProp
           <h3 className="font-medium text-sm mb-1 line-clamp-2 group-hover:text-primary transition-colors">
             {product.title}
           </h3>
-          
+
           {product.vendor && (
             <p className="text-xs text-muted-foreground mb-2">{product.vendor}</p>
           )}

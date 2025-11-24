@@ -11,7 +11,8 @@ import { toast } from 'sonner';
 import { ShopifyProduct, ShopifyVariant } from '@/types/shopify';
 import { formatPrice, isProductOnSale, getVariantByOptions } from '@/lib/shopify/products';
 import { CartManager } from '@/lib/shopify/cart';
-import { useCartDrawer } from '@/contexts/cart-drawer-context';
+import { useCart } from '@/contexts/CartProvider';
+import { useCartNotification } from '@/contexts/CartNotificationContext';
 import { useGlobalCartEvents } from '@/lib/global-cart-events';
 import BuyNowButton from '../BuyNowButton';
 
@@ -35,7 +36,8 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
   const cartManager = CartManager.getInstance();
-  const { openDrawer } = useCartDrawer();
+  const { addItem } = useCart();
+  const { showNotification } = useCartNotification();
   const { notifyItemAdded } = useGlobalCartEvents();
   const onSale = isProductOnSale(product);
 

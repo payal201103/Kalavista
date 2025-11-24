@@ -1,14 +1,86 @@
 "use client";
-import { Search, User, Heart, ShoppingCart, Menu, X } from "lucide-react";
+import { Search, User, Heart, ShoppingCart, Menu, X, Check } from "lucide-react";
+import { useState, useEffect } from "react";
+import { useCart } from "@/contexts/CartProvider";
+import { useCartNotification } from "@/contexts/CartContext";
+import { useWishlist } from "@/contexts/WishlistContext";
 import Link from "next/link";
-import { useState } from "react";
+
+// Demo component with mock data - remove this and use your actual hooks
+function useMockCart() {
+    const [itemCount, setItemCount] = useState(0);
+    return { itemCount };
+}
+
+function useMockCartNotification() {
+    const [notification, setNotification] = useState({ show: false, productName: "" });
+
+    // Demo: Show notification after 2 seconds
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setNotification({ show: true, productName: "Classic T-Shirt" });
+            setTimeout(() => {
+                setNotification({ show: false, productName: "" });
+            }, 3000);
+        }, 2000);
+        return () => clearTimeout(timer);
+    }, []);
+
+    return { notification };
+}
+
+function useMockWishlist() {
+    const [wishlistItems, setWishlistItems] = useState([]);
+    return { wishlistItems };
+}
 
 export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+    // REPLACE THESE WITH YOUR ACTUAL HOOKS:
+    const { itemCount } = useCart();
+    const { notification } = useCartNotification();
+    const { wishlistItems } = useWishlist();
+
+    const cartItemCount = itemCount || 0;
+    const wishlistCount = wishlistItems?.length || 0;
+
+    // Prevent body scroll when mobile menu is open
+    useEffect(() => {
+        if (isMenuOpen) {
+            document.body.style.overflow = "hidden";
+            document.body.style.height = "100vh";
+        } else {
+            document.body.style.overflow = "unset";
+            document.body.style.height = "auto";
+        }
+        return () => {
+            document.body.style.overflow = "unset";
+            document.body.style.height = "auto";
+        };
+    }, [isMenuOpen]);
+
     return (
         <>
-            <nav className="bg-[#323232] border-b border-[#323232]">
+            {/* Cart Notification - Fixed at top with high z-index */}
+            <div className={`fixed top-4 left-1/2 -translate-x-1/2 z-[60] transition-all duration-300 ${notification.show ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4 pointer-events-none'
+                }`}>
+                <div className="bg-[#323232] text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg shadow-lg flex items-center gap-2 sm:gap-3 max-w-[calc(100%-2rem)] sm:max-w-sm mx-auto">
+                    <div className="bg-white rounded-full p-1 flex-shrink-0">
+                        <Check className="w-3 h-3 sm:w-4 sm:h-4 text-[#323232]" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                        <p className="font-medium text-xs sm:text-sm">Added to cart!</p>
+                        {notification.productName && (
+                            <p className="text-[10px] sm:text-xs opacity-90 truncate">
+                                {notification.productName}
+                            </p>
+                        )}
+                    </div>
+                </div>
+            </div>
+
+            <nav className="bg-[#323232] border-b border-[#323232] sticky top-0 z-50">
                 <div className="lg:mx-20 px-6 py-4">
                     <div className="flex items-center justify-between">
                         {/* Logo */}
@@ -41,20 +113,32 @@ export default function Navbar() {
                                     <Search size={24} className="text-[#FFFFFF]" />
                                 </button>
                             </Link>
-                            <Link href={"/login"}>
-                                <button className="hidden sm:block hover:text-gray-400 transition-colors" aria-label="Profile">
-                                    <User size={24} className="text-[#FFFFFF]" />
-                                </button>
+                            <button className="hidden sm:block hover:text-gray-400 transition-colors" aria-label="Profile">
+                                <User size={24} className="text-[#FFFFFF]" />
+                            </button>
+                            <Link
+                                href="/wishlist"
+                                className="hidden sm:block hover:text-gray-400 transition-colors relative"
+                                aria-label="Wishlist"
+                            >
+                                <Heart size={24} className="text-[#FFFFFF]" />
+                                {wishlistCount > 0 && (
+                                    <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                                        {wishlistCount > 9 ? '9+' : wishlistCount}
+                                    </span>
+                                )}
                             </Link>
-                            <Link href={"/wishlist"}>
-                                <button className="hidden sm:block hover:text-gray-400 transition-colors" aria-label="Wishlist">
-                                    <Heart size={24} className="text-[#FFFFFF]" />
-                                </button>
-                            </Link>
-                            <Link href={"/cart"}>
-                                <button className="hover:text-gray-400 transition-colors" aria-label="Cart">
-                                    <ShoppingCart size={24} className="text-[#FFFFFF]" />
-                                </button>
+                            <Link
+                                href="/cart"
+                                className="hover:text-gray-400 transition-colors relative"
+                                aria-label="Cart"
+                            >
+                                <ShoppingCart size={24} className="text-[#FFFFFF]" />
+                                {cartItemCount > 0 && (
+                                    <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                                        {cartItemCount > 9 ? '9+' : cartItemCount}
+                                    </span>
+                                )}
                             </Link>
 
                             {/* Mobile Menu Button */}
@@ -108,7 +192,7 @@ export default function Navbar() {
                                 <Link href="/collections" className="hover:text-gray-400 transition-colors py-2">
                                     New Arrivals
                                 </Link>
-                                <Link href="/cart" className="hover:text-gray-400 transition-colors py-2">
+                                <Link href="/contact" className="hover:text-gray-400 transition-colors py-2">
                                     Contact
                                 </Link>
 
@@ -120,9 +204,14 @@ export default function Navbar() {
                                     <button className="hover:text-gray-400 transition-colors" aria-label="Profile">
                                         <User size={24} className="text-[#FFFFFF]" />
                                     </button>
-                                    <button className="hover:text-gray-400 transition-colors" aria-label="Wishlist">
+                                    <a href="/wishlist" className="hover:text-gray-400 transition-colors relative" aria-label="Wishlist">
                                         <Heart size={24} className="text-[#FFFFFF]" />
-                                    </button>
+                                        {wishlistCount > 0 && (
+                                            <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                                                {wishlistCount > 9 ? '9+' : wishlistCount}
+                                            </span>
+                                        )}
+                                    </a>
                                 </div>
                             </div>
                         </div>

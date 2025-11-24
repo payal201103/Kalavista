@@ -2,10 +2,12 @@ import './globals.css';
 import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import { CartDrawerProvider } from '@/contexts/cart-drawer-context';
 import { Toaster } from 'sonner';
 import { Bangers, Barlow, Comic_Neue, Inter } from 'next/font/google';
-import { WishlistProvider } from '@/components/WishlistProvider';
+import { WishlistProvider } from '@/contexts/WishlistContext';
+import { CartContext } from '@/contexts/CartContext';
+import { CartProvider } from '@/contexts/CartProvider';
+import { CartNotificationProvider } from '@/contexts/CartNotificationContext';
 
 
 const inter = Inter({
@@ -50,12 +52,16 @@ export default function RootLayout({
         className={`${inter.variable} ${barlow.variable} ${comicNeue.variable} ${bangers.variable} font-sans`}
       >
         <WishlistProvider>
-          <CartDrawerProvider>
-            <Navbar />
-            <main className="min-h-screen">{children}</main>
-            <Footer />
-            <Toaster />
-          </CartDrawerProvider>
+          <CartProvider>
+            <CartContext>
+              <CartNotificationProvider>
+                <Navbar />
+                <main className="min-h-screen">{children}</main>
+                <Footer />
+                <Toaster />
+              </CartNotificationProvider>
+            </CartContext>
+          </CartProvider>
         </WishlistProvider>
       </body>
     </html>
