@@ -17,7 +17,7 @@ export default async function FeaturedProducts() {
                     <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-6 mb-10">
 
                         <div className="text-start">
-                            <h2 className="text-3xl sm:text-4xl font-normal text-[#323232] font-bangers mb-2">
+                            <h2 className="text-4xl sm:text-4xl font-normal text-[#323232] font-bangers mb-2">
                                 Newest Selections
                             </h2>
                             <p className="text-muted-foreground font-comicNeue text-base max-w-xl">
