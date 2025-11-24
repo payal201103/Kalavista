@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,6 +17,8 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const returnUrl = searchParams?.get('returnUrl') || '/profile';
 
   const customerManager = CustomerManager.getInstance();
 
@@ -113,7 +115,7 @@ export default function LoginPage() {
             <div className="text-center text-sm text-muted-foreground">
               Don't have an account?{' '}
               <Link
-                href="/register"
+                href={`/register${returnUrl !== '/profile' ? `?returnUrl=${encodeURIComponent(returnUrl)}` : ''}`}
                 className="text-foreground hover:text-primary transition-colors font-medium"
               >
                 Sign up
