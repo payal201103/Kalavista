@@ -112,33 +112,6 @@ export default function ProductFilters({
 
             <hr className="my-4 border-gray-300" />
 
-            {/* Only Kids */}
-            <div className="mb-4">
-                <div className="flex items-center justify-between">
-                    <Label htmlFor="only-kids" className="text-sm font-medium">
-                        Only Kids
-                    </Label>
-                    <Switch
-                        id="only-kids"
-                        checked={localFilters.onlyKids}
-                        onCheckedChange={(checked: boolean) => updateFilters({ onlyKids: checked })}
-                    />
-                </div>
-            </div>
-
-            {/* Adults */}
-            <div className="mb-6">
-                <div className="flex items-center justify-between">
-                    <Label htmlFor="adults" className="text-sm font-medium">
-                        Adults
-                    </Label>
-                    <Switch
-                        id="adults"
-                        checked={localFilters.adults}
-                        onCheckedChange={(checked: boolean) => updateFilters({ adults: checked })}
-                    />
-                </div>
-            </div>
 
             {/* Ad Space (Optional) */}
             <div className="mt-8 bg-gray-200 rounded-lg h-64 flex items-center justify-center">
