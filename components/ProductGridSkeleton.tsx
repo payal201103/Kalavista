@@ -176,7 +176,7 @@ export function FormSkeleton() {
 // Full Page Skeleton
 export function FullPageSkeleton() {
   return (
-    <div className="min-h-screen bg-[#fef9f4] py-12">
+    <div className="min-h-screen py-12">
       <div className="container mx-auto px-4">
         <PageHeaderSkeleton />
         <ProductGridSkeleton count={8} />

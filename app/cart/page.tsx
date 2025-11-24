@@ -274,7 +274,7 @@ export default function CartPage() {
                 size="lg"
                 asChild
               >
-                <a href={cart.checkoutUrl} target="_blank" rel="noopener noreferrer">
+                <a href="/checkout"  rel="noopener noreferre">
                   Proceed to Checkout
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </a>
