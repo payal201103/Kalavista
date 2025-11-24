@@ -16,6 +16,7 @@ import FeaturedProducts from '@/components/landing/FeaturedProducts';
 import ColorKit from '@/components/landing/ColorKit';
 import BestSellerCard from '@/components/bestSellers/bestseller-card';
 import PopUpCard from '@/components/landing/Popup-card';
+import InfiniteScroller from '@/components/landing/InfiniteScroller';
 
 
 export default function HomePage() {
@@ -32,6 +33,7 @@ export default function HomePage() {
       </Suspense>
       <section>
         <ColorKit />
+        <InfiniteScroller />
         <WhoToWork />
       </section>
 
