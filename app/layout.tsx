@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { Toaster } from 'sonner';
-import { Bangers, Barlow, Comic_Neue, Inter } from 'next/font/google';
+import { Bangers, Barlow, Comic_Neue, Inter, Roboto } from 'next/font/google';
 import { WishlistProvider } from '@/contexts/WishlistContext';
 import { CartContext } from '@/contexts/CartContext';
 import { CartProvider } from '@/contexts/CartProvider';
@@ -14,6 +14,12 @@ const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-inter',
+});
+
+const roboto = Roboto({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-roboto',
 });
 
 const barlow = Barlow({
@@ -49,7 +55,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${barlow.variable} ${comicNeue.variable} ${bangers.variable} font-sans`}
+        className={`${inter.variable} ${roboto.variable} ${barlow.variable} ${comicNeue.variable} ${bangers.variable} font-sans`}
       >
         <WishlistProvider>
           <CartProvider>

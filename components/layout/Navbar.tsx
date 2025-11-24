@@ -95,13 +95,13 @@ export default function Navbar() {
                     <div className="flex items-center justify-between">
                         {/* Logo */}
                         <Link href="/">
-                            <div className="text-2xl font-bold text-[#FFFFFF]">
+                            <div className="text-2xl font-bold font-roboto text-[#FFFFFF]">
                                 Kalavista
                             </div>
                         </Link>
 
                         {/* Desktop Navigation Links */}
-                        <div className="hidden md:flex gap-8 text-lg font-medium text-[#FFFFFF]">
+                        <div className="hidden md:flex gap-8 text-xl font-normal font-inter text-[#FFFFFF] py-4">
                             <Link href="/" className="hover:text-gray-400 transition-colors">
                                 Home
                             </Link>
@@ -219,9 +219,13 @@ export default function Navbar() {
                                     <button className="hover:text-gray-400 transition-colors" aria-label="Search">
                                         <Search size={24} className="text-[#FFFFFF]" />
                                     </button>
-                                    <button className="hover:text-gray-400 transition-colors" aria-label="Profile">
+                                    <Link
+                                        href={isLoggedIn ? "/profile" : "/login"}
+                                        aria-label={isLoggedIn ? "Profile" : "Login"}
+                                        className="hover:text-gray-400 transition-colors"
+                                    >
                                         <User size={24} className="text-[#FFFFFF]" />
-                                    </button>
+                                    </Link>
                                     <a href="/wishlist" className="hover:text-gray-400 transition-colors relative" aria-label="Wishlist">
                                         <Heart size={24} className="text-[#FFFFFF]" />
                                         {wishlistCount > 0 && (
@@ -254,7 +258,7 @@ export default function Navbar() {
                 `}</style>
                 <div className="flex whitespace-nowrap animate-scroll">
                     {[...Array(20)].map((_, i) => (
-                        <span key={i} className="text-white font-bold text-sm px-8">
+                        <span key={i} className="text-white font-roboto font-bold text-base px-8">
                             Kalavista
                         </span>
                     ))}
