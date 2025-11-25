@@ -111,6 +111,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     });
   }, [cartManager]);
 
+  // Use ref to store latest refreshCart to avoid dependency issues
+  const refreshCartRef = useRef(refreshCart);
+  useEffect(() => {
+    refreshCartRef.current = refreshCart;
+  }, [refreshCart]);
+
   useEffect(() => {
     // Only initialize once
     if (isInitializedRef.current) return;
@@ -136,7 +142,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       // Only react to cart ID changes from other tabs/windows
       if (event.key === 'shopify-cart-id' && event.newValue !== event.oldValue) {
         // Only refresh if the cart ID actually changed (from another tab)
-        refreshCart();
+        refreshCartRef.current();
       }
     };
 
@@ -152,7 +158,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         clearTimeout(refreshTimeoutRef.current);
       }
     };
-  }, [cartManager, refreshCart]);
+  }, [cartManager]);
 
   const addItem = useCallback(async (variantId: string, quantity: number = 1) => {
     try {

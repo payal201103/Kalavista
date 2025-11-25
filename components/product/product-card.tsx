@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo, memo, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ShoppingCart, Heart } from 'lucide-react';
@@ -19,30 +19,37 @@ interface ProductCardProps {
   className?: string;
 }
 
-export default function ProductCard({ product, className = '' }: ProductCardProps) {
+function ProductCard({ product, className = '' }: ProductCardProps) {
   const [isLoading, setIsLoading] = useState(false);
   const { addItem } = useCart();
   const { showNotification } = useCartNotification();
   const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
 
-  const primaryImage = getProductImage(product);
+  // Memoize expensive calculations
+  const primaryImage = useMemo(() => getProductImage(product), [product]);
   const variantEdges = product?.variants?.edges || [];
-  const firstAvailableVariant = variantEdges.find(({ node }) => {
-    if (!node.availableForSale) return false;
-    if (typeof node.quantityAvailable === 'number') {
-      return node.quantityAvailable > 0;
-    }
-    return true;
-  })?.node;
-  const fallbackVariant = variantEdges[0]?.node;
-  const variant = firstAvailableVariant || fallbackVariant;
-  const onSale = isProductOnSale(product);
+  
+  const { firstAvailableVariant, fallbackVariant, variant, isAvailable, onSale } = useMemo(() => {
+    const firstAvailable = variantEdges.find(({ node }) => {
+      if (!node.availableForSale) return false;
+      if (typeof node.quantityAvailable === 'number') {
+        return node.quantityAvailable > 0;
+      }
+      return true;
+    })?.node;
+    const fallback = variantEdges[0]?.node;
+    return {
+      firstAvailableVariant: firstAvailable,
+      fallbackVariant: fallback,
+      variant: firstAvailable || fallback,
+      isAvailable: Boolean(firstAvailable),
+      onSale: isProductOnSale(product),
+    };
+  }, [variantEdges, product]);
+
   const isWishlisted = isInWishlist(product.id);
 
-  // Check if product is available for sale
-  const isAvailable = Boolean(firstAvailableVariant);
-
-  const handleAddToCart = async (e: React.MouseEvent) => {
+  const handleAddToCart = useCallback(async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
 
@@ -59,16 +66,18 @@ export default function ProductCard({ product, className = '' }: ProductCardProp
         description: `${product.title} has been added to your cart.`,
       });
     } catch (error) {
-      console.error('Error adding to cart:', error);
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Error adding to cart:', error);
+      }
       toast.error('Failed to add to cart', {
         description: 'Please try again.',
       });
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [isAvailable, firstAvailableVariant, addItem, showNotification, product.title]);
 
-  const handleWishlist = (e: React.MouseEvent) => {
+  const handleWishlist = useCallback((e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
 
@@ -81,10 +90,12 @@ export default function ProductCard({ product, className = '' }: ProductCardProp
         toast.success('Added to wishlist');
       }
     } catch (error) {
-      console.error('Error updating wishlist:', error);
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Error updating wishlist:', error);
+      }
       toast.error('Failed to update wishlist');
     }
-  };
+  }, [isWishlisted, removeFromWishlist, addToWishlist, product]);
 
   return (
     <Card
@@ -187,3 +198,10 @@ export default function ProductCard({ product, className = '' }: ProductCardProp
     </Card>
   );
 }
+
+// Memoize ProductCard to prevent unnecessary re-renders
+export default memo(ProductCard, (prevProps, nextProps) => {
+  // Only re-render if product ID or className changes
+  return prevProps.product.id === nextProps.product.id && 
+         prevProps.className === nextProps.className;
+});

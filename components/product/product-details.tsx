@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import { Minus, Plus, Heart, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -97,16 +97,18 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
     }
   };
 
-  // Extract unique option names and values
-  const productOptions = product.variants.edges.reduce((acc, { node: variant }) => {
-    variant.selectedOptions.forEach(option => {
-      if (!acc[option.name]) {
-        acc[option.name] = new Set();
-      }
-      acc[option.name].add(option.value);
-    });
-    return acc;
-  }, {} as Record<string, Set<string>>);
+  // Extract unique option names and values - memoized for performance
+  const productOptions = useMemo(() => {
+    return product.variants.edges.reduce((acc, { node: variant }) => {
+      variant.selectedOptions.forEach(option => {
+        if (!acc[option.name]) {
+          acc[option.name] = new Set();
+        }
+        acc[option.name].add(option.value);
+      });
+      return acc;
+    }, {} as Record<string, Set<string>>);
+  }, [product.variants.edges]);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">

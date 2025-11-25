@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useState, useEffect } from 'react';
+import { Suspense, useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
@@ -12,7 +12,6 @@ import { ShopifyProduct } from '@/types/shopify';
 
 function ProductsContent() {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
-  const [filteredProducts, setFilteredProducts] = useState<ShopifyProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [collections, setCollections] = useState<string[]>([]);
@@ -37,7 +36,6 @@ function ProductsContent() {
       try {
         const { products: fetchedProducts } = await getProducts({ first: 20 });
         setProducts(fetchedProducts);
-        setFilteredProducts(fetchedProducts);
 
         // Extract unique collections from tags or vendors
         const uniqueCollections = Array.from(
@@ -64,8 +62,8 @@ function ProductsContent() {
     loadProducts();
   }, []);
 
-  // Apply filters
-  useEffect(() => {
+  // Apply filters with useMemo for performance
+  const filteredProducts = useMemo(() => {
     let filtered = [...products];
 
     // In stock filter
@@ -109,15 +107,22 @@ function ProductsContent() {
       );
     }
 
-    setFilteredProducts(filtered);
-    setCurrentPage(1); // Reset to first page when filters change
+    return filtered;
   }, [filters, products]);
 
-  // Calculate pagination
-  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
-  const startIndex = (currentPage - 1) * itemsPerPage;
-  const endIndex = startIndex + itemsPerPage;
-  const currentProducts = filteredProducts.slice(startIndex, endIndex);
+  // Reset to first page when filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filters]);
+
+  // Memoize pagination calculations
+  const { totalPages, currentProducts } = useMemo(() => {
+    const total = Math.ceil(filteredProducts.length / itemsPerPage);
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    const current = filteredProducts.slice(startIndex, endIndex);
+    return { totalPages: total, currentProducts: current };
+  }, [filteredProducts, currentPage, itemsPerPage]);
 
   // Pagination handlers
   const goToPage = (page: number) => {
