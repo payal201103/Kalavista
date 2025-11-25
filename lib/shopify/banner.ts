@@ -1,31 +1,77 @@
-// banner.ts
 import { shopifyFetch } from "./client";
 import { GET_BANNER_QUERY } from "./queries";
 
-export async function getBanners(first = 10) {
-  const res = await shopifyFetch({
-    query: GET_BANNER_QUERY,
-    variables: { first },
-  });
+export interface Banner {
+  id: string;
+  handle: string;
+  title?: string;
+  description?: string;
+  image?: {
+    url: string;
+    altText?: string;
+    width?: number;
+    height?: number;
+  };
+}
 
-  const metaobjects = res?.data?.metaobjects?.edges || [];
+export async function getBanner(): Promise<Banner | null> {
+  try {
+    const res = await shopifyFetch<{
+      data?: {
+        metaobjects?: {
+          edges?: Array<{
+            node: {
+              id: string;
+              handle: string;
+              fields: Array<{
+                key: string;
+                value: string;
+                reference?: {
+                  image?: {
+                    url: string;
+                    altText?: string;
+                    width?: number;
+                    height?: number;
+                  };
+                };
+              }>;
+            };
+          }>;
+        };
+      };
+    }>({
+      query: GET_BANNER_QUERY,
+      variables: { first: 1 },
+      cache: 'force-cache',
+      tags: ['banners'],
+      revalidate: 3600,
+    });
 
-  const items = metaobjects.map((edge: any) => {
-    const fields = edge.node.fields.reduce((acc: any, field: any) => {
+    const edges = res?.data?.metaobjects?.edges;
+    if (!edges || edges.length === 0) {
+      return null;
+    }
+
+    const node = edges[0].node;
+    const fields = node.fields.reduce((acc: any, field: any) => {
       if (field.key === "image" && field.reference?.image) {
         acc.image = field.reference.image;
       } else {
         acc[field.key] = field.value;
       }
       return acc;
-    }, {})
+    }, {});
 
     return {
-      id: edge.node.id,
-      handle: edge.node.handle,
-      ...fields
+      id: node.id,
+      handle: node.handle,
+      ...fields,
     };
-  });
-
-  return items;
+  } catch (error) {
+    if (process.env.NODE_ENV === 'development') {
+      console.error('Error fetching banner:', error);
+    }
+    return null;
+  }
 }
+
