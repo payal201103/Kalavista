@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useCart } from '@/hooks/use-cart';
+import { useCart } from '@/contexts/CartProvider';
 import { ShoppingBag } from 'lucide-react';
 
 interface BuyNowButtonProps {
@@ -71,7 +71,7 @@ export default function BuyNowButton({
                 }`}
         >
             <ShoppingBag className="h-5 w-5" />
-            {processing ? "Processing..." : isDisabled && disabled ? "Sold Out" : "Buy Now"}
+            {processing ? "Processing..." : disabled ? "Sold Out" : "Buy Now"}
         </button>
     );
 }

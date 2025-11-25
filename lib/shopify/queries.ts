@@ -164,7 +164,8 @@ export const GET_PRODUCT_RECOMMENDATIONS_QUERY = `
       id
       title
       handle
-      images(first: 1) {
+      description
+      images(first: 10) {
         edges {
           node {
             id
@@ -175,8 +176,41 @@ export const GET_PRODUCT_RECOMMENDATIONS_QUERY = `
           }
         }
       }
+      variants(first: 250) {
+        edges {
+          node {
+            id
+            title
+            price {
+              amount
+              currencyCode
+            }
+            compareAtPrice {
+              amount
+              currencyCode
+            }
+            availableForSale
+            quantityAvailable
+            selectedOptions {
+              name
+              value
+            }
+            image {
+              id
+              url
+              altText
+              width
+              height
+            }
+          }
+        }
+      }
       priceRange {
         minVariantPrice {
+          amount
+          currencyCode
+        }
+        maxVariantPrice {
           amount
           currencyCode
         }
@@ -187,6 +221,9 @@ export const GET_PRODUCT_RECOMMENDATIONS_QUERY = `
           currencyCode
         }
       }
+      tags
+      vendor
+      productType
     }
   }
 `;
@@ -314,7 +351,12 @@ export const GET_COLLECTION_PRODUCTS_BY_ID_QUERY = `
                     amount
                     currencyCode
                   }
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
                   availableForSale
+                  quantityAvailable
                   selectedOptions {
                     name
                     value

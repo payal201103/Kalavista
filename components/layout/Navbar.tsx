@@ -5,6 +5,7 @@ import { useCart } from "@/contexts/CartProvider";
 import { useCartNotification } from "@/contexts/CartContext";
 import { useWishlist } from "@/contexts/WishlistContext";
 import Link from "next/link";
+import { CustomerManager } from "@/lib/shopify/customers";
 
 // Demo component with mock data - remove this and use your actual hooks
 function useMockCart() {
