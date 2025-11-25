@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { useCart } from '@/hooks/use-cart';
+import { useCart } from '@/contexts/CartProvider';
 import { useRazorpay } from '@/hooks/use-razorpay';
 import { formatPrice } from '@/lib/shopify/products';
 import type { RazorpayResponse } from '@/types/razorpay';

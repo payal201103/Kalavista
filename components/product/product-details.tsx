@@ -32,6 +32,17 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
   const [isWishlisted, setIsWishlisted] = useState(false);
 
   const onSale = isProductOnSale(product);
+  const quantityAvailable = selectedVariant?.quantityAvailable ?? 0;
+  const lowStockThreshold = 10;
+  const isSoldOut =
+    !selectedVariant?.availableForSale || quantityAvailable <= 0;
+  const isLowStock =
+    !isSoldOut &&
+    quantityAvailable > 0 &&
+    quantityAvailable <= lowStockThreshold;
+  const maxPurchasableQuantity = isSoldOut
+    ? 0
+    : quantityAvailable || 99;
 
   const handleOptionChange = (optionName: string, optionValue: string) => {
     const newSelectedOptions = { ...selectedOptions, [optionName]: optionValue };
@@ -53,8 +64,12 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
   };
 
   const handleQuantityChange = (change: number) => {
+    if (isSoldOut) return;
     const newQuantity = quantity + change;
-    if (newQuantity >= 1 && newQuantity <= (selectedVariant?.quantityAvailable || 99)) {
+    if (
+      newQuantity >= 1 &&
+      (maxPurchasableQuantity === 0 || newQuantity <= maxPurchasableQuantity)
+    ) {
       setQuantity(newQuantity);
     }
   };
@@ -128,6 +143,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
               <button
                 key={image.id}
                 onClick={() => setSelectedImageIndex(index)}
+                aria-label={`View product image ${index + 1}`}
                 className={`relative aspect-square overflow-hidden rounded-md border-2 transition-colors ${selectedImageIndex === index
                   ? 'border-primary'
                   : 'border-transparent hover:border-gray-300'
@@ -171,16 +187,16 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
             )}
           </div>
 
-          {selectedVariant?.availableForSale ? (
-            <Badge variant="outline" className="text-green-600 border-green-600">
-              In Stock
-              {selectedVariant.quantityAvailable && selectedVariant.quantityAvailable <= 10 && (
-                <span className="ml-1">({selectedVariant.quantityAvailable} left)</span>
-              )}
+          {isSoldOut ? (
+            <Badge variant="outline" className="text-red-600 border-red-600">
+              Sold Out
             </Badge>
           ) : (
-            <Badge variant="outline" className="text-red-600 border-red-600">
-              Out of Stock
+            <Badge variant="outline" className="text-green-600 border-green-600">
+              In Stock
+              {isLowStock && (
+                <span className="ml-1">({quantityAvailable} left)</span>
+              )}
             </Badge>
           )}
         </div>
@@ -225,7 +241,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                 size="icon"
                 className="rounded-full hover:bg-white/20 text-white h-10 w-10"
                 onClick={() => handleQuantityChange(-1)}
-                disabled={quantity <= 1}
+                disabled={isSoldOut || quantity <= 1}
               >
                 <Minus className="h-5 w-5" />
               </Button>
@@ -241,7 +257,11 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                 size="icon"
                 className="rounded-full hover:bg-white/20 text-white h-10 w-10"
                 onClick={() => handleQuantityChange(1)}
-                disabled={quantity >= (selectedVariant?.quantityAvailable || 99)}
+                disabled={
+                  isSoldOut ||
+                  (maxPurchasableQuantity !== 0 &&
+                    quantity >= maxPurchasableQuantity)
+                }
               >
                 <Plus className="h-5 w-5" />
               </Button>
@@ -281,7 +301,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
               productTitle={product.title}
               quantity={quantity}
               className="w-full rounded-full bg-[#323232] text-white"
-              disabled={!selectedVariant?.availableForSale}
+              disabled={isSoldOut}
             />
           </div>
           <div className='flex-1'>
@@ -290,7 +310,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
               productId={product.id}
               quantity={quantity}
               isCustomTailored={false}
-              disabled={!selectedVariant?.availableForSale}
+              disabled={isSoldOut}
             />
           </div>
         </div>

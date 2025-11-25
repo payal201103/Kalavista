@@ -26,25 +26,34 @@ export default function ProductCard({ product, className = '' }: ProductCardProp
   const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
 
   const primaryImage = getProductImage(product);
-  const variant = product?.variants?.edges[0]?.node;
+  const variantEdges = product?.variants?.edges || [];
+  const firstAvailableVariant = variantEdges.find(({ node }) => {
+    if (!node.availableForSale) return false;
+    if (typeof node.quantityAvailable === 'number') {
+      return node.quantityAvailable > 0;
+    }
+    return true;
+  })?.node;
+  const fallbackVariant = variantEdges[0]?.node;
+  const variant = firstAvailableVariant || fallbackVariant;
   const onSale = isProductOnSale(product);
   const isWishlisted = isInWishlist(product.id);
 
   // Check if product is available for sale
-  const isAvailable = variant?.availableForSale ?? false;
+  const isAvailable = Boolean(firstAvailableVariant);
 
   const handleAddToCart = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
 
-    if (!isAvailable || !variant) {
+    if (!isAvailable || !firstAvailableVariant) {
       toast.error('This product is currently unavailable');
       return;
     }
 
     setIsLoading(true);
     try {
-      await addItem(variant.id, 1);
+      await addItem(firstAvailableVariant.id, 1);
       showNotification(product.title);
       toast.success('Added to cart!', {
         description: `${product.title} has been added to your cart.`,
@@ -119,7 +128,7 @@ export default function ProductCard({ product, className = '' }: ProductCardProp
             aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
           >
             <Heart
-              className={`h-5 w-5 transition-colors ${isWishlisted ? 'fill-red-500 text-red-500' : 'text-gray-600'
+              className={`h-5 w-5 transition-colors ${isWishlisted ? 'fill-[#323232] text-[#323232]' : 'text-gray-600'
                 }`}
             />
           </button>

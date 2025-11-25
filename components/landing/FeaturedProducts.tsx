@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { Button } from "../ui/button";
-import { Card, CardContent } from "../ui/card";
-import Image from "next/image";
-import { formatPrice, getFeaturedProducts, getProductImage } from "@/lib/shopify/products";
-import AddToCartButton from "../AddToCartButton";
+import { getFeaturedProducts } from "@/lib/shopify/products";
+import ProductCard from "@/components/product/product-card";
 
 export default async function FeaturedProducts() {
     try {
@@ -34,52 +32,9 @@ export default async function FeaturedProducts() {
 
                     {/* Product Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {products.map((product) => {
-                            const image = getProductImage(product);
-                            const price = formatPrice(
-                                product.priceRange.minVariantPrice.amount,
-                                product.priceRange.minVariantPrice.currencyCode
-                            );
-                            const variant = product.variants.edges[0].node;
-
-                            return (
-                                <Card
-                                    key={product.id}
-                                    className="overflow-hidden rounded-3xl border hover:border-r-4 hover:border-r-black hover:border-b-4 hover:border-b-black hover:shadow-xl transition-all flex flex-col"
-                                >
-                                    <Link href={`/products/${product.handle}`} className="flex-grow flex flex-col">
-                                        <div className="relative aspect-square">
-                                            {image && (
-                                                <Image
-                                                    src={image.url}
-                                                    alt={image.altText || product.title}
-                                                    fill
-                                                    className="object-cover !rounded-3xl p-3"
-                                                />
-                                            )}
-                                        </div>
-
-                                        <CardContent className="p-4 flex-grow flex flex-col">
-                                            <h3 className="font-normal mb-1 font-bangers text-xl text-[#323232]">
-                                                {product.title}
-                                            </h3>
-                                            <p className="font-comicNeue text-sm mb-1">6-inch-scale Marvel</p>
-                                            <p className="text-lg font-bold mt-auto">{price}</p>
-                                        </CardContent>
-                                    </Link>
-
-                                    <div className="p-4 pt-0 mt-auto">
-                                        <AddToCartButton
-                                            variantId={variant.id}
-                                            variant={variant}
-                                            productTitle={product.title}
-                                            quantity={1}
-                                            className="w-full rounded-full bg-[#323232] text-white"
-                                        />
-                                    </div>
-                                </Card>
-                            );
-                        })}
+                        {products.map((product) => (
+                            <ProductCard key={product.id} product={product} />
+                        ))}
                     </div>
 
                 </div>
