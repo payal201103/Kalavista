@@ -1,3 +1,79 @@
+
+//HeroSection Queries
+export const GET_HERO_SECTIONS_QUERY = `
+  query getHeroSection($first: Int!) {
+    metaobjects(type: "herosection", first: $first) {
+      edges {
+        node {
+          id
+          handle
+          fields {
+            key
+            value
+            reference {
+              ... on MediaImage {
+                id
+                image {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+            references(first: 10) {
+              edges {
+                node {
+                  ... on MediaImage {
+                    id
+                    image {
+                      url
+                      altText
+                      width
+                      height
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+//Product Banner Queries 
+export const GET_BANNER_QUERY = `
+  query getBanner($first: Int!) {
+    metaobjects(type: "banner", first: $first) {
+      edges {
+        node {
+          id
+          handle
+          fields {
+            key
+            value
+            reference {
+              ... on MediaImage {
+                id
+                image {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+
+
 // Product Queries
 export const GET_PRODUCTS_QUERY = `
   query getProducts($first: Int!, $after: String, $sortKey: ProductSortKeys, $reverse: Boolean, $query: String) {
