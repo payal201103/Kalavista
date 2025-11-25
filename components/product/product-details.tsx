@@ -2,19 +2,15 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Minus, Plus, ShoppingCart, Heart, Share2, Truck, Shield, RotateCcw } from 'lucide-react';
+import { Minus, Plus, Heart, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
 import { ShopifyProduct, ShopifyVariant } from '@/types/shopify';
 import { formatPrice, isProductOnSale, getVariantByOptions } from '@/lib/shopify/products';
-import { CartManager } from '@/lib/shopify/cart';
-import { useCart } from '@/contexts/CartProvider';
-import { useCartNotification } from '@/contexts/CartNotificationContext';
-import { useGlobalCartEvents } from '@/lib/global-cart-events';
 import BuyNowButton from '../BuyNowButton';
+import AddToCartButton from '../AddToCartButton';
 
 interface ProductDetailsProps {
   product: ShopifyProduct;
@@ -33,12 +29,8 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
   });
   const [quantity, setQuantity] = useState(1);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
-  const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
-  const cartManager = CartManager.getInstance();
-  const { addItem } = useCart();
-  const { showNotification } = useCartNotification();
-  const { notifyItemAdded } = useGlobalCartEvents();
+
   const onSale = isProductOnSale(product);
 
   const handleOptionChange = (optionName: string, optionValue: string) => {
@@ -64,27 +56,6 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
     const newQuantity = quantity + change;
     if (newQuantity >= 1 && newQuantity <= (selectedVariant?.quantityAvailable || 99)) {
       setQuantity(newQuantity);
-    }
-  };
-
-  const handleAddToCart = async () => {
-    if (!selectedVariant?.availableForSale) return;
-
-    setIsAddingToCart(true);
-    try {
-      await cartManager.addItem(selectedVariant.id, quantity);
-      toast.success('Added to cart!', {
-        description: `${quantity} x ${product.title} added to your cart.`,
-      });
-      // Notify global cart events system (this will auto-open the cart drawer)
-      notifyItemAdded(product.id, selectedVariant.id, quantity);
-    } catch (error) {
-      toast.error('Failed to add to cart', {
-        description: 'Please try again.',
-      });
-      console.error('Error adding to cart:', error);
-    } finally {
-      setIsAddingToCart(false);
     }
   };
 
@@ -231,8 +202,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                     size="sm"
                     disabled={!isAvailable}
                     onClick={() => handleOptionChange(optionName, value)}
-                    className={`${!isAvailable ? 'opacity-50 cursor-not-allowed' : ''
-                      }`}
+                    className={`${!isAvailable ? 'opacity-50 cursor-not-allowed' : ''}`}
                   >
                     {value}
                   </Button>
@@ -247,10 +217,8 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
           <label className="text-sm font-medium">Quantity:</label>
 
           <div className="flex items-center justify-between h-12 w-full">
-
             {/* Quantity Box */}
             <div className="flex items-center bg-[#323232] text-white rounded-full px-4 h-12 gap-3">
-
               {/* Minus Button */}
               <Button
                 variant="ghost"
@@ -288,8 +256,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                 className="rounded-full h-12 w-12"
               >
                 <Heart
-                  className={`h-5 w-5 ${isWishlisted ? "fill-red-500 text-red-500" : ""
-                    }`}
+                  className={`h-5 w-5 ${isWishlisted ? "fill-red-500 text-red-500" : ""}`}
                 />
               </Button>
 
@@ -302,49 +269,31 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                 <Share2 className="h-5 w-5" />
               </Button>
             </div>
-
           </div>
         </div>
 
-        {/* Add to Cart + Buy Now */}
         <div className="flex gap-3 w-full">
-          {/* Add to Cart */}
-          <Button
-            onClick={handleAddToCart}
-            disabled={!selectedVariant?.availableForSale || isAddingToCart}
-            className="bg-[#323232] rounded-full hover:bg-[#323232]/90 text-white flex-1 h-12"
-          >
-            <ShoppingCart className="mr-2 h-4 w-4" />
-            {isAddingToCart ? "Adding..." : "Add to Cart"}
-          </Button>
-
-          {/* Buy Now */}
-          <BuyNowButton
-            variantId={selectedVariant?.id || null}
-            productId={product.id}
-            quantity={quantity}
-            isCustomTailored={false}
-          />
+          <div className='flex-1'>
+            <AddToCartButton
+              variantId={selectedVariant.id}
+              variant={selectedVariant}
+              productId={product.id}
+              productTitle={product.title}
+              quantity={quantity}
+              className="w-full rounded-full bg-[#323232] text-white"
+              disabled={!selectedVariant?.availableForSale}
+            />
+          </div>
+          <div className='flex-1'>
+            <BuyNowButton
+              variantId={selectedVariant?.id || null}
+              productId={product.id}
+              quantity={quantity}
+              isCustomTailored={false}
+              disabled={!selectedVariant?.availableForSale}
+            />
+          </div>
         </div>
-
-        {/* Product Features */}
-        {/* <div className="grid grid-cols-3 gap-4 py-6 border-y">
-          <div className="text-center">
-            <Truck className="h-6 w-6 mx-auto mb-2 text-muted-foreground" />
-            <p className="text-sm font-medium">Free Shipping</p>
-            <p className="text-xs text-muted-foreground">On orders over $50</p>
-          </div>
-          <div className="text-center">
-            <RotateCcw className="h-6 w-6 mx-auto mb-2 text-muted-foreground" />
-            <p className="text-sm font-medium">Easy Returns</p>
-            <p className="text-xs text-muted-foreground">30-day return policy</p>
-          </div>
-          <div className="text-center">
-            <Shield className="h-6 w-6 mx-auto mb-2 text-muted-foreground" />
-            <p className="text-sm font-medium">Warranty</p>
-            <p className="text-xs text-muted-foreground">1-year guarantee</p>
-          </div>
-        </div> */}
 
         {/* Product Tabs */}
         <Tabs defaultValue="description" className="w-full">
