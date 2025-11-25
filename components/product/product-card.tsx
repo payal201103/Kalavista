@@ -12,6 +12,7 @@ import { formatPrice, isProductOnSale, getProductImage } from '@/lib/shopify/pro
 import { useCart } from '@/contexts/CartProvider';
 import { useCartNotification } from '@/contexts/CartNotificationContext';
 import { useWishlist } from '@/contexts/WishlistContext';
+import { toast } from 'sonner';
 
 interface ProductCardProps {
   product: ShopifyProduct;
@@ -29,18 +30,30 @@ export default function ProductCard({ product, className = '' }: ProductCardProp
   const onSale = isProductOnSale(product);
   const isWishlisted = isInWishlist(product.id);
 
+  // Check if product is available for sale
+  const isAvailable = variant?.availableForSale ?? false;
+
   const handleAddToCart = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
 
-    if (!variant?.availableForSale) return;
+    if (!isAvailable || !variant) {
+      toast.error('This product is currently unavailable');
+      return;
+    }
 
     setIsLoading(true);
     try {
       await addItem(variant.id, 1);
       showNotification(product.title);
+      toast.success('Added to cart!', {
+        description: `${product.title} has been added to your cart.`,
+      });
     } catch (error) {
       console.error('Error adding to cart:', error);
+      toast.error('Failed to add to cart', {
+        description: 'Please try again.',
+      });
     } finally {
       setIsLoading(false);
     }
@@ -50,10 +63,17 @@ export default function ProductCard({ product, className = '' }: ProductCardProp
     e.preventDefault();
     e.stopPropagation();
 
-    if (isWishlisted) {
-      removeFromWishlist(product.id);
-    } else {
-      addToWishlist(product);
+    try {
+      if (isWishlisted) {
+        removeFromWishlist(product.id);
+        toast.success('Removed from wishlist');
+      } else {
+        addToWishlist(product);
+        toast.success('Added to wishlist');
+      }
+    } catch (error) {
+      console.error('Error updating wishlist:', error);
+      toast.error('Failed to update wishlist');
     }
   };
 
@@ -79,14 +99,14 @@ export default function ProductCard({ product, className = '' }: ProductCardProp
           )}
 
           {/* Sale Badge */}
-          {onSale && (
+          {onSale && isAvailable && (
             <Badge className="absolute top-5 left-5 bg-red-500 hover:bg-red-600 text-white font-bangers text-sm px-3 py-1 rounded-full z-10">
               SALE
             </Badge>
           )}
 
           {/* Sold Out Badge */}
-          {!variant?.availableForSale && (
+          {!isAvailable && (
             <Badge className="absolute top-5 left-5 bg-gray-800 hover:bg-gray-900 text-white font-bangers text-sm px-3 py-1 rounded-full z-10">
               SOLD OUT
             </Badge>
@@ -148,11 +168,11 @@ export default function ProductCard({ product, className = '' }: ProductCardProp
       <div className="p-4 pt-0 mt-auto">
         <Button
           onClick={handleAddToCart}
-          disabled={!variant?.availableForSale || isLoading}
+          disabled={!isAvailable || isLoading}
           className="w-full rounded-full bg-[#323232] text-white hover:bg-[#323232]/90 font-comicNeue disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <ShoppingCart className="h-4 w-4 mr-2" />
-          {isLoading ? 'Adding...' : !variant?.availableForSale ? 'Sold Out' : 'Add to Cart'}
+          {isLoading ? 'Adding...' : !isAvailable ? 'Sold Out' : 'Add to Cart'}
         </Button>
       </div>
     </Card>

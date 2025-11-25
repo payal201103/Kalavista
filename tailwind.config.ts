@@ -22,6 +22,8 @@ const config: Config = {
         barlow: ['var(--font-barlow)'],
         bangers: ['var(--font-bangers)'],
         comicNeue: ['var(--font-comic-neue)'],
+        inter: ["var(--font-inter)"],
+        roboto: ["var(--font-roboto)"],
         // set default sans to barlow for utility classes that use 'font-sans'
         sans: ['var(--font-barlow)'],
       },

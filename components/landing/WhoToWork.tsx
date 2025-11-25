@@ -1,6 +1,6 @@
 export default function WhoToWork() {
     return (
-        <section className="relative bg-gradient-to-r from-[#B501411A] to-[#FFC70033] rounded-[40px] border-r-4 border-b-4 my-8 border-black p-6 md:p-10 mx-4 md:mx-20 
+        <section className="relative bg-gradient-to-r from-[#B501411A] to-[#FFC70033] rounded-[40px] border-r-4 border-b-4 my-8 mt-36 border-black p-6 md:p-10 mx-4 md:mx-20 
         flex flex-col md:flex-row items-start md:items-center gap-8">
 
             <div className="absolute inset-0 -top-40 -left-5 w-56">

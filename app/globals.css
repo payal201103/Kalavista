@@ -31,6 +31,8 @@
     --font-bangers: 'Bangers', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
     --font-comic-neue: 'Comic Neue', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
     --font-barlow: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --font-inter: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --font-roboto: 'Roboto', system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial;
   }
 
   .font-bangers {
@@ -44,6 +46,14 @@
 .font-barlow {
   font-family: var(--font-barlow);
 }
+
+  .font-inter {
+    font-family: var(--font-inter);
+  }
+
+  .font-roboto {
+    font-family: var(--font-roboto);
+  }
 
   .dark {
     --background: 0 0% 3.9%;
