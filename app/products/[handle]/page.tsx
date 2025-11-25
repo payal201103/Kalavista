@@ -5,6 +5,8 @@ import { getProduct, getProductRecommendations, getAllProductHandles } from '@/l
 import ProductDetails from '@/components/product/product-details';
 import ProductRecommendations from '@/components/product/product-recommendations';
 import Banner from '@/components/Banner';
+import BannerImage from '@/components/BannerImage';
+import BannerImageServer from '@/components/BannerImage';
 
 interface ProductPageProps {
   params: Promise<{
@@ -14,7 +16,6 @@ interface ProductPageProps {
 
 export async function generateStaticParams() {
   try {
-    // Get all product handles from Shopify for static generation
     const handles = await getAllProductHandles();
 
     return handles.map((handle: string) => ({
@@ -22,7 +23,6 @@ export async function generateStaticParams() {
     }));
   } catch (error) {
     console.error('Error generating static params:', error);
-    // Return empty array as fallback - pages will be generated on-demand
     return [];
   }
 }
@@ -94,7 +94,6 @@ async function ProductRecommendationsWrapper({ productId }: { productId: string 
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
-  // First, try to get the product to extract the ID for recommendations
   let productId: string | null = null;
   const { handle } = await params;
 

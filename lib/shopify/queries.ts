@@ -72,6 +72,63 @@ export const GET_BANNER_QUERY = `
   }
 `;
 
+//Model Image Queries
+export const GET_MODEL_QUERY = `
+  query getModel($first: Int!) {
+    metaobjects(type: "model", first: $first) {
+      edges {
+        node {
+          id
+          handle
+          fields {
+            key
+            value
+            reference {
+              ... on MediaImage {
+                id
+                image {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+// logo.ts (in queries.ts)
+export const GET_LOGO_QUERY = `
+  query getLogo($first: Int!) {
+    metaobjects(type: "logo", first: $first) {
+      edges {
+        node {
+          id
+          handle
+          fields {
+            key
+            value
+            reference {
+              ... on MediaImage {
+                id
+                image {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
 
 
 // Product Queries

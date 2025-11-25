@@ -15,10 +15,16 @@ export interface FilterState {
     adults: boolean;
 }
 
+export interface CollectionOption {
+    id: string;
+    title: string;
+    handle: string;
+}
+
 interface ProductFiltersProps {
     filters: FilterState;
     onFilterChange: (filters: FilterState) => void;
-    collections: string[];
+    collections: CollectionOption[];
     maxPrice?: number;
 }
 
@@ -85,33 +91,41 @@ export default function ProductFilters({
 
             {/* Collection List */}
             <div className="mb-6">
-                <Label className="text-sm font-medium mb-4 block">Collection List</Label>
-                <div className="space-y-3 max-h-64 overflow-y-auto">
-                    {collections.map((collection, index) => (
-                        <div key={index} className="flex items-center space-x-2">
-                            <Checkbox
-                                id={`collection-${index}`}
-                                checked={localFilters.collections.includes(collection)}
-                                onCheckedChange={(checked) => {
-                                    const newCollections = checked
-                                        ? [...localFilters.collections, collection]
-                                        : localFilters.collections.filter((c) => c !== collection);
-                                    updateFilters({ collections: newCollections });
-                                }}
-                            />
-                            <label
-                                htmlFor={`collection-${index}`}
-                                className="text-sm cursor-pointer"
-                            >
-                                {collection}
-                            </label>
-                        </div>
-                    ))}
-                </div>
+                <Label className="text-sm font-medium mb-4 block">
+                    Collection List ({collections.length})
+                </Label>
+                
+                {collections.length === 0 ? (
+                    <div className="text-sm text-gray-500 py-4">
+                        Loading collections...
+                    </div>
+                ) : (
+                    <div className="space-y-3 max-h-64 overflow-y-auto pr-2">
+                        {collections.map((collection) => (
+                            <div key={collection.id} className="flex items-center space-x-2">
+                                <Checkbox
+                                    id={`collection-${collection.id}`}
+                                    checked={localFilters.collections.includes(collection.handle)}
+                                    onCheckedChange={(checked) => {
+                                        const newCollections = checked
+                                            ? [...localFilters.collections, collection.handle]
+                                            : localFilters.collections.filter((c) => c !== collection.handle);
+                                        updateFilters({ collections: newCollections });
+                                    }}
+                                />
+                                <label
+                                    htmlFor={`collection-${collection.id}`}
+                                    className="text-sm cursor-pointer flex-1"
+                                >
+                                    {collection.title}
+                                </label>
+                            </div>
+                        ))}
+                    </div>
+                )}
             </div>
 
             <hr className="my-4 border-gray-300" />
-
 
             {/* Ad Space (Optional) */}
             <div className="mt-8 bg-gray-200 rounded-lg h-64 flex items-center justify-center">
