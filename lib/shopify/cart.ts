@@ -164,7 +164,6 @@ export class CartManager {
         }
       } catch (error) {
         // Cart doesn't exist or there's an error, create a new one
-        console.log('Cart not found or error occurred, creating new cart:', error);
         this.cartId = null;
         if (typeof window !== 'undefined') {
           localStorage.removeItem('shopify-cart-id');
@@ -198,7 +197,6 @@ export class CartManager {
       return updatedCart;
     } catch (error) {
       // If cart doesn't exist, clear it and try again with a new cart
-      console.log('Cart error, creating new cart and retrying:', error);
       this.cartId = null;
       if (typeof window !== 'undefined') {
         localStorage.removeItem('shopify-cart-id');

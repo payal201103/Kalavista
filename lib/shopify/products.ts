@@ -121,7 +121,6 @@ export async function getFeaturedProducts(limit: number = 8, collectionHandle?: 
       };
     } catch (error) {
       console.error('Error fetching featured products with collection ID:', error);
-      console.log('Falling back to handle-based query');
     }
   }
 
@@ -139,9 +138,7 @@ export async function getNewArrivals(limit: number = 12, collectionHandle?: stri
   const configuredId = process.env.NEXT_PUBLIC_COLLECTION_ID;
   
   // Use collection ID if available and matches the request (or no specific handle requested)
-  if (configuredId && (!collectionHandle || collectionHandle === configuredHandle)) {
-    console.log(`Getting new arrivals from collection ID: ${configuredId}`);
-    
+  if (configuredId && (!collectionHandle || collectionHandle === configuredHandle)) {    
     try {
       const result = await shopifyFetch<{
         collection: {
@@ -179,7 +176,6 @@ export async function getNewArrivals(limit: number = 12, collectionHandle?: stri
       };
     } catch (error) {
       console.error('Error fetching new arrivals with collection ID:', error);
-      console.log('Falling back to handle-based query');
     }
   }
 
