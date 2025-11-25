@@ -6,46 +6,14 @@ import { useCartNotification } from "@/contexts/CartContext";
 import { useWishlist } from "@/contexts/WishlistContext";
 import Link from "next/link";
 
-// Demo component with mock data - remove this and use your actual hooks
-function useMockCart() {
-    const [itemCount, setItemCount] = useState(0);
-    return { itemCount };
-}
-
-function useMockCartNotification() {
-    const [notification, setNotification] = useState({ show: false, productName: "" });
-
-    // Demo: Show notification after 2 seconds
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setNotification({ show: true, productName: "Classic T-Shirt" });
-            setTimeout(() => {
-                setNotification({ show: false, productName: "" });
-            }, 3000);
-        }, 2000);
-        return () => clearTimeout(timer);
-    }, []);
-
-    return { notification };
-}
-
-function useMockWishlist() {
-    const [wishlistItems, setWishlistItems] = useState([]);
-    return { wishlistItems };
-}
-
 export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-    // REPLACE THESE WITH YOUR ACTUAL HOOKS:
     const { itemCount } = useCart();
     const { notification } = useCartNotification();
     const { wishlistItems } = useWishlist();
-
     const cartItemCount = itemCount || 0;
     const wishlistCount = wishlistItems?.length || 0;
 
-    // Prevent body scroll when mobile menu is open
     useEffect(() => {
         if (isMenuOpen) {
             document.body.style.overflow = "hidden";

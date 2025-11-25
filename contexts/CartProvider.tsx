@@ -7,6 +7,7 @@ import {
   getCartSubtotal
 } from '@/lib/shopify/cart';
 import { ShopifyCart, ShopifyCartLine } from '@/types/shopify';
+import AddToCartButton from '@/components/AddToCartButton';
 
 export interface CartItem {
   id: string;
@@ -167,6 +168,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     try {
       setIsAddingToCart(true);
       const updatedCart = await cartManager.addItem(variantId, quantity);
+      console.log("add to cart", AddToCartButton);
       setCart(updatedCart);
       setCheckoutUrl(updatedCart?.checkoutUrl || '');
       
