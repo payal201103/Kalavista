@@ -6,34 +6,8 @@ import { useCartNotification } from "@/contexts/CartContext";
 import { useWishlist } from "@/contexts/WishlistContext";
 import Link from "next/link";
 import { CustomerManager } from "@/lib/shopify/customers";
+import Logo from "../Logo";
 
-// Demo component with mock data - remove this and use your actual hooks
-function useMockCart() {
-    const [itemCount, setItemCount] = useState(0);
-    return { itemCount };
-}
-
-function useMockCartNotification() {
-    const [notification, setNotification] = useState({ show: false, productName: "" });
-
-    // Demo: Show notification after 2 seconds
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setNotification({ show: true, productName: "Classic T-Shirt" });
-            setTimeout(() => {
-                setNotification({ show: false, productName: "" });
-            }, 3000);
-        }, 2000);
-        return () => clearTimeout(timer);
-    }, []);
-
-    return { notification };
-}
-
-function useMockWishlist() {
-    const [wishlistItems, setWishlistItems] = useState([]);
-    return { wishlistItems };
-}
 
 export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -94,9 +68,7 @@ export default function Navbar() {
                     <div className="flex items-center justify-between">
                         {/* Logo */}
                         <Link href="/">
-                            <div className="text-2xl font-bold font-roboto text-[#FFFFFF]">
-                                Kalavista
-                            </div>
+                            <Logo />
                         </Link>
 
                         {/* Desktop Navigation Links */}

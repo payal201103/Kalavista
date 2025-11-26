@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import ModelSection from '../ModelSection';
 
 export default function ColorKit() {
     return (
@@ -21,17 +22,9 @@ export default function ColorKit() {
 
                     {/* Middle Image */}
                     <div className="w-full border rounded-2xl flex items-center justify-center border-[#9F9F9F]">
-                        <Image
-                            src="/images/color-kit/image-2.png"
-                            alt="Color kit product"
-                            width={400}
-                            height={600}
-                            className="w-full lg:h-[600px] object-cover rounded-2xl"
-                            sizes="(max-width: 768px) 100vw, 33vw"
-                        />
+                        <ModelSection />
                     </div>
 
-                    {/* Right Column (2 images) */}
                     <div className="flex flex-col gap-6">
                         <Image
                             src="/images/color-kit/image-2.png"
