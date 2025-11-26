@@ -5,6 +5,9 @@ import { getProduct, getProductRecommendations, getAllProductHandles } from '@/l
 import ProductDetails from '@/components/product/product-details';
 import ProductRecommendations from '@/components/product/product-recommendations';
 import Banner from '@/components/Banner';
+import WhyShopWithUs from '@/components/landing/WhyShopWithUs';
+import CustomerReviews from '@/components/landing/CustomerReviews';
+import FaqSection from '@/components/landing/FaqSection';
 
 interface ProductPageProps {
   params: Promise<{
@@ -122,6 +125,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </Suspense>
           </div>
         )}
+      </div>
+
+      <div>
+        <WhyShopWithUs />
+        <CustomerReviews />
+        <FaqSection />
       </div>
     </>
   );

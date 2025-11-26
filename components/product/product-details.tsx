@@ -204,7 +204,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
         </div>
 
         {/* Product Options */}
-        {Object.entries(productOptions).map(([optionName, optionValues]) => (
+        {/* {Object.entries(productOptions).map(([optionName, optionValues]) => (
           <div key={optionName} className="space-y-2">
             <label className="text-sm font-medium">{optionName}</label>
             <div className="flex flex-wrap gap-2">
@@ -228,7 +228,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
               })}
             </div>
           </div>
-        ))}
+        ))} */}
 
         {/* Quantity Selector */}
         <div className="space-y-2">
@@ -317,8 +317,54 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
           </div>
         </div>
 
+        <section>
+          <div className="prose prose-sm max-w-none">
+            {product.description ? (
+              <div dangerouslySetInnerHTML={{ __html: product.description }} />
+            ) : (
+              <p>No description available.</p>
+            )}
+          </div>
+        </section>
+
+        <section>
+          <div className="space-y-2">
+            <div className="flex ">
+              <span className="font-medium">Product Type:</span>
+              <span>{product.productType || 'N/A'}</span>
+            </div>
+            <div className="flex">
+              <span className="font-medium">Vendor:</span>
+              <span>{product.vendor || 'N/A'}</span>
+            </div>
+            {product.tags.length > 0 && (
+              <div className="flex ">
+                <span className="font-medium">Tags:</span>
+                <span> {product.tags.join(', ')}</span>
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section>
+          <div className="space-y-3">
+            <p className="text-sm">
+              <strong>Free Standard Shipping</strong> on orders over $50.
+            </p>
+            <p className="text-sm">
+              <strong>Express Shipping</strong> available for $9.99.
+            </p>
+            <p className="text-sm">
+              Orders placed before 2 PM EST ship the same day (Monday-Friday).
+            </p>
+            <p className="text-sm">
+              <strong>International Shipping</strong> available to select countries.
+            </p>
+          </div>
+        </section>
+
         {/* Product Tabs */}
-        <Tabs defaultValue="description" className="w-full">
+        {/* <Tabs defaultValue="description" className="w-full">
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="description">Description</TabsTrigger>
             <TabsTrigger value="details">Details</TabsTrigger>
@@ -367,7 +413,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
               </p>
             </div>
           </TabsContent>
-        </Tabs>
+        </Tabs> */}
       </div>
     </div>
   );
