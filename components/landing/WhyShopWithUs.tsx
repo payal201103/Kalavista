@@ -9,7 +9,7 @@ export default function WhyShopWithUs() {
                     Why Shop With Us?
                 </h2>
                 <p className="text-sm font-comicNeue text-[#626262]">
-                    Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                    From premium materials to magical designs — here’s what makes us special.
                 </p>
             </div>
 

@@ -31,7 +31,7 @@ export default function CustomerReviews() {
                     CUSTOMER REVIEWS
                 </h2>
                 <p className="text-sm font-comicNeue text-[#626262]">
-                    Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                    Stories of joy, creativity and colourful memories — straight from our customers.
                 </p>
             </div>
 
