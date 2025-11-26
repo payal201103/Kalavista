@@ -15,16 +15,10 @@ export interface FilterState {
     adults: boolean;
 }
 
-export interface CollectionOption {
-    id: string;
-    title: string;
-    handle: string;
-}
-
 interface ProductFiltersProps {
     filters: FilterState;
     onFilterChange: (filters: FilterState) => void;
-    collections: CollectionOption[];
+    collections: string[];
     maxPrice?: number;
 }
 
@@ -102,27 +96,68 @@ export default function ProductFilters({
                 ) : (
                     <div className="space-y-3 max-h-64 overflow-y-auto pr-2">
                         {collections.map((collection) => (
-                            <div key={collection.id} className="flex items-center space-x-2">
+                            <div key={collection} className="flex items-center space-x-2">
                                 <Checkbox
-                                    id={`collection-${collection.id}`}
-                                    checked={localFilters.collections.includes(collection.handle)}
+                                    id={`collection-${collection}`}
+                                    checked={localFilters.collections.includes(collection)}
                                     onCheckedChange={(checked) => {
                                         const newCollections = checked
-                                            ? [...localFilters.collections, collection.handle]
-                                            : localFilters.collections.filter((c) => c !== collection.handle);
+                                            ? [...localFilters.collections, collection]
+                                            : localFilters.collections.filter((c) => c !== collection);
                                         updateFilters({ collections: newCollections });
                                     }}
                                 />
                                 <label
-                                    htmlFor={`collection-${collection.id}`}
+                                    htmlFor={`collection-${collection}`}
                                     className="text-sm cursor-pointer flex-1"
                                 >
-                                    {collection.title}
+                                    {collection}
                                 </label>
                             </div>
                         ))}
                     </div>
                 )}
+            </div>
+
+            <hr className="my-4 border-gray-300" />
+
+            {/* Kids & Adults Filter */}
+            <div className="mb-6">
+                <Label className="text-sm font-medium mb-4 block">Age Group</Label>
+                
+                <div className="space-y-3">
+                    <div className="flex items-center space-x-2">
+                        <Checkbox
+                            id="kids-filter"
+                            checked={localFilters.onlyKids}
+                            onCheckedChange={(checked) => 
+                                updateFilters({ onlyKids: checked as boolean })
+                            }
+                        />
+                        <label
+                            htmlFor="kids-filter"
+                            className="text-sm cursor-pointer flex-1"
+                        >
+                            Kids Only
+                        </label>
+                    </div>
+                    
+                    <div className="flex items-center space-x-2">
+                        <Checkbox
+                            id="adults-filter"
+                            checked={localFilters.adults}
+                            onCheckedChange={(checked) => 
+                                updateFilters({ adults: checked as boolean })
+                            }
+                        />
+                        <label
+                            htmlFor="adults-filter"
+                            className="text-sm cursor-pointer flex-1"
+                        >
+                            Adults Only
+                        </label>
+                    </div>
+                </div>
             </div>
 
             <hr className="my-4 border-gray-300" />

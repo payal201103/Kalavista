@@ -72,6 +72,35 @@ export const GET_BANNER_QUERY = `
   }
 `;
 
+// GET BUDGET CARD QUERY
+export const GET_BUDGET_CARD_QUERY = `
+  query getBudgetCards($first: Int!) {
+    metaobjects(type: "budget_card", first: $first) {
+      edges {
+        node {
+          id
+          handle
+          fields {
+            key
+            value
+            reference {
+              ... on MediaImage {
+                id
+                image {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
 //Model Image Queries
 export const GET_MODEL_QUERY = `
   query getModel($first: Int!) {

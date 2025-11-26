@@ -158,9 +158,7 @@ export default function Navbar() {
                         <div className="p-6">
                             <div className="flex justify-between items-center mb-8">
                                 <Link href="/">
-                                    <div className="text-2xl font-bold text-[#FFFFFF]">
-                                        Kalavista
-                                    </div>
+                                    <Logo/>
                                 </Link>
                                 <button
                                     onClick={() => setIsMenuOpen(false)}

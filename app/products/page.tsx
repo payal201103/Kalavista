@@ -13,8 +13,6 @@ export default function ProductsPage() {
           <Banner />
         </Suspense>
       </div>
-
-      {/* Products Content */}
       <ProductsContent />
     </>
   );
