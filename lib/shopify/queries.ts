@@ -101,6 +101,35 @@ export const GET_BUDGET_CARD_QUERY = `
   }
 `;
 
+//Pop Image Queries
+export const GET_POP_CARD_QUERY = `
+  query getPopCard($first: Int!) {
+    metaobjects(type: "pop_card", first: $first) {
+      edges {
+        node {
+          id
+          handle
+          fields {
+            key
+            value
+            reference {
+              ... on MediaImage {
+                id
+                image {
+                  url
+                  altText
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+
+
 //Model Image Queries
 export const GET_MODEL_QUERY = `
   query getModel($first: Int!) {

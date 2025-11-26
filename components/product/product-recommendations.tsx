@@ -17,12 +17,14 @@ export default function ProductRecommendations({ products }: ProductRecommendati
         <h2 className="text-2xl font-bold">You Might Also Like</h2>
         <Link 
           href="/collections" 
-          className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+          className="text-sm bg-[#323232] text-white rounded-lg py-2 px-3 hover:text-foreground transition-colors"
         >
           View All Products
         </Link>
       </div>
-      <ProductGrid products={products} />
+
+      {/* Show only first 4 */}
+      <ProductGrid products={products.slice(0, 4)} />
     </section>
   );
 }
