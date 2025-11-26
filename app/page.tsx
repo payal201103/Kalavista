@@ -23,7 +23,7 @@ export default function HomePage() {
   return (
     <>
       <section>
-        <HeroSection />
+        <HeroSection/>
         <AboutUs />
       </section>
 

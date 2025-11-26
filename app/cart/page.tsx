@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Minus, Plus, X, ShoppingBag, ArrowRight } from 'lucide-react';
@@ -9,42 +9,22 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { toast } from 'sonner';
 import { CartSkeleton } from '@/components/ui/loading-skeleton';
-import { CartManager } from '@/lib/shopify/cart';
+import { useCart } from '@/contexts/CartProvider';
 import { formatPrice } from '@/lib/shopify/products';
-import { ShopifyCart } from '@/types/shopify';
 
 export default function CartPage() {
-  const [cart, setCart] = useState<ShopifyCart | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const { cart, cartItems, isLoading, removeItem, updateQuantity } = useCart();
   const [updatingItems, setUpdatingItems] = useState<Set<string>>(new Set());
 
-  const cartManager = CartManager.getInstance();
-
-  useEffect(() => {
-    const loadCart = async () => {
-      try {
-        const currentCart = await cartManager.getCurrentCart();
-        setCart(currentCart);
-      } catch (error) {
-        console.error('Error loading cart:', error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    loadCart();
-  }, []);
-
-  const updateItemQuantity = async (lineId: string, quantity: number) => {
+  const handleUpdateQuantity = async (lineId: string, quantity: number) => {
     if (quantity < 1) {
-      removeItem(lineId);
+      handleRemoveItem(lineId);
       return;
     }
 
-    setUpdatingItems(prev => new Set(prev.add(lineId)));
+    setUpdatingItems(prev => new Set(prev).add(lineId));
     try {
-      const updatedCart = await cartManager.updateItem(lineId, quantity);
-      setCart(updatedCart);
+      await updateQuantity(lineId, quantity);
       toast.success('Cart updated');
     } catch (error) {
       toast.error('Failed to update cart');
@@ -58,11 +38,10 @@ export default function CartPage() {
     }
   };
 
-  const removeItem = async (lineId: string) => {
-    setUpdatingItems(prev => new Set(prev.add(lineId)));
+  const handleRemoveItem = async (lineId: string) => {
+    setUpdatingItems(prev => new Set(prev).add(lineId));
     try {
-      const updatedCart = await cartManager.removeItem(lineId);
-      setCart(updatedCart);
+      await removeItem(lineId);
       toast.success('Item removed from cart');
     } catch (error) {
       toast.error('Failed to remove item');
@@ -85,7 +64,7 @@ export default function CartPage() {
     );
   }
 
-  if (!cart || cart.lines.edges.length === 0) {
+  if (!cart || cartItems.length === 0) {
     return (
       <div className="container mx-auto px-4 py-16 text-center">
         <div className="max-w-md mx-auto">
@@ -105,11 +84,12 @@ export default function CartPage() {
     );
   }
 
-  const cartTotal = parseFloat(cart.estimatedCost.totalAmount.amount);
-  const cartSubtotal = parseFloat(cart.estimatedCost.subtotalAmount.amount);
-  const cartTax = cart.estimatedCost.totalTaxAmount 
+  const cartSubtotal = cart ? parseFloat(cart.estimatedCost.subtotalAmount.amount) : 0;
+  const cartTotal = cart ? parseFloat(cart.estimatedCost.totalAmount.amount) : 0;
+  const cartTax = cart?.estimatedCost.totalTaxAmount 
     ? parseFloat(cart.estimatedCost.totalTaxAmount.amount) 
     : 0;
+  const currencyCode = cart?.estimatedCost.totalAmount.currencyCode || 'USD';
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -118,29 +98,20 @@ export default function CartPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Cart Items */}
         <div className="lg:col-span-2 space-y-4">
-          {cart.lines.edges.map(({ node: line }) => {
-            const merchandise = line.merchandise;
-            const product = merchandise.product;
-            const isUpdating = updatingItems.has(line.id);
+          {cartItems.map((item) => {
+            const isUpdating = updatingItems.has(item.id);
+            const lineTotal = parseFloat(item.price.amount) * item.quantity;
             
             return (
-              <Card key={line.id} className="overflow-hidden">
+              <Card key={item.id} className="overflow-hidden">
                 <CardContent className="p-6">
                   <div className="flex gap-4">
                     {/* Product Image */}
                     <div className="relative w-20 h-20 flex-shrink-0 overflow-hidden rounded-md border">
-                      {merchandise.image ? (
+                      {item.image ? (
                         <Image
-                          src={merchandise.image.url}
-                          alt={merchandise.image.altText || merchandise.title}
-                          fill
-                          sizes="80px"
-                          className="object-cover"
-                        />
-                      ) : product && product.images.edges[0] ? (
-                        <Image
-                          src={product.images.edges[0].node.url}
-                          alt={product.images.edges[0].node.altText || merchandise.title}
+                          src={item.image.url}
+                          alt={item.image.altText || item.title}
                           fill
                           sizes="80px"
                           className="object-cover"
@@ -155,19 +126,19 @@ export default function CartPage() {
                     {/* Product Info */}
                     <div className="flex-1 min-w-0">
                       <Link 
-                        href={`/products/${product?.handle}`}
+                        href={item.productHandle ? `/products/${item.productHandle}` : '#'}
                         className="font-medium hover:text-primary transition-colors"
                       >
-                        {merchandise.title}
+                        {item.title}
                       </Link>
                       
                       {/* Variant Options */}
-                      {merchandise.selectedOptions.length > 0 && (
+                      {item.selectedOptions.length > 0 && (
                         <div className="text-sm text-muted-foreground mt-1">
-                          {merchandise.selectedOptions.map((option, index) => (
+                          {item.selectedOptions.map((option, index) => (
                             <span key={option.name}>
                               {option.name}: {option.value}
-                              {index < merchandise.selectedOptions.length - 1 && ', '}
+                              {index < item.selectedOptions.length - 1 && ', '}
                             </span>
                           ))}
                         </div>
@@ -177,8 +148,8 @@ export default function CartPage() {
                       <div className="mt-2">
                         <span className="font-semibold">
                           {formatPrice(
-                            merchandise.price.amount,
-                            merchandise.price.currencyCode
+                            item.price.amount,
+                            item.price.currencyCode
                           )}
                         </span>
                       </div>
@@ -190,19 +161,19 @@ export default function CartPage() {
                             variant="outline"
                             size="icon"
                             className="h-8 w-8"
-                            onClick={() => updateItemQuantity(line.id, line.quantity - 1)}
-                            disabled={isUpdating || line.quantity <= 1}
+                            onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
+                            disabled={isUpdating || item.quantity <= 1}
                           >
                             <Minus className="h-3 w-3" />
                           </Button>
                           <span className="w-8 text-center text-sm font-medium">
-                            {line.quantity}
+                            {item.quantity}
                           </span>
                           <Button
                             variant="outline"
                             size="icon"
                             className="h-8 w-8"
-                            onClick={() => updateItemQuantity(line.id, line.quantity + 1)}
+                            onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
                             disabled={isUpdating}
                           >
                             <Plus className="h-3 w-3" />
@@ -213,7 +184,7 @@ export default function CartPage() {
                           variant="ghost"
                           size="icon"
                           className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                          onClick={() => removeItem(line.id)}
+                          onClick={() => handleRemoveItem(item.id)}
                           disabled={isUpdating}
                         >
                           <X className="h-4 w-4" />
@@ -225,8 +196,8 @@ export default function CartPage() {
                     <div className="text-right">
                       <div className="font-semibold">
                         {formatPrice(
-                          line.estimatedCost.totalAmount.amount,
-                          line.estimatedCost.totalAmount.currencyCode
+                          lineTotal.toString(),
+                          item.price.currencyCode
                         )}
                       </div>
                     </div>
@@ -246,13 +217,13 @@ export default function CartPage() {
               <div className="space-y-3">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
-                  <span>{formatPrice(cartSubtotal.toString(), cart.estimatedCost.subtotalAmount.currencyCode)}</span>
+                  <span>{formatPrice(cartSubtotal.toString(), currencyCode)}</span>
                 </div>
                 
                 {cartTax > 0 && (
                   <div className="flex justify-between">
                     <span>Tax</span>
-                    <span>{formatPrice(cartTax.toString(), cart.estimatedCost.totalAmount.currencyCode)}</span>
+                    <span>{formatPrice(cartTax.toString(), currencyCode)}</span>
                   </div>
                 )}
                 
@@ -265,7 +236,7 @@ export default function CartPage() {
                 
                 <div className="flex justify-between text-lg font-semibold">
                   <span>Total</span>
-                  <span>{formatPrice(cartTotal.toString(), cart.estimatedCost.totalAmount.currencyCode)}</span>
+                  <span>{formatPrice(cartTotal.toString(), currencyCode)}</span>
                 </div>
               </div>
 

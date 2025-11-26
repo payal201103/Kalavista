@@ -27,7 +27,7 @@ export default function WhoToWork() {
             {/* Video Section */}
             <div className="w-full flex justify-center md:justify-end">
                 <video
-                    src=""
+                    src="/videos/12963569.mp4"
                     className="w-full max-w-xl md:max-w-2xl rounded-xl shadow-lg"
                     controls
                 />

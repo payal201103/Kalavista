@@ -1,3 +1,136 @@
+
+//HeroSection Queries
+export const GET_HERO_SECTIONS_QUERY = `
+  query getHeroSection($first: Int!) {
+    metaobjects(type: "herosection", first: $first) {
+      edges {
+        node {
+          id
+          handle
+          fields {
+            key
+            value
+            reference {
+              ... on MediaImage {
+                id
+                image {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+            references(first: 10) {
+              edges {
+                node {
+                  ... on MediaImage {
+                    id
+                    image {
+                      url
+                      altText
+                      width
+                      height
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+//Product Banner Queries 
+export const GET_BANNER_QUERY = `
+  query getBanner($first: Int!) {
+    metaobjects(type: "banner", first: $first) {
+      edges {
+        node {
+          id
+          handle
+          fields {
+            key
+            value
+            reference {
+              ... on MediaImage {
+                id
+                image {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+//Model Image Queries
+export const GET_MODEL_QUERY = `
+  query getModel($first: Int!) {
+    metaobjects(type: "model", first: $first) {
+      edges {
+        node {
+          id
+          handle
+          fields {
+            key
+            value
+            reference {
+              ... on MediaImage {
+                id
+                image {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+// logo.ts (in queries.ts)
+export const GET_LOGO_QUERY = `
+  query getLogo($first: Int!) {
+    metaobjects(type: "logo", first: $first) {
+      edges {
+        node {
+          id
+          handle
+          fields {
+            key
+            value
+            reference {
+              ... on MediaImage {
+                id
+                image {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+
 // Product Queries
 export const GET_PRODUCTS_QUERY = `
   query getProducts($first: Int!, $after: String, $sortKey: ProductSortKeys, $reverse: Boolean, $query: String) {
@@ -164,7 +297,8 @@ export const GET_PRODUCT_RECOMMENDATIONS_QUERY = `
       id
       title
       handle
-      images(first: 1) {
+      description
+      images(first: 10) {
         edges {
           node {
             id
@@ -175,8 +309,41 @@ export const GET_PRODUCT_RECOMMENDATIONS_QUERY = `
           }
         }
       }
+      variants(first: 250) {
+        edges {
+          node {
+            id
+            title
+            price {
+              amount
+              currencyCode
+            }
+            compareAtPrice {
+              amount
+              currencyCode
+            }
+            availableForSale
+            quantityAvailable
+            selectedOptions {
+              name
+              value
+            }
+            image {
+              id
+              url
+              altText
+              width
+              height
+            }
+          }
+        }
+      }
       priceRange {
         minVariantPrice {
+          amount
+          currencyCode
+        }
+        maxVariantPrice {
           amount
           currencyCode
         }
@@ -187,6 +354,9 @@ export const GET_PRODUCT_RECOMMENDATIONS_QUERY = `
           currencyCode
         }
       }
+      tags
+      vendor
+      productType
     }
   }
 `;
@@ -314,7 +484,12 @@ export const GET_COLLECTION_PRODUCTS_BY_ID_QUERY = `
                     amount
                     currencyCode
                   }
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
                   availableForSale
+                  quantityAvailable
                   selectedOptions {
                     name
                     value

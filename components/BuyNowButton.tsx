@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useCart } from '@/hooks/use-cart';
+import { useCart } from '@/contexts/CartProvider';
 import { ShoppingBag } from 'lucide-react';
 
 interface BuyNowButtonProps {
@@ -11,6 +11,7 @@ interface BuyNowButtonProps {
     quantity?: number;
     isCustomTailored?: boolean;
     customSize?: string;
+    disabled?: boolean;
 }
 
 export default function BuyNowButton({
@@ -18,13 +19,18 @@ export default function BuyNowButton({
     productId,
     quantity = 1,
     isCustomTailored = false,
-    customSize
+    customSize,
+    disabled = false
 }: BuyNowButtonProps) {
     const { addItem, isAddingToCart } = useCart();
     const router = useRouter();
     const [processing, setProcessing] = useState(false);
 
+    const isDisabled = disabled || isAddingToCart || processing;
+
     const handleBuyNow = async () => {
+        if (isDisabled) return;
+
         try {
             setProcessing(true);
             // Use variantId if available, otherwise fallback to productId
@@ -58,15 +64,14 @@ export default function BuyNowButton({
     return (
         <button
             onClick={handleBuyNow}
-            disabled={isAddingToCart || processing}
-            className={`flex-1 h-12 px-6 rounded-full font-semibold flex items-center justify-center gap-2 transition ${processing
-                ? "bg-[#323232]/20 text-white cursor-not-allowed"
+            disabled={isDisabled}
+            className={`w-full h-11 px-8 py-2 rounded-full font-semibold inline-flex items-center justify-center gap-2 transition whitespace-nowrap text-sm ${isDisabled
+                ? "bg-[#323232]/20 text-gray-400 cursor-not-allowed opacity-50"
                 : "bg-[#323232] text-white hover:bg-[#323232]/90"
                 }`}
         >
-            <ShoppingBag className="h-5 w-5" />
-            {processing ? "Processing..." : "Buy Now"}
+            <ShoppingBag className="h-4 w-4" />
+            {processing ? "Processing..." : disabled ? "Sold Out" : "Buy Now"}
         </button>
     );
-
 }

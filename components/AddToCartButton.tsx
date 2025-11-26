@@ -4,12 +4,14 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ShoppingCart } from 'lucide-react';
 import { toast } from 'sonner';
-import { CartManager } from '@/lib/shopify/cart';
 import { ShopifyVariant } from '@/types/shopify';
+import { useCart } from '@/contexts/CartProvider';
+import { useGlobalCartEvents } from '@/lib/global-cart-events';
 
 interface AddToCartButtonProps {
   variantId: string;
   variant: ShopifyVariant;
+  productId: string;
   productTitle: string;
   quantity?: number;
   className?: string;
@@ -19,23 +21,27 @@ interface AddToCartButtonProps {
 export default function AddToCartButton({
   variantId,
   variant,
+  productId,
   productTitle,
   quantity = 1,
   className,
   disabled,
 }: AddToCartButtonProps) {
   const [isAdding, setIsAdding] = useState(false);
-  const cartManager = CartManager.getInstance();
+  const { addItem } = useCart();
+  const { notifyItemAdded } = useGlobalCartEvents();
 
   const handleAddToCart = async () => {
     if (!variant.availableForSale || disabled) return;
 
     setIsAdding(true);
     try {
-      await cartManager.addItem(variantId, quantity);
+      await addItem(variantId, quantity);
       toast.success('Added to cart!', {
         description: `${quantity} x ${productTitle} added to your cart.`,
       });
+      // Notify global cart events system (this will auto-open the cart drawer)
+      notifyItemAdded(productId, variantId, quantity);
     } catch (error) {
       toast.error('Failed to add to cart', {
         description: 'Please try again.',
@@ -58,4 +64,3 @@ export default function AddToCartButton({
     </Button>
   );
 }
-
