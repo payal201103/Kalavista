@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import ProductFilters, { FilterState } from '@/components/ProductFilters';
 import { getProducts } from '@/lib/shopify/products';
@@ -10,6 +11,11 @@ import ProductCard from '@/components/product/product-card';
 import { ShopifyProduct } from '@/types/shopify';
 
 export default function ProductsContent() {
+  const searchParams = useSearchParams();
+  const minPriceParam = searchParams.get('minPrice');
+  const maxPriceParam = searchParams.get('maxPrice');
+  const hasBudgetFilter = minPriceParam && maxPriceParam;
+
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -28,7 +34,6 @@ export default function ProductsContent() {
     adults: false,
   });
 
-
   // Load products
   useEffect(() => {
     async function loadProducts() {
@@ -36,7 +41,7 @@ export default function ProductsContent() {
         const { products: fetchedProducts } = await getProducts({ first: 20 });
         setProducts(fetchedProducts);
 
-        // Extract unique collections from tags or vendors
+        // Extract unique collections from vendors
         const uniqueCollections = Array.from(
           new Set(fetchedProducts.map((p) => p.vendor || 'Marvel').filter(Boolean))
         );
@@ -48,7 +53,21 @@ export default function ProductsContent() {
         );
         const max = Math.max(...prices);
         setMaxPrice(Math.ceil(max));
-        setFilters((prev) => ({ ...prev, priceRange: [0, Math.ceil(max)] }));
+
+        // Set initial filter based on URL parameters
+        if (hasBudgetFilter) {
+          const urlMinPrice = parseInt(minPriceParam);
+          const urlMaxPrice = parseInt(maxPriceParam);
+          setFilters((prev) => ({
+            ...prev,
+            priceRange: [urlMinPrice, urlMaxPrice]
+          }));
+        } else {
+          setFilters((prev) => ({
+            ...prev,
+            priceRange: [0, Math.ceil(max)]
+          }));
+        }
 
         setLoading(false);
       } catch (err) {
@@ -59,9 +78,8 @@ export default function ProductsContent() {
     }
 
     loadProducts();
-  }, []);
+  }, [minPriceParam, maxPriceParam, hasBudgetFilter]);
 
-  // Apply filters with useMemo for performance
   const filteredProducts = useMemo(() => {
     let filtered = [...products];
 
@@ -230,6 +248,63 @@ export default function ProductsContent() {
 
   return (
     <div className="lg:mx-20 px-4 py-8">
+      {/* Budget Filter Badge */}
+      {hasBudgetFilter && (
+        <div className="mb-6">
+          <div className="inline-flex items-center gap-2 bg-[#323232] text-white px-4 py-2 rounded-full font-comicNeue">
+            <span>Products: ₹{minPriceParam} - ₹{maxPriceParam}</span>
+            <Link href="/products" className="ml-2 hover:text-gray-300">
+              ✕
+            </Link>
+          </div>
+        </div>
+      )}
+
+      {/* Active Filters Display */}
+      {(filters.collections.length > 0 || filters.onlyKids || filters.adults) && (
+        <div className="mb-6 flex flex-wrap gap-2">
+          {filters.collections.map((collection) => (
+            <div
+              key={collection}
+              className="inline-flex items-center gap-2 bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm"
+            >
+              <span>{collection}</span>
+              <button
+                onClick={() => {
+                  const newCollections = filters.collections.filter(c => c !== collection);
+                  setFilters(prev => ({ ...prev, collections: newCollections }));
+                }}
+                className="hover:text-blue-600"
+              >
+                ✕
+              </button>
+            </div>
+          ))}
+          {filters.onlyKids && (
+            <div className="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">
+              <span>Kids Only</span>
+              <button
+                onClick={() => setFilters(prev => ({ ...prev, onlyKids: false }))}
+                className="hover:text-green-600"
+              >
+                ✕
+              </button>
+            </div>
+          )}
+          {filters.adults && (
+            <div className="inline-flex items-center gap-2 bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">
+              <span>Adults Only</span>
+              <button
+                onClick={() => setFilters(prev => ({ ...prev, adults: false }))}
+                className="hover:text-purple-600"
+              >
+                ✕
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Filters Sidebar */}
         <div className="lg:col-span-1">
@@ -248,12 +323,25 @@ export default function ProductsContent() {
           {filteredProducts.length === 0 ? (
             <div className="text-center py-16">
               <h2 className="text-2xl font-bold mb-4">No products found</h2>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground mb-4">
                 Try adjusting your filters to see more products.
               </p>
+              {hasBudgetFilter && (
+                <Button asChild>
+                  <Link href="/products">Clear Budget Filter</Link>
+                </Button>
+              )}
             </div>
           ) : (
             <>
+              {/* Results Count */}
+              <div className="mb-6 flex justify-between items-center">
+                <p className="text-sm text-muted-foreground">
+                  Showing {(currentPage - 1) * itemsPerPage + 1}-
+                  {Math.min(currentPage * itemsPerPage, filteredProducts.length)} of {filteredProducts.length} products
+                </p>
+              </div>
+
               {/* Products Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
                 {currentProducts.map((product) => (
@@ -315,4 +403,3 @@ export default function ProductsContent() {
     </div>
   );
 }
-

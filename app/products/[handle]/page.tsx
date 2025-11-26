@@ -5,8 +5,6 @@ import { getProduct, getProductRecommendations, getAllProductHandles } from '@/l
 import ProductDetails from '@/components/product/product-details';
 import ProductRecommendations from '@/components/product/product-recommendations';
 import Banner from '@/components/Banner';
-import BannerImage from '@/components/BannerImage';
-import BannerImageServer from '@/components/BannerImage';
 
 interface ProductPageProps {
   params: Promise<{
@@ -101,12 +99,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
     const product = await getProduct(handle);
     productId = product?.id || null;
   } catch (error) {
-    // Will be handled in the ProductDetailsWrapper
   }
 
   return (
     <>
-      {/* Banner */}
       <div className="w-full">
         <Suspense fallback={
           <div className="w-full h-[200px] sm:h-[300px] lg:h-[700px] bg-gray-200 animate-pulse rounded-b-2xl" />

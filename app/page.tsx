@@ -17,13 +17,14 @@ import ColorKit from '@/components/landing/ColorKit';
 import BestSellerCard from '@/components/bestSellers/bestseller-card';
 import PopUpCard from '@/components/landing/Popup-card';
 import InfiniteScroller from '@/components/landing/InfiniteScroller';
+import BudgetCardSection from '@/components/budget/budget-card';
 
 
 export default function HomePage() {
   return (
     <>
       <section>
-        <HeroSection/>
+        <HeroSection />
         <AboutUs />
       </section>
 
@@ -34,6 +35,7 @@ export default function HomePage() {
       <section>
         <ColorKit />
         <InfiniteScroller />
+        <BudgetCardSection />
         <WhoToWork />
       </section>
 
