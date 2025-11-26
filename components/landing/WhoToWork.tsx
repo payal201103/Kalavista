@@ -1,3 +1,5 @@
+import VideoSection from "../VideoSection";
+
 export default function WhoToWork() {
     return (
         <section className="relative bg-gradient-to-r from-[#B501411A] to-[#FFC70033] rounded-[40px] border-r-4 border-b-4 my-8 mt-36 border-black p-6 md:p-10 mx-4 md:mx-20 
@@ -26,11 +28,7 @@ export default function WhoToWork() {
 
             {/* Video Section */}
             <div className="w-full flex justify-center md:justify-end">
-                <video
-                    src="/videos/12963569.mp4"
-                    className="w-full max-w-xl md:max-w-2xl rounded-xl shadow-lg"
-                    controls
-                />
+                <VideoSection />
             </div>
         </section>
     );
