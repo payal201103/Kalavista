@@ -101,6 +101,36 @@ export const GET_MODEL_QUERY = `
   }
 `;
 
+// Model Video Query
+export const GET_VIDEO_QUERY = `
+  query getVideos($first: Int!) {
+    metaobjects(type: "video", first: $first) {
+      edges {
+        node {
+          id
+          handle
+          fields {
+            key
+            value
+            reference {
+              ... on Video {
+                id
+                sources {
+                  url
+                  format
+                  height
+                  width
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+
 // logo.ts (in queries.ts)
 export const GET_LOGO_QUERY = `
   query getLogo($first: Int!) {
