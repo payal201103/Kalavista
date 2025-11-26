@@ -19,7 +19,7 @@ export default async function FeaturedProducts() {
                                 Newest Selections
                             </h2>
                             <p className="text-muted-foreground font-comicNeue text-base max-w-xl">
-                                Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                                Say hello to the latest additions made for little hands and big imaginations.
                             </p>
                         </div>
 
