@@ -9,12 +9,12 @@ export default async function BudgetCardSection() {
 
     return (
         <section className="lg:mx-20 mx-4 lg:py-10">
-            <div className="text-start mb-6">
+            <div className="text-center mb-6 lg:text-start">
                 <h2 className="text-4xl font-normal text-[#323232] font-bangers mb-2">
                     Shop by Budget
                 </h2>
                 <p className="text-muted-foreground font-comicNeue text-base max-w-xl">
-                    Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                    Creative joy for every price range — pick what works best for you.
                 </p>
             </div>
 
