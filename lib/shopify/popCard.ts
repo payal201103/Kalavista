@@ -7,8 +7,6 @@ export async function getPopCards(first = 10) {
     variables: { first },
   });
 
-  console.log("Raw PopCard Response:", JSON.stringify(res, null, 2));
-
   const metaobjects = (res as any)?.data?.metaobjects?.edges || [];
 
   return metaobjects.map((edge: any) => {

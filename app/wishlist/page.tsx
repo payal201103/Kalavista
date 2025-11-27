@@ -23,7 +23,7 @@ export default function WishlistPage() {
                         </p>
                     </div>
                     <Button asChild size="lg" className="rounded-full bg-[#323232] text-white">
-                        <Link href="/products">
+                        <Link href="/shop">
                             <ShoppingBag className="mr-2 h-5 w-5" />
                             Browse Products
                         </Link>
@@ -34,16 +34,13 @@ export default function WishlistPage() {
     }
 
     return (
-        <div className="container mx-auto px-4 py-8 min-h-[calc(100vh-200px)]">
+        <div className=" px-4 py-8 min-h-[calc(100vh-200px)]">
             {/* Header */}
-            <div className="flex justify-between items-center mb-8">
-                <div>
-                    <h1 className="text-3xl font-bold mb-2">My Wishlist</h1>
-                    <p className="text-gray-600">
-                        {wishlistItems.length} {wishlistItems.length === 1 ? 'item' : 'items'} in your wishlist
-                    </p>
+            <div className="flex justify-center border-b items-center mb-8">
+                <div className='flex items-center justify-center py-10'>
+                    <h1 className="text-[#323232] font-barlow text-4xl lg:text-5xl font-semibold">Wishlist</h1>
                 </div>
-                {wishlistItems.length > 0 && (
+                {/* {wishlistItems.length > 0 && (
                     <Button
                         variant="outline"
                         onClick={() => {
@@ -55,7 +52,7 @@ export default function WishlistPage() {
                     >
                         Clear All
                     </Button>
-                )}
+                )} */}
             </div>
 
             {/* Wishlist Grid */}
@@ -75,7 +72,6 @@ export default function WishlistPage() {
                                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                                 />
 
-                                {/* Remove Button */}
                                 <button
                                     onClick={(e) => {
                                         e.preventDefault();
@@ -88,7 +84,6 @@ export default function WishlistPage() {
                                     <Heart className="h-5 w-5 fill-red-500 text-red-500" />
                                 </button>
 
-                                {/* Availability Badge */}
                                 {item.availableForSale === false && (
                                     <div className="absolute top-6 left-6 z-10 bg-gray-800 text-white text-xs px-3 py-1 rounded-full">
                                         Out of Stock
@@ -112,7 +107,6 @@ export default function WishlistPage() {
                         </Link>
 
                         <div className="p-4 pt-0 space-y-2">
-                            {/* Add to Cart Button */}
                             {item.variantId && item.availableForSale !== false ? (
                                 <AddToCartButton
                                     variantId={item.variantId}
@@ -131,7 +125,6 @@ export default function WishlistPage() {
                                 </Button>
                             )}
 
-                            {/* Remove Button */}
                             <Button
                                 variant="ghost"
                                 onClick={() => removeFromWishlist(item.id)}
@@ -145,10 +138,9 @@ export default function WishlistPage() {
                 ))}
             </div>
 
-            {/* Continue Shopping Button */}
             <div className="mt-12 text-center">
                 <Button asChild variant="outline" size="lg" className="rounded-full">
-                    <Link href="/products">
+                    <Link href="/shop">
                         Continue Shopping
                     </Link>
                 </Button>
