@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Minus, Plus, X, ShoppingBag, ArrowRight } from 'lucide-react';
+import { Minus, Plus, X, ShoppingBag, ArrowRight, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -15,6 +15,8 @@ import { formatPrice } from '@/lib/shopify/products';
 export default function CartPage() {
   const { cart, cartItems, isLoading, removeItem, updateQuantity } = useCart();
   const [updatingItems, setUpdatingItems] = useState<Set<string>>(new Set());
+  const [giftWrapping, setGiftWrapping] = useState(false);
+  const [giftMessage, setGiftMessage] = useState('');
 
   const handleUpdateQuantity = async (lineId: string, quantity: number) => {
     if (quantity < 1) {
@@ -58,7 +60,6 @@ export default function CartPage() {
   if (isLoading) {
     return (
       <div className="container mx-auto px-4 py-8">
-        {/* <h1 className="text-3xl font-bold mb-8">Shopping Cart</h1> */}
         <CartSkeleton />
       </div>
     );
@@ -90,125 +91,153 @@ export default function CartPage() {
     ? parseFloat(cart.estimatedCost.totalTaxAmount.amount) 
     : 0;
   const currencyCode = cart?.estimatedCost.totalAmount.currencyCode || 'USD';
+  const giftWrappingCost = giftWrapping ? 120 : 0;
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-8">Shopping Cart</h1>
-      
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Cart Items */}
-        <div className="lg:col-span-2 space-y-4">
-          {cartItems.map((item) => {
-            const isUpdating = updatingItems.has(item.id);
-            const lineTotal = parseFloat(item.price.amount) * item.quantity;
-            
-            return (
-              <Card key={item.id} className="overflow-hidden">
-                <CardContent className="p-6">
-                  <div className="flex gap-4">
-                    {/* Product Image */}
-                    <div className="relative w-20 h-20 flex-shrink-0 overflow-hidden rounded-md border">
-                      {item.image ? (
-                        <Image
-                          src={item.image.url}
-                          alt={item.image.altText || item.title}
-                          fill
-                          sizes="80px"
-                          className="object-cover"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-                          <span className="text-xs text-gray-400">No image</span>
-                        </div>
-                      )}
-                    </div>
+    <div className="px-4 py-8 min-h-[calc(100vh-200px)]">
+      {/* Header */}
+      <div className="flex justify-center border-b items-center mb-8">
+        <div className='flex items-center justify-center py-10'>
+          <h1 className="text-[#323232] font-barlow text-4xl lg:text-5xl font-semibold">Cart</h1>
+        </div>
+      </div>
 
-                    {/* Product Info */}
-                    <div className="flex-1 min-w-0">
-                      <Link 
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        {/* Left Side - Cart Items */}
+        <div className="lg:col-span-2">
+          {/* Cart Table Header */}
+          <div className="mb-6">
+            <div className="grid grid-cols-12 gap-4 px-4 py-3 bg-gray-100 text-sm font-medium text-gray-700 rounded-t-lg">
+              <div className="col-span-6">Product</div>
+              <div className="col-span-3 text-center">Quantity</div>
+              <div className="col-span-3 text-right">Total</div>
+            </div>
+          </div>
+
+          {/* Cart Items */}
+          <div className="space-y-4">
+            {cartItems.map((item) => {
+              const isUpdating = updatingItems.has(item.id);
+              const lineTotal = parseFloat(item.price.amount) * item.quantity;
+              
+              return (
+                <div
+                  key={item.id}
+                  className="grid grid-cols-12 gap-4 items-center border-b pb-4"
+                >
+                  {/* Product Column */}
+                  <div className="col-span-6">
+                    <div className="flex items-center gap-4">
+                      <Link
                         href={item.productHandle ? `/products/${item.productHandle}` : '#'}
-                        className="font-medium hover:text-primary transition-colors"
+                        className="relative w-20 h-20 flex-shrink-0"
                       >
-                        {item.title}
+                        {item.image ? (
+                          <Image
+                            src={item.image.url}
+                            alt={item.image.altText || item.title}
+                            fill
+                            className="object-cover rounded-lg"
+                            sizes="80px"
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-gray-200 flex items-center justify-center rounded-lg">
+                            <span className="text-xs text-gray-400">No image</span>
+                          </div>
+                        )}
                       </Link>
-                      
-                      {/* Variant Options */}
-                      {item.selectedOptions.length > 0 && (
-                        <div className="text-sm text-muted-foreground mt-1">
-                          {item.selectedOptions.map((option, index) => (
-                            <span key={option.name}>
-                              {option.name}: {option.value}
-                              {index < item.selectedOptions.length - 1 && ', '}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      {/* Price */}
-                      <div className="mt-2">
-                        <span className="font-semibold">
-                          {formatPrice(
-                            item.price.amount,
-                            item.price.currencyCode
-                          )}
-                        </span>
-                      </div>
-
-                      {/* Quantity Controls */}
-                      <div className="flex items-center justify-between mt-4">
-                        <div className="flex items-center space-x-2">
-                          <Button
-                            variant="outline"
-                            size="icon"
-                            className="h-8 w-8"
-                            onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
-                            disabled={isUpdating || item.quantity <= 1}
-                          >
-                            <Minus className="h-3 w-3" />
-                          </Button>
-                          <span className="w-8 text-center text-sm font-medium">
-                            {item.quantity}
-                          </span>
-                          <Button
-                            variant="outline"
-                            size="icon"
-                            className="h-8 w-8"
-                            onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
-                            disabled={isUpdating}
-                          >
-                            <Plus className="h-3 w-3" />
-                          </Button>
-                        </div>
-
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                      <div className="flex-1">
+                        <Link
+                          href={item.productHandle ? `/products/${item.productHandle}` : '#'}
+                          className="font-bangers text-lg text-[#323232] line-clamp-2 hover:underline"
+                        >
+                          {item.title}
+                        </Link>
+                        {item.selectedOptions.length > 0 && (
+                          <p className="text-sm text-gray-600">
+                            {item.selectedOptions.map((option, index) => (
+                              <span key={option.name}>
+                                {option.value}
+                                {index < item.selectedOptions.length - 1 && ', '}
+                              </span>
+                            ))}
+                          </p>
+                        )}
+                        <button
                           onClick={() => handleRemoveItem(item.id)}
                           disabled={isUpdating}
+                          className="text-sm text-red-600 hover:text-red-700 hover:underline mt-1 flex items-center gap-1 disabled:opacity-50"
                         >
-                          <X className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    </div>
-
-                    {/* Line Total */}
-                    <div className="text-right">
-                      <div className="font-semibold">
-                        {formatPrice(
-                          lineTotal.toString(),
-                          item.price.currencyCode
-                        )}
+                          <Trash2 className="h-3 w-3" />
+                          Remove
+                        </button>
                       </div>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
-            );
-          })}
+
+                  {/* Quantity Column */}
+                  <div className="col-span-3 flex justify-center">
+                    <div className="flex items-center gap-2 bg-gray-800 rounded-full px-3 py-1">
+                      <button
+                        onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
+                        disabled={isUpdating || item.quantity <= 1}
+                        className="text-white hover:text-gray-300 disabled:opacity-50"
+                      >
+                        −
+                      </button>
+                      <span className="text-white px-2 min-w-[2ch] text-center">
+                        {item.quantity.toString().padStart(2, '0')}
+                      </span>
+                      <button
+                        onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
+                        disabled={isUpdating}
+                        className="text-white hover:text-gray-300 disabled:opacity-50"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Total Column */}
+                  <div className="col-span-3 text-right">
+                    <p className="text-lg font-bold">
+                      {formatPrice(lineTotal.toString(), item.price.currencyCode)}
+                    </p>
+                    <p className="text-xs text-gray-500">Tax included.</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Gift Wrapping & Message */}
+          <div className="mt-8 space-y-4">
+            <div className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg">
+              <input
+                type="checkbox"
+                id="gift-wrapping"
+                checked={giftWrapping}
+                onChange={(e) => setGiftWrapping(e.target.checked)}
+                className="mt-1"
+              />
+              <label htmlFor="gift-wrapping" className="text-sm text-gray-700 flex-1">
+                <span className="font-medium">Gift Wrapping For Rs. 120.00,</span> please gift wrap all the products in this order.
+              </label>
+            </div>
+
+            <div className="p-4 bg-gray-50 rounded-lg">
+              <input
+                type="text"
+                placeholder="Gift message"
+                value={giftMessage}
+                onChange={(e) => setGiftMessage(e.target.value)}
+                className="w-full px-4 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-gray-400"
+              />
+            </div>
+          </div>
         </div>
 
-        {/* Order Summary */}
+        {/* Right Side - Order Summary */}
         <div className="lg:col-span-1">
           <Card className="sticky top-4">
             <CardContent className="p-6">
@@ -219,6 +248,13 @@ export default function CartPage() {
                   <span>Subtotal</span>
                   <span>{formatPrice(cartSubtotal.toString(), currencyCode)}</span>
                 </div>
+                
+                {giftWrapping && (
+                  <div className="flex justify-between">
+                    <span>Gift Wrapping</span>
+                    <span>Rs. 120.00</span>
+                  </div>
+                )}
                 
                 {cartTax > 0 && (
                   <div className="flex justify-between">
@@ -236,24 +272,24 @@ export default function CartPage() {
                 
                 <div className="flex justify-between text-lg font-semibold">
                   <span>Total</span>
-                  <span>{formatPrice(cartTotal.toString(), currencyCode)}</span>
+                  <span>{formatPrice((cartTotal + giftWrappingCost).toString(), currencyCode)}</span>
                 </div>
               </div>
 
               <Button 
-                className="w-full mt-6" 
+                className="w-full mt-6 rounded-full bg-[#323232] text-white" 
                 size="lg"
                 asChild
               >
-                <a href="/checkout"  rel="noopener noreferre">
-                  Proceed to Checkout
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                <a href="/checkout" rel="noopener noreferrer">
+                  <ShoppingBag className="mr-2 h-5 w-5" />
+                  Checkout
                 </a>
               </Button>
 
               <div className="mt-4 text-center">
                 <Link 
-                  href="/" 
+                  href="/shop" 
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   ← Continue Shopping
@@ -263,7 +299,7 @@ export default function CartPage() {
               {/* Security & Trust Indicators */}
               <div className="mt-6 pt-6 border-t">
                 <div className="text-xs text-muted-foreground text-center">
-                  <p className="mb-2"> Secure checkout with Shopify</p>
+                  <p className="mb-2">Secure checkout with Shopify</p>
                   <p>Free shipping on orders over $50</p>
                 </div>
               </div>

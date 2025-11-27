@@ -83,7 +83,6 @@ export default function ProductsContent() {
   const filteredProducts = useMemo(() => {
     let filtered = [...products];
 
-    // In stock filter
     if (filters.inStockOnly) {
       filtered = filtered.filter((p) => {
         const variantEdges = p?.variants?.edges || [];
@@ -98,20 +97,17 @@ export default function ProductsContent() {
       });
     }
 
-    // Price range filter
     filtered = filtered.filter((p) => {
       const price = parseFloat(p.priceRange.minVariantPrice.amount);
       return price >= filters.priceRange[0] && price <= filters.priceRange[1];
     });
 
-    // Collection filter
     if (filters.collections.length > 0) {
       filtered = filtered.filter((p) =>
         filters.collections.includes(p.vendor || 'Marvel')
       );
     }
 
-    // Kids/Adults filter
     if (filters.onlyKids) {
       filtered = filtered.filter(
         (p) => p.tags?.some((tag) => tag.toLowerCase().includes('kids')) || false
@@ -127,12 +123,10 @@ export default function ProductsContent() {
     return filtered;
   }, [filters, products]);
 
-  // Reset to first page when filters change
   useEffect(() => {
     setCurrentPage(1);
   }, [filters]);
 
-  // Memoize pagination calculations
   const { totalPages, currentProducts } = useMemo(() => {
     const total = Math.ceil(filteredProducts.length / itemsPerPage);
     const startIndex = (currentPage - 1) * itemsPerPage;
@@ -141,7 +135,6 @@ export default function ProductsContent() {
     return { totalPages: total, currentProducts: current };
   }, [filteredProducts, currentPage, itemsPerPage]);
 
-  // Pagination handlers
   const goToPage = (page: number) => {
     setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -159,7 +152,6 @@ export default function ProductsContent() {
     }
   };
 
-  // Generate page numbers to display
   const getPageNumbers = () => {
     const pages = [];
     const maxPagesToShow = 5;
@@ -250,7 +242,6 @@ export default function ProductsContent() {
     <div className="lg:mx-20 px-4 py-8">
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        {/* Filters Sidebar */}
         <div className="lg:col-span-1">
           <div className="sticky top-4">
             <ProductFilters
@@ -262,7 +253,6 @@ export default function ProductsContent() {
           </div>
         </div>
 
-        {/* Products Grid */}
         <div className="lg:col-span-3">
           {filteredProducts.length === 0 ? (
             <div className="text-center py-16">
@@ -278,13 +268,6 @@ export default function ProductsContent() {
             </div>
           ) : (
             <>
-              {/* Results Count */}
-              {/* <div className="mb-6 flex justify-between items-center">
-                <p className="text-sm text-muted-foreground">
-                  Showing {(currentPage - 1) * itemsPerPage + 1}-
-                  {Math.min(currentPage * itemsPerPage, filteredProducts.length)} of {filteredProducts.length} products
-                </p>
-              </div> */}
 
               <div className='border-b mb-6'>
                 {hasBudgetFilter && (
@@ -320,18 +303,13 @@ export default function ProductsContent() {
                   </div>
                 )}
               </div>
-
-              {/* Products Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
                 {currentProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
               </div>
-
-              {/* Pagination Controls */}
               {totalPages > 1 && (
                 <div className="flex justify-center items-center gap-2 mt-8">
-                  {/* Previous Button */}
                   <Button
                     variant="outline"
                     size="icon"
@@ -342,7 +320,6 @@ export default function ProductsContent() {
                     <ChevronLeft className="h-4 w-4" />
                   </Button>
 
-                  {/* Page Numbers */}
                   {getPageNumbers().map((page, index) => (
                     page === '...' ? (
                       <span key={`ellipsis-${index}`} className="px-2">
@@ -363,7 +340,6 @@ export default function ProductsContent() {
                     )
                   ))}
 
-                  {/* Next Button */}
                   <Button
                     variant="outline"
                     size="icon"
