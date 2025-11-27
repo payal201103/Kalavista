@@ -38,7 +38,7 @@ export default function CheckoutPage() {
   // Memoize custom tailoring info for all cart items to avoid localStorage reads on every render
   const customTailoringData = useMemo(() => {
     if (typeof window === 'undefined' || cartItems.length === 0) return new Map();
-    
+
     const dataMap = new Map<string, {
       customTailoringInfo: {
         isCustomTailored: boolean;
@@ -52,7 +52,7 @@ export default function CheckoutPage() {
       try {
         const lineItemKey = `custom-tailoring-${item.id}`;
         const variantKey = `custom-tailoring-${item.variantId}`;
-        
+
         let customTailoringInfo: {
           isCustomTailored: boolean;
           customSize?: string;
@@ -89,6 +89,20 @@ export default function CheckoutPage() {
 
     return dataMap;
   }, [cartItems]);
+
+  // Form validation
+  const isFormValid = useMemo(() => {
+    return (
+      formData.email.trim() !== '' &&
+      formData.firstName.trim() !== '' &&
+      formData.lastName.trim() !== '' &&
+      formData.address.trim() !== '' &&
+      formData.city.trim() !== '' &&
+      formData.state.trim() !== '' &&
+      formData.zip.trim() !== '' &&
+      formData.phone.trim() !== ''
+    );
+  }, [formData]);
 
   // Check authentication and load customer data
   useEffect(() => {
@@ -168,6 +182,11 @@ export default function CheckoutPage() {
   const handlePaymentWithRazorpay = async () => {
     if (!isRazorpayLoaded) {
       alert('Razorpay is loading, please wait...');
+      return;
+    }
+
+    if (!isFormValid) {
+      alert('Please fill in all required fields');
       return;
     }
 
@@ -406,7 +425,7 @@ export default function CheckoutPage() {
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">Address *</label>
+                <label className="block text-sm font-semibold font-jost text-gray-700 mb-1">Address *</label>
                 <input
                   placeholder="Address"
                   type="text"
@@ -429,7 +448,7 @@ export default function CheckoutPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">State *</label>
+                  <label className="block text-sm font-semibold font-jost text-gray-700 mb-1">State *</label>
                   <input
                     placeholder="State"
                     type="text"
@@ -453,11 +472,11 @@ export default function CheckoutPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">Phone</label>
+                  <label className="block text-sm font-semibold font-jost text-gray-700 mb-1">Phone *</label>
                   <input
                     placeholder="Phone"
-                    required
                     type="tel"
+                    required
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:border-[#323232] outline-none"
@@ -592,10 +611,12 @@ export default function CheckoutPage() {
                     disabled={
                       isProcessing ||
                       isPaymentLoading ||
-                      !formData.email ||
-                      !formData.firstName
+                      !isFormValid
                     }
-                    className="w-full bg-[#323232] text-white py-3 rounded-xl font-semibold  transition-all"
+                    className={`w-full py-3 rounded-xl font-semibold transition-all ${isProcessing || isPaymentLoading || !isFormValid
+                        ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                        : 'bg-[#323232] text-white hover:bg-[#323232]/80'
+                      }`}
                   >
                     {isProcessing || isPaymentLoading ? 'Processing...' : 'Pay with Razorpay'}
                   </button>

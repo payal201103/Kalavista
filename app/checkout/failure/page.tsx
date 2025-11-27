@@ -14,11 +14,9 @@ import { toast } from 'sonner';
 function CheckoutFailurePage() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  
   const paymentOrderId = searchParams.get('payment_order_id');
   const paymentId = searchParams.get('payment_id');
   const error = searchParams.get('error');
-  
   const [copied, setCopied] = useState(false);
 
   const copyToClipboard = (text: string, label: string) => {

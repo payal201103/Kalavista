@@ -18,10 +18,10 @@ export default async function Banner() {
         priority
         className="object-cover"
       />
-      <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-        <div className="text-white text-center">
-          <h1 className="text-4xl font-bold">{banner.title}</h1>
-          <p className="text-lg mt-2">{banner.description}</p>
+      <div className="absolute inset-0 bg-white/30 flex items-center justify-center">
+        <div className="text-[#323232] text-center">
+          <h1 className="text-8xl font-bangers font-bold">{banner.title}</h1>
+          <p className="text-lg font-inter mt-2">{banner.description}</p>
         </div>
       </div>
     </div>
