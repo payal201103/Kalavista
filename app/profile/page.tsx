@@ -50,6 +50,10 @@ export default function ProfilePage() {
   const handleSignOut = async () => {
     try {
       await customerManager.signOut();
+
+      // Dispatch custom event to notify navbar about logout
+      window.dispatchEvent(new Event('user-logged-out'));
+
       toast.success('Signed out successfully');
       router.push('/');
     } catch (error) {
@@ -130,7 +134,7 @@ export default function ProfilePage() {
                   <Mail className="h-4 w-4 text-muted-foreground" />
                   <span className="text-sm">{customer.email}</span>
                 </div>
-                
+
                 {customer.phone && (
                   <div className="flex items-center space-x-3">
                     <Phone className="h-4 w-4 text-muted-foreground" />
@@ -155,7 +159,7 @@ export default function ProfilePage() {
                 )}
 
                 <Separator />
-                
+
                 <Button variant="outline" className="w-full">
                   <Edit className="mr-2 h-4 w-4" />
                   Edit Profile

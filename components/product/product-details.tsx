@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import { Minus, Plus, Heart, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -32,6 +32,17 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
   const [isWishlisted, setIsWishlisted] = useState(false);
 
   const onSale = isProductOnSale(product);
+  const quantityAvailable = selectedVariant?.quantityAvailable ?? 0;
+  const lowStockThreshold = 10;
+  const isSoldOut =
+    !selectedVariant?.availableForSale || quantityAvailable <= 0;
+  const isLowStock =
+    !isSoldOut &&
+    quantityAvailable > 0 &&
+    quantityAvailable <= lowStockThreshold;
+  const maxPurchasableQuantity = isSoldOut
+    ? 0
+    : quantityAvailable || 99;
 
   const handleOptionChange = (optionName: string, optionValue: string) => {
     const newSelectedOptions = { ...selectedOptions, [optionName]: optionValue };
@@ -53,8 +64,12 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
   };
 
   const handleQuantityChange = (change: number) => {
+    if (isSoldOut) return;
     const newQuantity = quantity + change;
-    if (newQuantity >= 1 && newQuantity <= (selectedVariant?.quantityAvailable || 99)) {
+    if (
+      newQuantity >= 1 &&
+      (maxPurchasableQuantity === 0 || newQuantity <= maxPurchasableQuantity)
+    ) {
       setQuantity(newQuantity);
     }
   };
@@ -82,16 +97,18 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
     }
   };
 
-  // Extract unique option names and values
-  const productOptions = product.variants.edges.reduce((acc, { node: variant }) => {
-    variant.selectedOptions.forEach(option => {
-      if (!acc[option.name]) {
-        acc[option.name] = new Set();
-      }
-      acc[option.name].add(option.value);
-    });
-    return acc;
-  }, {} as Record<string, Set<string>>);
+  // Extract unique option names and values - memoized for performance
+  const productOptions = useMemo(() => {
+    return product.variants.edges.reduce((acc, { node: variant }) => {
+      variant.selectedOptions.forEach(option => {
+        if (!acc[option.name]) {
+          acc[option.name] = new Set();
+        }
+        acc[option.name].add(option.value);
+      });
+      return acc;
+    }, {} as Record<string, Set<string>>);
+  }, [product.variants.edges]);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -128,6 +145,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
               <button
                 key={image.id}
                 onClick={() => setSelectedImageIndex(index)}
+                aria-label={`View product image ${index + 1}`}
                 className={`relative aspect-square overflow-hidden rounded-md border-2 transition-colors ${selectedImageIndex === index
                   ? 'border-primary'
                   : 'border-transparent hover:border-gray-300'
@@ -171,22 +189,22 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
             )}
           </div>
 
-          {selectedVariant?.availableForSale ? (
-            <Badge variant="outline" className="text-green-600 border-green-600">
-              In Stock
-              {selectedVariant.quantityAvailable && selectedVariant.quantityAvailable <= 10 && (
-                <span className="ml-1">({selectedVariant.quantityAvailable} left)</span>
-              )}
+          {isSoldOut ? (
+            <Badge variant="outline" className="text-red-600 border-red-600">
+              Sold Out
             </Badge>
           ) : (
-            <Badge variant="outline" className="text-red-600 border-red-600">
-              Out of Stock
+            <Badge variant="outline" className="text-green-600 border-green-600">
+              In Stock
+              {isLowStock && (
+                <span className="ml-1">({quantityAvailable} left)</span>
+              )}
             </Badge>
           )}
         </div>
 
         {/* Product Options */}
-        {Object.entries(productOptions).map(([optionName, optionValues]) => (
+        {/* {Object.entries(productOptions).map(([optionName, optionValues]) => (
           <div key={optionName} className="space-y-2">
             <label className="text-sm font-medium">{optionName}</label>
             <div className="flex flex-wrap gap-2">
@@ -210,7 +228,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
               })}
             </div>
           </div>
-        ))}
+        ))} */}
 
         {/* Quantity Selector */}
         <div className="space-y-2">
@@ -225,7 +243,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                 size="icon"
                 className="rounded-full hover:bg-white/20 text-white h-10 w-10"
                 onClick={() => handleQuantityChange(-1)}
-                disabled={quantity <= 1}
+                disabled={isSoldOut || quantity <= 1}
               >
                 <Minus className="h-5 w-5" />
               </Button>
@@ -241,7 +259,11 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                 size="icon"
                 className="rounded-full hover:bg-white/20 text-white h-10 w-10"
                 onClick={() => handleQuantityChange(1)}
-                disabled={quantity >= (selectedVariant?.quantityAvailable || 99)}
+                disabled={
+                  isSoldOut ||
+                  (maxPurchasableQuantity !== 0 &&
+                    quantity >= maxPurchasableQuantity)
+                }
               >
                 <Plus className="h-5 w-5" />
               </Button>
@@ -281,7 +303,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
               productTitle={product.title}
               quantity={quantity}
               className="w-full rounded-full bg-[#323232] text-white"
-              disabled={!selectedVariant?.availableForSale}
+              disabled={isSoldOut}
             />
           </div>
           <div className='flex-1'>
@@ -290,13 +312,59 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
               productId={product.id}
               quantity={quantity}
               isCustomTailored={false}
-              disabled={!selectedVariant?.availableForSale}
+              disabled={isSoldOut}
             />
           </div>
         </div>
 
+        <section>
+          <div className="prose prose-sm max-w-none">
+            {product.description ? (
+              <div dangerouslySetInnerHTML={{ __html: product.description }} />
+            ) : (
+              <p>No description available.</p>
+            )}
+          </div>
+        </section>
+
+        <section>
+          <div className="space-y-2">
+            <div className="flex ">
+              <span className="font-medium">Product Type:</span>
+              <span>{product.productType || 'N/A'}</span>
+            </div>
+            <div className="flex">
+              <span className="font-medium">Vendor:</span>
+              <span>{product.vendor || 'N/A'}</span>
+            </div>
+            {product.tags.length > 0 && (
+              <div className="flex ">
+                <span className="font-medium">Tags:</span>
+                <span> {product.tags.join(', ')}</span>
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section>
+          <div className="space-y-3">
+            <p className="text-sm">
+              <strong>Free Standard Shipping</strong> on orders over $50.
+            </p>
+            <p className="text-sm">
+              <strong>Express Shipping</strong> available for $9.99.
+            </p>
+            <p className="text-sm">
+              Orders placed before 2 PM EST ship the same day (Monday-Friday).
+            </p>
+            <p className="text-sm">
+              <strong>International Shipping</strong> available to select countries.
+            </p>
+          </div>
+        </section>
+
         {/* Product Tabs */}
-        <Tabs defaultValue="description" className="w-full">
+        {/* <Tabs defaultValue="description" className="w-full">
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="description">Description</TabsTrigger>
             <TabsTrigger value="details">Details</TabsTrigger>
@@ -345,7 +413,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
               </p>
             </div>
           </TabsContent>
-        </Tabs>
+        </Tabs> */}
       </div>
     </div>
   );

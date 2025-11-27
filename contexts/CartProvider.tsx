@@ -7,7 +7,6 @@ import {
   getCartSubtotal
 } from '@/lib/shopify/cart';
 import { ShopifyCart, ShopifyCartLine } from '@/types/shopify';
-import AddToCartButton from '@/components/AddToCartButton';
 
 export interface CartItem {
   id: string;
@@ -112,6 +111,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     });
   }, [cartManager]);
 
+  // Use ref to store latest refreshCart to avoid dependency issues
+  const refreshCartRef = useRef(refreshCart);
+  useEffect(() => {
+    refreshCartRef.current = refreshCart;
+  }, [refreshCart]);
+
   useEffect(() => {
     // Only initialize once
     if (isInitializedRef.current) return;
@@ -120,7 +125,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     const initializeCart = async () => {
       try {
         setIsLoading(true);
-        const currentCart = await cartManager.getCurrentCart();
+        const currentCart = await deduplicatedRefresh(cartManager);
         setCart(currentCart);
         setCheckoutUrl(currentCart?.checkoutUrl || '');
       } catch (error) {
@@ -132,54 +137,39 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
     initializeCart();
 
-    // Listen for cart update events - but only for our specific cart-updated event
-    const handleCartUpdate = (event: Event) => {
-      // Only refresh if it's our custom event, not storage events
-      if (event.type === 'cart-updated') {
-        refreshCart();
-      }
-    };
-
-    // Listen for storage events - but only for cart ID changes
+    // Listen for storage events - but only for cart ID changes from other tabs
     const handleStorageChange = (event: StorageEvent) => {
-      // Only react to cart ID changes, not all storage events
-      if (event.key === 'shopify-cart-id') {
-        refreshCart();
+      // Only react to cart ID changes from other tabs/windows
+      if (event.key === 'shopify-cart-id' && event.newValue !== event.oldValue) {
+        // Only refresh if the cart ID actually changed (from another tab)
+        refreshCartRef.current();
       }
     };
 
     if (typeof window !== 'undefined') {
-      window.addEventListener('cart-updated', handleCartUpdate);
       window.addEventListener('storage', handleStorageChange);
     }
 
     return () => {
       if (typeof window !== 'undefined') {
-        window.removeEventListener('cart-updated', handleCartUpdate);
         window.removeEventListener('storage', handleStorageChange);
       }
       if (refreshTimeoutRef.current) {
         clearTimeout(refreshTimeoutRef.current);
       }
     };
-  }, [refreshCart]);
+  }, [cartManager]);
 
   const addItem = useCallback(async (variantId: string, quantity: number = 1) => {
     try {
       setIsAddingToCart(true);
       const updatedCart = await cartManager.addItem(variantId, quantity);
-      console.log("add to cart", AddToCartButton);
       setCart(updatedCart);
       setCheckoutUrl(updatedCart?.checkoutUrl || '');
-      
-      // Dispatch event for other components, but don't trigger refresh here
-      // since we already have the updated cart
-      if (typeof window !== 'undefined') {
-        window.dispatchEvent(new CustomEvent('cart-updated'));
-      }
+      // No need to dispatch event or refresh - we already have the updated cart
     } catch (error) {
       console.error('Failed to add item to cart:', error);
-      // Refresh cart on error to get current state
+      // Only refresh on error to get current state
       await refreshCart();
     } finally {
       setIsAddingToCart(false);
@@ -191,10 +181,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const updatedCart = await cartManager.removeItem(lineId);
       setCart(updatedCart);
       setCheckoutUrl(updatedCart?.checkoutUrl || '');
-      
-      if (typeof window !== 'undefined') {
-        window.dispatchEvent(new CustomEvent('cart-updated'));
-      }
+      // No need to dispatch event or refresh - we already have the updated cart
     } catch (error) {
       console.error('Failed to remove item from cart:', error);
       await refreshCart();
@@ -206,10 +193,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const updatedCart = await cartManager.updateItem(lineId, quantity);
       setCart(updatedCart);
       setCheckoutUrl(updatedCart?.checkoutUrl || '');
-      
-      if (typeof window !== 'undefined') {
-        window.dispatchEvent(new CustomEvent('cart-updated'));
-      }
+      // No need to dispatch event or refresh - we already have the updated cart
     } catch (error) {
       console.error('Failed to update cart item quantity:', error);
       await refreshCart();
@@ -226,10 +210,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       await cartManager.clearCart();
       setCart(null);
       setCheckoutUrl('');
-      
-      if (typeof window !== 'undefined') {
-        window.dispatchEvent(new CustomEvent('cart-updated'));
-      }
+      // No need to dispatch event or refresh - we already updated the state
     } catch (error) {
       console.error('Failed to clear cart:', error);
       await refreshCart();

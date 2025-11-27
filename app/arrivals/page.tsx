@@ -13,7 +13,7 @@ export default async function Arrival() {
             <div className="px-4 sm:px-6 md:px-12 lg:px-20">
                 {/* Heading Section */}
                 <div className="text-center space-y-6 mb-8 sm:mb-10">
-                    <h2 className="text-3xl md:text-4xl font-cardo text-[#323232] tracking-wide">
+                    <h2 className="text-[#323232] font-barlow text-4xl lg:text-5xl font-semibold">
                         New Arrivals
                     </h2>
                     <div className="w-16 h-px mx-auto" />

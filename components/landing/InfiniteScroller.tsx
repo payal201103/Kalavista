@@ -25,7 +25,7 @@ export default function InfiniteScroller() {
         }
       `}</style>
 
-      <div className="flex whitespace-nowrap animate-scroll">
+      <div className="flex whitespace-nowrap animate-scroll py-8">
         {[...Array(40)].map((_, i) => (
           <span
             key={i}

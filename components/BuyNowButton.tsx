@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useCart } from '@/hooks/use-cart';
+import { useCart } from '@/contexts/CartProvider';
 import { ShoppingBag } from 'lucide-react';
 
 interface BuyNowButtonProps {
@@ -65,13 +65,13 @@ export default function BuyNowButton({
         <button
             onClick={handleBuyNow}
             disabled={isDisabled}
-            className={`flex-1 h-12 px-6 rounded-full font-semibold flex items-center justify-center gap-2 transition ${isDisabled
-                    ? "bg-[#323232]/20 text-gray-400 cursor-not-allowed opacity-50"
-                    : "bg-[#323232] text-white hover:bg-[#323232]/90"
+            className={`w-full h-11 px-8 py-2 rounded-full font-semibold inline-flex items-center justify-center gap-2 transition whitespace-nowrap text-sm ${isDisabled
+                ? "bg-[#323232]/20 text-gray-400 cursor-not-allowed opacity-50"
+                : "bg-[#323232] text-white hover:bg-[#323232]/90"
                 }`}
         >
-            <ShoppingBag className="h-5 w-5" />
-            {processing ? "Processing..." : isDisabled && disabled ? "Sold Out" : "Buy Now"}
+            <ShoppingBag className="h-4 w-4" />
+            {processing ? "Processing..." : disabled ? "Sold Out" : "Buy Now"}
         </button>
     );
 }

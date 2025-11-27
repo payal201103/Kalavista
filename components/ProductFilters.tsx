@@ -85,33 +85,82 @@ export default function ProductFilters({
 
             {/* Collection List */}
             <div className="mb-6">
-                <Label className="text-sm font-medium mb-4 block">Collection List</Label>
-                <div className="space-y-3 max-h-64 overflow-y-auto">
-                    {collections.map((collection, index) => (
-                        <div key={index} className="flex items-center space-x-2">
-                            <Checkbox
-                                id={`collection-${index}`}
-                                checked={localFilters.collections.includes(collection)}
-                                onCheckedChange={(checked) => {
-                                    const newCollections = checked
-                                        ? [...localFilters.collections, collection]
-                                        : localFilters.collections.filter((c) => c !== collection);
-                                    updateFilters({ collections: newCollections });
-                                }}
-                            />
-                            <label
-                                htmlFor={`collection-${index}`}
-                                className="text-sm cursor-pointer"
-                            >
-                                {collection}
-                            </label>
-                        </div>
-                    ))}
-                </div>
+                <Label className="text-sm font-medium mb-4 block">
+                    Collection List ({collections.length})
+                </Label>
+                
+                {collections.length === 0 ? (
+                    <div className="text-sm text-gray-500 py-4">
+                        Loading collections...
+                    </div>
+                ) : (
+                    <div className="space-y-3 max-h-64 overflow-y-auto pr-2">
+                        {collections.map((collection) => (
+                            <div key={collection} className="flex items-center space-x-2">
+                                <Checkbox
+                                    id={`collection-${collection}`}
+                                    checked={localFilters.collections.includes(collection)}
+                                    onCheckedChange={(checked) => {
+                                        const newCollections = checked
+                                            ? [...localFilters.collections, collection]
+                                            : localFilters.collections.filter((c) => c !== collection);
+                                        updateFilters({ collections: newCollections });
+                                    }}
+                                />
+                                <label
+                                    htmlFor={`collection-${collection}`}
+                                    className="text-sm cursor-pointer flex-1"
+                                >
+                                    {collection}
+                                </label>
+                            </div>
+                        ))}
+                    </div>
+                )}
             </div>
 
             <hr className="my-4 border-gray-300" />
 
+            {/* Kids & Adults Filter */}
+            <div className="mb-6">
+                <Label className="text-sm font-medium mb-4 block">Age Group</Label>
+                
+                <div className="space-y-3">
+                    <div className="flex items-center space-x-2">
+                        <Checkbox
+                            id="kids-filter"
+                            checked={localFilters.onlyKids}
+                            onCheckedChange={(checked) => 
+                                updateFilters({ onlyKids: checked as boolean })
+                            }
+                        />
+                        <label
+                            htmlFor="kids-filter"
+                            className="text-sm cursor-pointer flex-1"
+                        >
+                            Kids Only
+                        </label>
+                    </div>
+                    
+                    <div className="flex items-center space-x-2">
+                        <Checkbox
+                            id="adults-filter"
+                            checked={localFilters.adults}
+                            onCheckedChange={(checked) => 
+                                updateFilters({ adults: checked as boolean })
+                            }
+                        />
+                        <label
+                            htmlFor="adults-filter"
+                            className="text-sm cursor-pointer flex-1"
+                        >
+                            Adults Only
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <hr className="my-4 border-gray-300" />
 
             {/* Ad Space (Optional) */}
             <div className="mt-8 bg-gray-200 rounded-lg h-64 flex items-center justify-center">

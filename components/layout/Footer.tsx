@@ -1,4 +1,5 @@
 import { Facebook, Linkedin, Youtube, Instagram } from 'lucide-react';
+import Logo from '../Logo';
 
 export default function Footer() {
     return (
@@ -7,7 +8,9 @@ export default function Footer() {
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-8">
                     {/* Brand Section */}
                     <div>
-                        <h2 className="text-2xl font-bold mb-4">Kalavista</h2>
+                        <div className='pb-4'>
+                            <Logo />
+                        </div>
                         <p className="text-gray-400 text-sm leading-relaxed">
                             Lorem Ipsum is simply dummy text of the printing and typesetting industry.
                         </p>

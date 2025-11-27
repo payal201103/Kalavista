@@ -102,8 +102,6 @@ function CheckoutSuccessPage() {
     // Fetch real order data from API using numeric order ID
     const fetchOrderData = async () => {
       try {
-        console.log('Fetching order data for ID:', orderId);
-
         const response = await fetch(`/api/order/${orderId}`);
 
         if (!response.ok) {
@@ -112,7 +110,6 @@ function CheckoutSuccessPage() {
         }
 
         const orderData = await response.json();
-        console.log('Received order data:', orderData);
 
         // Transform the API response to match our interface
         const transformedOrder: Order = {

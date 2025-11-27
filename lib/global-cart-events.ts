@@ -40,7 +40,6 @@ class GlobalCartEvents {
   registerCartDrawerControls(openFn: () => void, closeFn: () => void) {
     this.openCartDrawer = openFn;
     this.closeCartDrawer = closeFn;
-    console.log('[Global Cart Events] Cart drawer controls registered');
   }
 
   /**
@@ -72,8 +71,6 @@ class GlobalCartEvents {
       data,
       timestamp: Date.now()
     };
-
-    console.log(`[Global Cart Events] Emitting ${type}:`, data);
 
     // Notify all listeners
     const listeners = this.listeners.get(type);

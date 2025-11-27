@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
-import { useCart } from '@/hooks/use-cart';
+import { useCart } from '@/contexts/CartProvider';
 import { useRazorpay } from '@/hooks/use-razorpay';
 import { formatPrice } from '@/lib/shopify/products';
 import type { RazorpayResponse } from '@/types/razorpay';
@@ -34,6 +34,61 @@ export default function CheckoutPage() {
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
   const [customer, setCustomer] = useState<ShopifyCustomer | null>(null);
   const customerManager = CustomerManager.getInstance();
+
+  // Memoize custom tailoring info for all cart items to avoid localStorage reads on every render
+  const customTailoringData = useMemo(() => {
+    if (typeof window === 'undefined' || cartItems.length === 0) return new Map();
+    
+    const dataMap = new Map<string, {
+      customTailoringInfo: {
+        isCustomTailored: boolean;
+        customSize?: string;
+        customSizes?: Array<{ uniqueId: string; customSize: string; timestamp: number }>;
+      } | null;
+      customSizes: string[];
+    }>();
+
+    cartItems.forEach((item) => {
+      try {
+        const lineItemKey = `custom-tailoring-${item.id}`;
+        const variantKey = `custom-tailoring-${item.variantId}`;
+        
+        let customTailoringInfo: {
+          isCustomTailored: boolean;
+          customSize?: string;
+          customSizes?: Array<{ uniqueId: string; customSize: string; timestamp: number }>;
+        } | null = null;
+        let customSizes: string[] = [];
+
+        const lineItemData = localStorage.getItem(lineItemKey);
+        if (lineItemData) {
+          customTailoringInfo = JSON.parse(lineItemData);
+          if (customTailoringInfo?.customSizes && Array.isArray(customTailoringInfo.customSizes)) {
+            customSizes = customTailoringInfo.customSizes.map((s: { customSize: string }) => s.customSize);
+          } else if (customTailoringInfo?.customSize) {
+            customSizes = [customTailoringInfo.customSize];
+          }
+        } else {
+          const variantData = localStorage.getItem(variantKey);
+          if (variantData) {
+            customTailoringInfo = JSON.parse(variantData);
+            if (customTailoringInfo?.customSize) {
+              customSizes = [customTailoringInfo.customSize];
+            }
+          }
+        }
+
+        dataMap.set(item.id, { customTailoringInfo, customSizes });
+      } catch (error) {
+        if (process.env.NODE_ENV === 'development') {
+          console.warn('Failed to read custom tailoring info:', error);
+        }
+        dataMap.set(item.id, { customTailoringInfo: null, customSizes: [] });
+      }
+    });
+
+    return dataMap;
+  }, [cartItems]);
 
   // Check authentication and load customer data
   useEffect(() => {
@@ -186,55 +241,35 @@ export default function CheckoutPage() {
       };
 
       // Check if any cart items have custom tailoring and collect custom size info
+      // Use the memoized customTailoringData instead of reading from localStorage again
       const customTailoringInfo: Array<{ variantId: string; productTitle: string; customSize: string }> = [];
       let hasCustomTailoring = false;
 
-      if (typeof window !== 'undefined') {
-        cartItems.forEach(item => {
-          // First check with line item ID (more specific)
-          const lineItemKey = `custom-tailoring-${item.id}`;
-          const variantKey = `custom-tailoring-${item.variantId}`;
+      cartItems.forEach(item => {
+        const tailoringData = customTailoringData.get(item.id);
+        if (tailoringData?.customTailoringInfo) {
+          hasCustomTailoring = true;
+          const { customTailoringInfo: data, customSizes } = tailoringData;
 
-          try {
-            let customTailoringData = localStorage.getItem(lineItemKey);
-
-            // Fallback to variantId if line item key doesn't exist
-            if (!customTailoringData) {
-              customTailoringData = localStorage.getItem(variantKey);
-            }
-
-            if (customTailoringData) {
-              try {
-                const data = JSON.parse(customTailoringData);
-                hasCustomTailoring = true;
-
-                // Handle both old format (single customSize) and new format (array of customSizes)
-                if (data.customSizes && Array.isArray(data.customSizes)) {
-                  // Multiple custom sizes - add each one
-                  data.customSizes.forEach((sizeInfo: { customSize: string }) => {
-                    customTailoringInfo.push({
-                      variantId: item.variantId,
-                      productTitle: item.title,
-                      customSize: sizeInfo.customSize || 'CUSTOM TAILORED'
-                    });
-                  });
-                } else if (data.customSize) {
-                  // Single custom size (legacy format)
-                  customTailoringInfo.push({
-                    variantId: item.variantId,
-                    productTitle: item.title,
-                    customSize: data.customSize || 'CUSTOM TAILORED'
-                  });
-                }
-              } catch (e) {
-                console.warn('Failed to parse custom tailoring data:', e);
-              }
-            }
-          } catch (error) {
-            console.warn('Failed to get custom tailoring data from localStorage:', error);
+          // Handle both old format (single customSize) and new format (array of customSizes)
+          if (customSizes.length > 0) {
+            customSizes.forEach((customSize: string) => {
+              customTailoringInfo.push({
+                variantId: item.variantId,
+                productTitle: item.title,
+                customSize: customSize || 'CUSTOM TAILORED'
+              });
+            });
+          } else if (data.customSize) {
+            // Single custom size (legacy format)
+            customTailoringInfo.push({
+              variantId: item.variantId,
+              productTitle: item.title,
+              customSize: data.customSize || 'CUSTOM TAILORED'
+            });
           }
-        });
-      }
+        }
+      });
 
       const verificationResponse = await fetch('/api/razorpay/verify-payment', {
         method: 'POST',
@@ -441,42 +476,9 @@ export default function CheckoutPage() {
                   const sizeOption = item.selectedOptions.find(opt => opt.name.toLowerCase() === 'size');
                   const otherOptions = item.selectedOptions.filter(opt => opt.name.toLowerCase() !== 'size');
 
-                  // Check for custom tailoring info in localStorage
-                  let customTailoringInfo: {
-                    isCustomTailored: boolean;
-                    customSize?: string;
-                    customSizes?: Array<{ uniqueId: string; customSize: string; timestamp: number }>;
-                  } | null = null;
-                  let customSizes: string[] = [];
-
-                  if (typeof window !== 'undefined') {
-                    try {
-                      // First check with cart line item ID (more specific)
-                      const lineItemKey = `custom-tailoring-${item.id}`;
-                      const lineItemData = localStorage.getItem(lineItemKey);
-                      if (lineItemData) {
-                        customTailoringInfo = JSON.parse(lineItemData);
-                        // Handle both old format (single customSize) and new format (array of customSizes)
-                        if (customTailoringInfo && customTailoringInfo.customSizes && Array.isArray(customTailoringInfo.customSizes)) {
-                          customSizes = customTailoringInfo.customSizes.map((s: { customSize: string }) => s.customSize);
-                        } else if (customTailoringInfo && customTailoringInfo.customSize) {
-                          customSizes = [customTailoringInfo.customSize];
-                        }
-                      } else {
-                        // Fallback to variantId (for items added before this fix)
-                        const variantKey = `custom-tailoring-${item.variantId}`;
-                        const variantData = localStorage.getItem(variantKey);
-                        if (variantData) {
-                          customTailoringInfo = JSON.parse(variantData);
-                          if (customTailoringInfo && customTailoringInfo.customSize) {
-                            customSizes = [customTailoringInfo.customSize];
-                          }
-                        }
-                      }
-                    } catch (error) {
-                      console.warn('Failed to read custom tailoring info:', error);
-                    }
-                  }
+                  // Get pre-computed custom tailoring data
+                  const tailoringData = customTailoringData.get(item.id) || { customTailoringInfo: null, customSizes: [] };
+                  const { customSizes } = tailoringData;
 
                   // Calculate regular sizes: total quantity - custom sizes count
                   const hasCustomSizes = customSizes.length > 0;
@@ -513,7 +515,7 @@ export default function CheckoutPage() {
                                 <div className="flex flex-col gap-1">
                                   <span className="text-xs text-gray-600 font-jost">Custom Sizes ({customSizes.length}):</span>
                                   <div className="flex flex-col gap-0.5 pl-2">
-                                    {customSizes.map((size, idx) => (
+                                    {customSizes.map((size: string, idx: number) => (
                                       <div key={idx} className="flex items-center gap-1.5">
                                         <span className="text-xs text-gray-500 font-jost">•</span>
                                         <span className="text-xs font-medium text-gray-800 font-jost">
