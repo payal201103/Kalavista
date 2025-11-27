@@ -50,7 +50,6 @@ export default function Navbar() {
         };
     }, []);
 
-    // Prevent body scroll when mobile menu is open
     useEffect(() => {
         if (isMenuOpen) {
             document.body.style.overflow = "hidden";
@@ -67,7 +66,6 @@ export default function Navbar() {
 
     return (
         <>
-            {/* Cart Notification - Fixed at top with high z-index */}
             <div className={`fixed top-4 left-1/2 -translate-x-1/2 z-[60] transition-all duration-300 ${notification.show ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4 pointer-events-none'
                 }`}>
                 <div className="bg-[#323232] text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg shadow-lg flex items-center gap-2 sm:gap-3 max-w-[calc(100%-2rem)] sm:max-w-sm mx-auto">

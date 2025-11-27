@@ -119,46 +119,6 @@ export default function ProductFilters({
                 )}
             </div>
 
-            <hr className="my-4 border-gray-300" />
-
-            {/* Kids & Adults Filter */}
-            <div className="mb-6">
-                <Label className="text-sm font-medium mb-4 block">Age Group</Label>
-                
-                <div className="space-y-3">
-                    <div className="flex items-center space-x-2">
-                        <Checkbox
-                            id="kids-filter"
-                            checked={localFilters.onlyKids}
-                            onCheckedChange={(checked) => 
-                                updateFilters({ onlyKids: checked as boolean })
-                            }
-                        />
-                        <label
-                            htmlFor="kids-filter"
-                            className="text-sm cursor-pointer flex-1"
-                        >
-                            Kids Only
-                        </label>
-                    </div>
-                    
-                    <div className="flex items-center space-x-2">
-                        <Checkbox
-                            id="adults-filter"
-                            checked={localFilters.adults}
-                            onCheckedChange={(checked) => 
-                                updateFilters({ adults: checked as boolean })
-                            }
-                        />
-                        <label
-                            htmlFor="adults-filter"
-                            className="text-sm cursor-pointer flex-1"
-                        >
-                            Adults Only
-                        </label>
-                    </div>
-                </div>
-            </div>
 
             <hr className="my-4 border-gray-300" />
 
