@@ -5,6 +5,7 @@ import { useCart } from "@/contexts/CartProvider";
 import { useCartNotification } from "@/contexts/CartContext";
 import { useWishlist } from "@/contexts/WishlistContext";
 import Link from "next/link";
+import { useRouter, usePathname } from "next/navigation";
 import { CustomerManager } from "@/lib/shopify/customers";
 import Logo from "../Logo";
 
@@ -12,13 +13,15 @@ import Logo from "../Logo";
 export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isLoggedIn, setIsLoggedIn] = useState(false);
-    // REPLACE THESE WITH YOUR ACTUAL HOOKS:
     const { itemCount } = useCart();
     const { notification } = useCartNotification();
     const { wishlistItems } = useWishlist();
+    const router = useRouter();
+    const pathname = usePathname();
     const cartItemCount = itemCount || 0;
     const wishlistCount = wishlistItems?.length || 0;
 
+    // Check login status on mount and when pathname changes
     useEffect(() => {
         const customerManager = CustomerManager.getInstance();
         const checkLogin = async () => {
@@ -26,6 +29,25 @@ export default function Navbar() {
             setIsLoggedIn(!!customer);
         };
         checkLogin();
+    }, [pathname]); // Re-check when route changes
+
+    // Listen for custom login/logout events
+    useEffect(() => {
+        const handleAuthChange = () => {
+            const customerManager = CustomerManager.getInstance();
+            customerManager.getCurrentCustomer().then(customer => {
+                setIsLoggedIn(!!customer);
+            });
+        };
+
+        // Listen for custom events
+        window.addEventListener('user-logged-in', handleAuthChange);
+        window.addEventListener('user-logged-out', handleAuthChange);
+
+        return () => {
+            window.removeEventListener('user-logged-in', handleAuthChange);
+            window.removeEventListener('user-logged-out', handleAuthChange);
+        };
     }, []);
 
     // Prevent body scroll when mobile menu is open
@@ -158,7 +180,7 @@ export default function Navbar() {
                         <div className="p-6">
                             <div className="flex justify-between items-center mb-8">
                                 <Link href="/">
-                                    <Logo/>
+                                    <Logo />
                                 </Link>
                                 <button
                                     onClick={() => setIsMenuOpen(false)}
@@ -185,9 +207,9 @@ export default function Navbar() {
 
                                 {/* Mobile-only icons */}
                                 <div className="sm:hidden flex gap-6 pt-6 mt-6 border-t border-gray-600">
-                                    <button className="hover:text-gray-400 transition-colors" aria-label="Search">
+                                    <Link href="/search" className="hover:text-gray-400 transition-colors" aria-label="Search">
                                         <Search size={24} className="text-[#FFFFFF]" />
-                                    </button>
+                                    </Link>
                                     <Link
                                         href={isLoggedIn ? "/profile" : "/login"}
                                         aria-label={isLoggedIn ? "Profile" : "Login"}
@@ -195,14 +217,14 @@ export default function Navbar() {
                                     >
                                         <User size={24} className="text-[#FFFFFF]" />
                                     </Link>
-                                    <a href="/wishlist" className="hover:text-gray-400 transition-colors relative" aria-label="Wishlist">
+                                    <Link href="/wishlist" className="hover:text-gray-400 transition-colors relative" aria-label="Wishlist">
                                         <Heart size={24} className="text-[#FFFFFF]" />
                                         {wishlistCount > 0 && (
                                             <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
                                                 {wishlistCount > 9 ? '9+' : wishlistCount}
                                             </span>
                                         )}
-                                    </a>
+                                    </Link>
                                 </div>
                             </div>
                         </div>
