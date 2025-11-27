@@ -248,62 +248,6 @@ export default function ProductsContent() {
 
   return (
     <div className="lg:mx-20 px-4 py-8">
-      {/* Budget Filter Badge */}
-      {hasBudgetFilter && (
-        <div className="mb-6">
-          <div className="inline-flex items-center gap-2 bg-[#323232] text-white px-4 py-2 rounded-full font-comicNeue">
-            <span>Products: ₹{minPriceParam} - ₹{maxPriceParam}</span>
-            <Link href="/shop" className="ml-2 hover:text-gray-300">
-              ✕
-            </Link>
-          </div>
-        </div>
-      )}
-
-      {/* Active Filters Display */}
-      {(filters.collections.length > 0 || filters.onlyKids || filters.adults) && (
-        <div className="mb-6 flex flex-wrap gap-2">
-          {filters.collections.map((collection) => (
-            <div
-              key={collection}
-              className="inline-flex items-center gap-2 bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm"
-            >
-              <span>{collection}</span>
-              <button
-                onClick={() => {
-                  const newCollections = filters.collections.filter(c => c !== collection);
-                  setFilters(prev => ({ ...prev, collections: newCollections }));
-                }}
-                className="hover:text-blue-600"
-              >
-                ✕
-              </button>
-            </div>
-          ))}
-          {filters.onlyKids && (
-            <div className="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">
-              <span>Kids Only</span>
-              <button
-                onClick={() => setFilters(prev => ({ ...prev, onlyKids: false }))}
-                className="hover:text-green-600"
-              >
-                ✕
-              </button>
-            </div>
-          )}
-          {filters.adults && (
-            <div className="inline-flex items-center gap-2 bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">
-              <span>Adults Only</span>
-              <button
-                onClick={() => setFilters(prev => ({ ...prev, adults: false }))}
-                className="hover:text-purple-600"
-              >
-                ✕
-              </button>
-            </div>
-          )}
-        </div>
-      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Filters Sidebar */}
@@ -335,11 +279,46 @@ export default function ProductsContent() {
           ) : (
             <>
               {/* Results Count */}
-              <div className="mb-6 flex justify-between items-center">
+              {/* <div className="mb-6 flex justify-between items-center">
                 <p className="text-sm text-muted-foreground">
                   Showing {(currentPage - 1) * itemsPerPage + 1}-
                   {Math.min(currentPage * itemsPerPage, filteredProducts.length)} of {filteredProducts.length} products
                 </p>
+              </div> */}
+
+              <div className='border-b mb-6'>
+                {hasBudgetFilter && (
+                  <div className="mb-6">
+                    <div className="inline-flex items-center gap-2 bg-[#323232] text-white px-4 py-2 rounded-full font-comicNeue">
+                      <span>Products: ₹{minPriceParam} - ₹{maxPriceParam}</span>
+                      <Link href="/shop" className="ml-2 hover:text-gray-300">
+                        ✕
+                      </Link>
+                    </div>
+                  </div>
+                )}
+
+                {(filters.collections.length > 0 || filters.onlyKids || filters.adults) && (
+                  <div className="mb-6 flex flex-wrap gap-2">
+                    {filters.collections.map((collection) => (
+                      <div
+                        key={collection}
+                        className="inline-flex items-center gap-2 bg-[#323232] text-white px-3 py-1 rounded-full text-sm"
+                      >
+                        <span>{collection}</span>
+                        <button
+                          onClick={() => {
+                            const newCollections = filters.collections.filter(c => c !== collection);
+                            setFilters(prev => ({ ...prev, collections: newCollections }));
+                          }}
+                          className="hover:text-blue-600"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Products Grid */}
