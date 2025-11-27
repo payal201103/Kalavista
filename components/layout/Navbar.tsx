@@ -76,7 +76,7 @@ export default function Navbar() {
                             <Link href="/" className="hover:text-gray-400 transition-colors">
                                 Home
                             </Link>
-                            <Link href="/products" className="hover:text-gray-400 transition-colors">
+                            <Link href="/shop" className="hover:text-gray-400 transition-colors">
                                 Shop
                             </Link>
                             <Link href="/arrivals" className="hover:text-gray-400 transition-colors">

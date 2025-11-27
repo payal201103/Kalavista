@@ -17,10 +17,7 @@
           return (
             <div className="container mx-auto px-4 py-8">
               <div className="text-center mb-12">
-                <h1 className="text-4xl font-bold mb-4">Collections</h1>
-                <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                  Discover our carefully curated collections featuring the best products organized by theme, style, and occasion.
-                </p>
+                <h1 className="text-[#323232] font-barlow text-4xl lg:text-5xl font-semibold">Collections</h1>
               </div>
 
               {collections.length === 0 ? (

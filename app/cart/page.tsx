@@ -74,7 +74,7 @@ export default function CartPage() {
             Discover amazing products and add them to your cart to get started.
           </p>
           <Button asChild size="lg">
-            <Link href="/products">
+            <Link href="/shop">
               Continue Shopping
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>

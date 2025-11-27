@@ -253,7 +253,7 @@ export default function ProductsContent() {
         <div className="mb-6">
           <div className="inline-flex items-center gap-2 bg-[#323232] text-white px-4 py-2 rounded-full font-comicNeue">
             <span>Products: ₹{minPriceParam} - ₹{maxPriceParam}</span>
-            <Link href="/products" className="ml-2 hover:text-gray-300">
+            <Link href="/shop" className="ml-2 hover:text-gray-300">
               ✕
             </Link>
           </div>
@@ -328,7 +328,7 @@ export default function ProductsContent() {
               </p>
               {hasBudgetFilter && (
                 <Button asChild>
-                  <Link href="/products">Clear Budget Filter</Link>
+                  <Link href="/shop">Clear Budget Filter</Link>
                 </Button>
               )}
             </div>
