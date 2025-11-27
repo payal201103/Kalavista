@@ -8,6 +8,7 @@ import { WishlistProvider } from '@/contexts/WishlistContext';
 import { CartContext } from '@/contexts/CartContext';
 import { CartProvider } from '@/contexts/CartProvider';
 import { CartNotificationProvider } from '@/contexts/CartNotificationContext';
+import Popup from '@/components/popup';
 
 
 const inter = Inter({
@@ -57,6 +58,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${roboto.variable} ${barlow.variable} ${comicNeue.variable} ${bangers.variable} font-sans`}
       >
+        <Popup />
         <WishlistProvider>
           <CartProvider>
             <CartContext>

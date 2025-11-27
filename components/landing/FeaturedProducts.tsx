@@ -25,7 +25,7 @@ export default async function FeaturedProducts() {
 
                         <div className="md:text-right">
                             <Button asChild size="lg" className="w-full sm:w-auto">
-                                <Link href="/products">View All Products</Link>
+                                <Link href="/shop">View All Products</Link>
                             </Button>
                         </div>
                     </div>
