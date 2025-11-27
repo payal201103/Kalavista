@@ -120,7 +120,7 @@ function ProductCard({ product, className = '' }: ProductCardProps) {
 
           {/* Sale Badge */}
           {onSale && isAvailable && (
-            <Badge className="absolute top-5 left-5 bg-red-500 hover:bg-red-600 text-white font-bangers text-sm px-3 py-1 rounded-full z-10">
+            <Badge className="absolute top-5 left-5 bg-[#323232] text-white font-bangers text-sm px-3 py-1 rounded-full z-10">
               SALE
             </Badge>
           )}
@@ -135,11 +135,11 @@ function ProductCard({ product, className = '' }: ProductCardProps) {
           {/* Wishlist Heart Button */}
           <button
             onClick={handleWishlist}
-            className="absolute top-6 right-6 z-10 bg-white rounded-full p-2 shadow-md hover:scale-110 transition-transform"
+            className="absolute top-6 right-6 z-10 bg-[#323232] rounded-full p-2 shadow-md hover:scale-110 transition-transform"
             aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
           >
             <Heart
-              className={`h-5 w-5 transition-colors ${isWishlisted ? 'fill-[#323232] text-[#323232]' : 'text-gray-600'
+              className={`h-5 w-5 transition-colors ${isWishlisted ? 'fill-white text-white' : 'text-white'
                 }`}
             />
           </button>

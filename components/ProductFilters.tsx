@@ -70,9 +70,9 @@ export default function ProductFilters({
                     max={maxPrice}
                     step={100}
                     value={localFilters.priceRange}
-                    onValueChange={(value: number[]) =>
-                        updateFilters({ priceRange: value as [number, number] })
-                    }
+                    onValueChange={(value: number[]) => {
+                        updateFilters({ priceRange: value as [number, number] });
+                    }}
                     className="mb-3"
                 />
                 <div className="flex items-center justify-between text-sm text-gray-600">
