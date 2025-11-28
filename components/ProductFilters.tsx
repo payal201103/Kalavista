@@ -11,8 +11,6 @@ export interface FilterState {
     inStockOnly: boolean;
     priceRange: [number, number];
     collections: string[];
-    onlyKids: boolean;
-    adults: boolean;
 }
 
 interface ProductFiltersProps {
@@ -88,7 +86,7 @@ export default function ProductFilters({
                 <Label className="text-sm font-medium mb-4 block">
                     Collection List ({collections.length})
                 </Label>
-                
+
                 {collections.length === 0 ? (
                     <div className="text-sm text-gray-500 py-4">
                         Loading collections...

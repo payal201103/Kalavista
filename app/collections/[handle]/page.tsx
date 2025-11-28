@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { Metadata } from 'next';
 import { getCollection, getCollections } from '@/lib/shopify/collections';
-import ProductGrid from '@/components/product/product-grid';
+import FilteredProductGrid from '@/components/collection/filtered-product-grid';
 import CollectionFilters from '@/components/collection/collection-filters';
 import CollectionHeader from '@/components/collection/collection-header';
 import { ProductDetailSkeleton } from '@/components/ui/loading-skeleton';
@@ -23,6 +23,7 @@ interface CollectionPageProps {
     productType?: string;
     vendor?: string;
     available?: string;
+    collectionHandle?: string;
   }>;
 }
 
@@ -88,11 +89,8 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
     const after = page > 1 ? btoa(`arrayconnection:${(page - 1) * first - 1}`) : undefined;
 
     // Prepare filters based on search parameters
+    // Note: available filter is handled client-side for better accuracy with variant quantities
     const filters: any[] = [];
-
-    if (pageSearchParams?.available === 'true') {
-      filters.push({ available: true });
-    }
     
     if (pageSearchParams?.priceMin || pageSearchParams?.priceMax) {
       const priceFilter: any = { price: {} };
@@ -112,9 +110,9 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
     if (pageSearchParams?.vendor) {
       filters.push({ productVendor: pageSearchParams.vendor });
     }
-    
-    if (pageSearchParams?.vendor) {
-      filters.push({ productVendor: pageSearchParams.vendor });
+
+    if (pageSearchParams?.collectionHandle) {
+      filters.push({ collectionHandle: pageSearchParams.collectionHandle });
     }
 
     // Parse sort key
@@ -172,13 +170,7 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
           
           {/* Products Grid */}
           <main className="flex-1">
-            <div className="mb-6">
-              <p className="text-sm text-muted-foreground">
-                Showing {collection.products.length} products
-              </p>
-            </div>
-            
-            <ProductGrid products={collection.products} />
+            <FilteredProductGrid products={collection.products} />
             
             {/* Pagination could be added here */}
             {collection.pageInfo?.hasNextPage && (

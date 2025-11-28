@@ -9,6 +9,7 @@ import { getProducts } from '@/lib/shopify/products';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import ProductCard from '@/components/product/product-card';
 import { ShopifyProduct } from '@/types/shopify';
+import { getCollections } from '@/lib/shopify/collections';
 
 export default function ProductsContent() {
   const searchParams = useSearchParams();
@@ -30,8 +31,6 @@ export default function ProductsContent() {
     inStockOnly: false,
     priceRange: [0, 10000],
     collections: [],
-    onlyKids: false,
-    adults: false,
   });
 
   // Load products
@@ -41,11 +40,9 @@ export default function ProductsContent() {
         const { products: fetchedProducts } = await getProducts({ first: 20 });
         setProducts(fetchedProducts);
 
-        // Extract unique collections from vendors
-        const uniqueCollections = Array.from(
-          new Set(fetchedProducts.map((p) => p.vendor || 'Marvel').filter(Boolean))
-        );
-        setCollections(uniqueCollections);
+        const collections = await getCollections(100);
+        const collectionNames = collections.map((col) => col.title);
+        setCollections(collectionNames);
 
         // Calculate max price
         const prices = fetchedProducts.map((p) =>
@@ -103,21 +100,14 @@ export default function ProductsContent() {
     });
 
     if (filters.collections.length > 0) {
-      filtered = filtered.filter((p) =>
-        filters.collections.includes(p.vendor || 'Marvel')
-      );
-    }
-
-    if (filters.onlyKids) {
-      filtered = filtered.filter(
-        (p) => p.tags?.some((tag) => tag.toLowerCase().includes('kids')) || false
-      );
-    }
-
-    if (filters.adults) {
-      filtered = filtered.filter(
-        (p) => p.tags?.some((tag) => tag.toLowerCase().includes('adult')) || false
-      );
+      filtered = filtered.filter((p) => {
+        // Get collection titles from the product's collections
+        const productCollections = p.collections?.edges?.map(edge => edge.node.title) || [];
+        // Check if product belongs to any of the selected collections
+        return filters.collections.some(selectedCollection => 
+          productCollections.includes(selectedCollection)
+        );
+      });
     }
 
     return filtered;
@@ -281,7 +271,7 @@ export default function ProductsContent() {
                   </div>
                 )}
 
-                {(filters.collections.length > 0 || filters.onlyKids || filters.adults) && (
+                {filters.collections.length > 0 && (
                   <div className="mb-6 flex flex-wrap gap-2">
                     {filters.collections.map((collection) => (
                       <div
@@ -294,7 +284,7 @@ export default function ProductsContent() {
                             const newCollections = filters.collections.filter(c => c !== collection);
                             setFilters(prev => ({ ...prev, collections: newCollections }));
                           }}
-                          className="hover:text-blue-600"
+                          className="hover:text-gray-300"
                         >
                           ✕
                         </button>

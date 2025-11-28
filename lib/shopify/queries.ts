@@ -128,6 +128,62 @@ export const GET_POP_CARD_QUERY = `
   }
 `;
 
+// colorKitQueries.ts
+
+export const GET_COLORKIT_POP_QUERY = `
+  query getColorKitPop($first: Int!) {
+    metaobjects(type: "colorkit_pop", first: $first) {
+      edges {
+        node {
+          id
+          handle
+          fields {
+            key
+            value
+            reference {
+              ... on MediaImage {
+                id
+                image {
+                  url
+                  altText
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+
+export const GET_COMMUNITY_QUERY = `
+ query getCommunity($first: Int!) {
+  metaobjects(type: "community", first: $first) {
+    edges {
+      node {
+        id
+        handle
+        fields {
+          key
+          value
+          reference {
+            ... on MediaImage {
+              id
+              image {
+                url
+                altText
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+`;
+
+
 
 
 //Model Image Queries
@@ -290,6 +346,15 @@ export const GET_PRODUCTS_QUERY = `
           productType
           createdAt
           updatedAt
+          collections(first: 10) {
+            edges {
+              node {
+                id
+                title
+                handle
+              }
+            }
+          }
         }
       }
       pageInfo {
@@ -503,6 +568,15 @@ export const GET_COLLECTION_QUERY = `
                 }
               }
             }
+            variants(first: 250) {
+              edges {
+                node {
+                  id
+                  availableForSale
+                  quantityAvailable
+                }
+              }
+            }
             priceRange {
               minVariantPrice {
                 amount
@@ -517,7 +591,17 @@ export const GET_COLLECTION_QUERY = `
             }
             tags
             vendor
+            productType
             availableForSale
+            collections(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  handle
+                }
+              }
+            }
           }
         }
         pageInfo {

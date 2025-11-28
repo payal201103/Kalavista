@@ -1,11 +1,13 @@
 import { Suspense } from 'react';
 import Banner from '@/components/Banner';
 import ProductsContent from '../products/ProductsContent';
+import ColorKitPopup from '@/components/ColorKitImage';
 
 
 export default function ProductsPage() {
   return (
     <>
+      <ColorKitPopup />
       {/* Banner */}
       <div className="w-full">
         <Suspense fallback={
