@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Filter, X, ChevronDown, ChevronUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -29,9 +29,16 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
   // Extract unique values from products
   const productTypes = Array.from(new Set(collection.products.map(p => p.productType).filter(Boolean)));
   const vendors = Array.from(new Set(collection.products.map(p => p.vendor).filter(Boolean)));
-  const collectionHandles = Array.from(new Set(collection.products.map(p => p.collectionHandle).filter(Boolean)));
+  // Extract collection handles from nested structure
+  const collectionHandles = Array.from(
+    new Set(
+      collection.products
+        .flatMap(p => p.collections?.edges?.map(edge => edge.node.handle) || [])
+        .filter(Boolean)
+    )
+  );
 
-  // Current filter values
+  // Current filter values from URL
   const currentSort = searchParams.get('sort') || 'CREATED_NEW_OLD';
   const currentAvailable = searchParams.get('available');
   const currentPriceMin = searchParams.get('priceMin') || '';
@@ -40,16 +47,81 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
   const currentVendor = searchParams.get('vendor');
   const currentCollection = searchParams.get('collectionHandle');
 
-  const updateFilters = (updates: Record<string, string | null>) => {
+  // Local state for filters (not applied until user clicks Apply)
+  const [localFilters, setLocalFilters] = useState({
+    available: currentAvailable === 'true',
+    priceMin: currentPriceMin,
+    priceMax: currentPriceMax,
+    productType: currentProductType || '',
+    vendor: currentVendor || '',
+    collectionHandle: currentCollection || '',
+  });
+
+  // Update local state when URL params change (e.g., from browser back/forward)
+  useEffect(() => {
+    setLocalFilters({
+      available: currentAvailable === 'true',
+      priceMin: currentPriceMin,
+      priceMax: currentPriceMax,
+      productType: currentProductType || '',
+      vendor: currentVendor || '',
+      collectionHandle: currentCollection || '',
+    });
+  }, [currentAvailable, currentPriceMin, currentPriceMax, currentProductType, currentVendor, currentCollection]);
+
+  const updateLocalFilter = (key: string, value: string | boolean) => {
+    setLocalFilters(prev => ({
+      ...prev,
+      [key]: value,
+    }));
+  };
+
+  const applyFilters = () => {
     const params = new URLSearchParams(searchParams.toString());
     
-    Object.entries(updates).forEach(([key, value]) => {
-      if (value === null || value === '') {
-        params.delete(key);
-      } else {
-        params.set(key, value);
-      }
-    });
+    // Update sort if changed
+    params.set('sort', currentSort);
+    
+    // Apply availability filter
+    if (localFilters.available) {
+      params.set('available', 'true');
+    } else {
+      params.delete('available');
+    }
+    
+    // Apply price filters
+    if (localFilters.priceMin) {
+      params.set('priceMin', localFilters.priceMin);
+    } else {
+      params.delete('priceMin');
+    }
+    
+    if (localFilters.priceMax) {
+      params.set('priceMax', localFilters.priceMax);
+    } else {
+      params.delete('priceMax');
+    }
+    
+    // Apply product type filter
+    if (localFilters.productType) {
+      params.set('productType', localFilters.productType);
+    } else {
+      params.delete('productType');
+    }
+    
+    // Apply vendor filter
+    if (localFilters.vendor) {
+      params.set('vendor', localFilters.vendor);
+    } else {
+      params.delete('vendor');
+    }
+    
+    // Apply collection filter
+    if (localFilters.collectionHandle) {
+      params.set('collectionHandle', localFilters.collectionHandle);
+    } else {
+      params.delete('collectionHandle');
+    }
     
     // Reset to first page when filters change
     params.delete('page');
@@ -58,6 +130,15 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
   };
 
   const clearAllFilters = () => {
+    setLocalFilters({
+      available: false,
+      priceMin: '',
+      priceMax: '',
+      productType: '',
+      vendor: '',
+      collectionHandle: '',
+    });
+    
     const params = new URLSearchParams();
     if (currentSort !== 'CREATED_NEW_OLD') {
       params.set('sort', currentSort);
@@ -65,7 +146,14 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
     router.push(`?${params.toString()}`);
   };
 
-  const hasActiveFilters = currentAvailable || currentPriceMin || currentPriceMax || currentProductType || currentVendor;
+  const hasActiveFilters = currentAvailable || currentPriceMin || currentPriceMax || currentProductType || currentVendor || currentCollection;
+  const hasLocalChanges = 
+    localFilters.available !== (currentAvailable === 'true') ||
+    localFilters.priceMin !== currentPriceMin ||
+    localFilters.priceMax !== currentPriceMax ||
+    localFilters.productType !== (currentProductType || '') ||
+    localFilters.vendor !== (currentVendor || '') ||
+    localFilters.collectionHandle !== (currentCollection || '');
 
   return (
     <div className="space-y-4">
@@ -75,7 +163,11 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
           <CardTitle className="text-base">Sort By</CardTitle>
         </CardHeader>
         <CardContent>
-          <Select value={currentSort} onValueChange={(value) => updateFilters({ sort: value })}>
+          <Select value={currentSort} onValueChange={(value) => {
+            const params = new URLSearchParams(searchParams.toString());
+            params.set('sort', value);
+            router.push(`?${params.toString()}`);
+          }}>
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>
@@ -120,9 +212,9 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
               <div className="flex items-center space-x-2">
                 <Checkbox
                   id="available"
-                  checked={currentAvailable === 'true'}
+                  checked={localFilters.available}
                   onCheckedChange={(checked) => 
-                    updateFilters({ available: checked ? 'true' : null })
+                    updateLocalFilter('available', checked === true)
                   }
                 />
                 <Label htmlFor="available" className="text-sm">In stock only</Label>
@@ -146,8 +238,8 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
                     id="priceMin"
                     type="number"
                     placeholder="$0"
-                    value={currentPriceMin}
-                    onChange={(e) => updateFilters({ priceMin: e.target.value })}
+                    value={localFilters.priceMin}
+                    onChange={(e) => updateLocalFilter('priceMin', e.target.value)}
                     className="h-8"
                   />
                 </div>
@@ -157,8 +249,8 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
                     id="priceMax"
                     type="number"
                     placeholder="$999"
-                    value={currentPriceMax}
-                    onChange={(e) => updateFilters({ priceMax: e.target.value })}
+                    value={localFilters.priceMax}
+                    onChange={(e) => updateLocalFilter('priceMax', e.target.value)}
                     className="h-8"
                   />
                 </div>
@@ -181,9 +273,9 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
                     <div key={type} className="flex items-center space-x-2">
                       <Checkbox
                         id={`type-${type}`}
-                        checked={currentProductType === type}
+                        checked={localFilters.productType === type}
                         onCheckedChange={(checked) => 
-                          updateFilters({ productType: checked ? type : null })
+                          updateLocalFilter('productType', checked ? type : '')
                         }
                       />
                       <Label htmlFor={`type-${type}`} className="text-sm">{type}</Label>
@@ -207,9 +299,9 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
                   <div key={vendor} className="flex items-center space-x-2">
                     <Checkbox
                       id={`vendor-${vendor}`}
-                      checked={currentVendor === vendor}
+                      checked={localFilters.vendor === vendor}
                       onCheckedChange={(checked) => 
-                        updateFilters({ vendor: checked ? vendor : null })
+                        updateLocalFilter('vendor', checked ? vendor : '')
                       }
                     />
                     <Label htmlFor={`vendor-${vendor}`} className="text-sm">{vendor}</Label>
@@ -232,9 +324,9 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
                     <div key={handle} className="flex items-center space-x-2">
                       <Checkbox
                         id={`collection-${handle}`}
-                        checked={currentCollection === handle}
+                        checked={localFilters.collectionHandle === handle}
                         onCheckedChange={(checked) =>
-                          updateFilters({ collectionHandle: checked ? handle : null })
+                          updateLocalFilter('collectionHandle', checked ? handle : '')
                         }
                       />
                       <Label htmlFor={`collection-${handle}`} className="text-sm capitalize">
@@ -245,6 +337,19 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
                 </CollapsibleContent>
               </Collapsible>
             </>
+          )}
+
+          {/* Apply Filters Button */}
+          {hasLocalChanges && (
+            <div className="pt-4 border-t">
+              <Button 
+                onClick={applyFilters} 
+                className="w-full"
+                variant="default"
+              >
+                Apply Filters
+              </Button>
+            </div>
           )}
         </CardContent>
       </Card>

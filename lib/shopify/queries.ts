@@ -512,6 +512,15 @@ export const GET_COLLECTION_QUERY = `
                 }
               }
             }
+            variants(first: 250) {
+              edges {
+                node {
+                  id
+                  availableForSale
+                  quantityAvailable
+                }
+              }
+            }
             priceRange {
               minVariantPrice {
                 amount
@@ -526,7 +535,17 @@ export const GET_COLLECTION_QUERY = `
             }
             tags
             vendor
+            productType
             availableForSale
+            collections(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  handle
+                }
+              }
+            }
           }
         }
         pageInfo {
