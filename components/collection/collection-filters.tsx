@@ -29,6 +29,7 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
   // Extract unique values from products
   const productTypes = Array.from(new Set(collection.products.map(p => p.productType).filter(Boolean)));
   const vendors = Array.from(new Set(collection.products.map(p => p.vendor).filter(Boolean)));
+  const collectionHandles = Array.from(new Set(collection.products.map(p => p.collectionHandle).filter(Boolean)));
 
   // Current filter values
   const currentSort = searchParams.get('sort') || 'CREATED_NEW_OLD';
@@ -37,6 +38,7 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
   const currentPriceMax = searchParams.get('priceMax') || '';
   const currentProductType = searchParams.get('productType');
   const currentVendor = searchParams.get('vendor');
+  const currentCollection = searchParams.get('collectionHandle');
 
   const updateFilters = (updates: Record<string, string | null>) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -215,6 +217,34 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
                 ))}
               </CollapsibleContent>
             </Collapsible>
+          )}
+
+          {/* Collection Filter */}
+          {collectionHandles.length > 0 && (
+            <>
+              <Separator />
+              <Collapsible open={true}>
+                <CollapsibleTrigger className="flex items-center justify-between w-full">
+                  <Label className="text-sm font-medium">Collections</Label>
+                </CollapsibleTrigger>
+                <CollapsibleContent className="mt-2 space-y-2">
+                  {collectionHandles.map((handle) => (
+                    <div key={handle} className="flex items-center space-x-2">
+                      <Checkbox
+                        id={`collection-${handle}`}
+                        checked={currentCollection === handle}
+                        onCheckedChange={(checked) =>
+                          updateFilters({ collectionHandle: checked ? handle : null })
+                        }
+                      />
+                      <Label htmlFor={`collection-${handle}`} className="text-sm capitalize">
+                        {handle.replace(/-/g, ' ')}
+                      </Label>
+                    </div>
+                  ))}
+                </CollapsibleContent>
+              </Collapsible>
+            </>
           )}
         </CardContent>
       </Card>

@@ -9,6 +9,7 @@ import { getProducts } from '@/lib/shopify/products';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import ProductCard from '@/components/product/product-card';
 import { ShopifyProduct } from '@/types/shopify';
+import { getCollections } from '@/lib/shopify/collections';
 
 export default function ProductsContent() {
   const searchParams = useSearchParams();
@@ -41,11 +42,9 @@ export default function ProductsContent() {
         const { products: fetchedProducts } = await getProducts({ first: 20 });
         setProducts(fetchedProducts);
 
-        // Extract unique collections from vendors
-        const uniqueCollections = Array.from(
-          new Set(fetchedProducts.map((p) => p.vendor || 'Marvel').filter(Boolean))
-        );
-        setCollections(uniqueCollections);
+        const collections = await getCollections(100);
+        const collectionNames = collections.map((col) => col.title);
+        setCollections(collectionNames);
 
         // Calculate max price
         const prices = fetchedProducts.map((p) =>
@@ -82,6 +81,7 @@ export default function ProductsContent() {
 
   const filteredProducts = useMemo(() => {
     let filtered = [...products];
+    console.log('Applying filters:', filters, filtered);
 
     if (filters.inStockOnly) {
       filtered = filtered.filter((p) => {
