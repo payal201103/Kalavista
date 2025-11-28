@@ -23,6 +23,7 @@ interface CollectionPageProps {
     productType?: string;
     vendor?: string;
     available?: string;
+    collectionHandle?: string;
   }>;
 }
 
@@ -115,6 +116,10 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
     
     if (pageSearchParams?.vendor) {
       filters.push({ productVendor: pageSearchParams.vendor });
+    }
+
+    if (pageSearchParams?.collectionHandle) {
+      filters.push({ collectionHandle: pageSearchParams.collectionHandle });
     }
 
     // Parse sort key
