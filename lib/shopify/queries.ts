@@ -128,6 +128,62 @@ export const GET_POP_CARD_QUERY = `
   }
 `;
 
+// colorKitQueries.ts
+
+export const GET_COLORKIT_POP_QUERY = `
+  query getColorKitPop($first: Int!) {
+    metaobjects(type: "colorkit_pop", first: $first) {
+      edges {
+        node {
+          id
+          handle
+          fields {
+            key
+            value
+            reference {
+              ... on MediaImage {
+                id
+                image {
+                  url
+                  altText
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+
+export const GET_COMMUNITY_QUERY = `
+ query getCommunity($first: Int!) {
+  metaobjects(type: "community", first: $first) {
+    edges {
+      node {
+        id
+        handle
+        fields {
+          key
+          value
+          reference {
+            ... on MediaImage {
+              id
+              image {
+                url
+                altText
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+`;
+
+
 
 
 //Model Image Queries

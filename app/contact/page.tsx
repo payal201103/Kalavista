@@ -1,10 +1,12 @@
 import ContactForm from "../../components/ContactForm";
 import { MdEmail, MdPhone, MdLocationOn } from "react-icons/md";
 import { FaInstagram, FaFacebook } from "react-icons/fa";
+import Popup from "@/components/popup";
 
 export default function ContactPage() {
 	return (
 		<>
+			<Popup />
 			{/* Page Title */}
 			<div className="flex items-center justify-center border-b py-6 lg:py-10 px-6 lg:mx-20">
 				<h1 className="text-[#B50141]  font-barlow text-4xl lg:text-5xl font-semibold">
