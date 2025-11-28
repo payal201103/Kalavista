@@ -12,7 +12,7 @@ export default function WhoToWork() {
 
 			{/* Heading + Text */}
 			<div className="text-[#323232] max-w-3xl">
-				<h1 className="text-3xl md:text-4xl font-bangers font-normal mb-3">
+				<h1 className="text-3xl md:text-4xl font-bangers text-[#B50141] font-normal mb-3">
 					Where Creativity Comes Alive!
 				</h1>
 				<p className="text-sm md:text-md font-comicNeue font-normal leading-relaxed">

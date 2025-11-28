@@ -98,7 +98,7 @@ export default function CartPage() {
       {/* Header */}
       <div className="flex justify-center border-b items-center mb-8">
         <div className='flex items-center justify-center py-10'>
-          <h1 className="text-[#323232] font-barlow text-4xl lg:text-5xl font-semibold">Cart</h1>
+          <h1 className="text-[#B50141]  font-barlow text-4xl lg:text-5xl font-semibold">Cart</h1>
         </div>
       </div>
 

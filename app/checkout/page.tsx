@@ -374,7 +374,7 @@ export default function CheckoutPage() {
   return (
     <>
       <div className="flex items-center justify-center py-10  lg:mx-20 mx-4 border-b ">
-        <h1 className="font-barlow text-5xl font-semibold">Checkout</h1>
+        <h1 className="font-barlow text-[#B50141]  text-5xl font-semibold">Checkout</h1>
       </div>
       <div className="min-h-screen flex items-center justify-center px-4 py-10">
         <div className="w-full max-w-5xl bg-white rounded-2xl shadow-2xl p-8 grid grid-cols-1 md:grid-cols-2 gap-10">

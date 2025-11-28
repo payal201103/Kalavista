@@ -17,7 +17,7 @@
           return (
             <div className="container mx-auto px-4 py-8">
               <div className="text-center mb-12">
-                <h1 className="text-[#323232] font-barlow text-4xl lg:text-5xl font-semibold">Collections</h1>
+                <h1 className="text-[#B50141]  font-barlow text-4xl lg:text-5xl font-semibold">Collections</h1>
               </div>
 
               {collections.length === 0 ? (
