@@ -5,7 +5,7 @@ export default function WhyShopWithUs() {
         <section className="bg-white py-12">
             {/* Heading */}
             <div className="mx-4 sm:mx-10 lg:mx-20 px-4 sm:px-6">
-                <h2 className="text-4xl font-bangers text-[#323232] mb-2">
+                <h2 className="text-4xl font-bangers text-[#B50141] mb-2">
                     Why Shop With Us?
                 </h2>
                 <p className="text-sm font-comicNeue text-[#626262]">

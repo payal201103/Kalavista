@@ -19,7 +19,7 @@ export default async function BestSellerCard() {
                 </div>
 
                 <div className=" text-center">
-                    <h1 className="font-bangers font-normal text-3xl">CHECK THE BESTSELLERS</h1>
+                    <h1 className="font-bangers font-normal text-[#B50141] text-3xl">CHECK THE BESTSELLERS</h1>
                 </div>
 
                 <div className="mx-4 sm:mx-10 lg:mx-20 px-4 py-10">

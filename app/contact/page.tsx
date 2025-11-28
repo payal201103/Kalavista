@@ -7,7 +7,7 @@ export default function ContactPage() {
 		<>
 			{/* Page Title */}
 			<div className="flex items-center justify-center border-b py-6 lg:py-10 px-6 lg:mx-20">
-				<h1 className="text-[#323232] font-barlow text-4xl lg:text-5xl font-semibold">
+				<h1 className="text-[#B50141]  font-barlow text-4xl lg:text-5xl font-semibold">
 					Contact
 				</h1>
 			</div>
@@ -53,19 +53,6 @@ export default function ContactPage() {
 					<p className="text-[#323232] font-semibold">Instagram</p>
 					<p className="text-gray-600 text-sm text-center">@kalavista.in</p>
 				</div>
-
-				{/* FACEBOOK */}
-				<div className="flex flex-col items-center gap-2 bg-white shadow-md p-5 rounded-xl border border-gray-200">
-					<div className="w-12 h-12 rounded-full bg-[#EDEDED] flex items-center justify-center">
-						<FaFacebook size={22} className="text-[#323232]" />
-					</div>
-					<p className="text-[#323232] font-semibold">Facebook</p>
-					<p className="text-gray-600 text-sm text-center">@kalavista.in</p>
-				</div>
-			</div>
-
-			{/* ADDRESS CARD */}
-			<div className="px-6 lg:px-20 mt-6 flex justify-center">
 				<div
 					className="bg-white shadow-md p-6 rounded-xl border border-gray-200 text-center 
                                 max-w-md flex flex-col items-center gap-3"

@@ -32,7 +32,7 @@ export default function FaqSection() {
 
             {/* Left Text */}
             <div className="lg:w-1/2">
-                <h2 className="text-4xl font-bangers text-[#323232] mb-4">FAQ</h2>
+                <h2 className="text-4xl font-bangers text-[#B50141] mb-4">FAQ</h2>
                 <p className="text-[#6E6E6E] text-sm font-comicNeue">
                     Find quick answers to the questions we get most often.
                 </p>
