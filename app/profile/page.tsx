@@ -51,7 +51,6 @@ export default function ProfilePage() {
     try {
       await customerManager.signOut();
 
-      // Dispatch custom event to notify navbar about logout
       window.dispatchEvent(new Event('user-logged-out'));
 
       toast.success('Signed out successfully');
