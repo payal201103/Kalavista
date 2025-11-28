@@ -87,7 +87,7 @@ export default function HelpCenterPage() {
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Help Center</h1>
+          <h1 className="text-4xl md:text-5xl text-[#B50141] font-bold mb-4">Help Center</h1>
           <p className="text-xl text-muted-foreground mb-8">
             Find answers to common questions and get the help you need
           </p>

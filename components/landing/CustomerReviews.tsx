@@ -13,8 +13,8 @@ function StarRating({ rating, maxStars = 5 }: StarRatingProps) {
                 <Star
                     key={index}
                     className={`w-2.5 h-2.5 ${index < rating
-                            ? 'fill-black text-black'
-                            : 'fill-gray-200 text-gray-200'
+                        ? 'fill-black text-black'
+                        : 'fill-gray-200 text-gray-200'
                         }`}
                 />
             ))}
@@ -27,7 +27,7 @@ export default function CustomerReviews() {
         <section className="bg-white py-12">
             {/* Heading */}
             <div className="mx-4 sm:mx-10 lg:mx-20 px-2 sm:px-6 lg:px-8">
-                <h2 className="text-4xl font-bangers text-[#323232] mb-1">
+                <h2 className="text-4xl font-bangers text-[#B50141] mb-1">
                     CUSTOMER REVIEWS
                 </h2>
                 <p className="text-sm font-comicNeue text-[#626262]">

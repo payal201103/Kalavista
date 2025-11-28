@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Privacy Policy</h1>
+          <h1 className="text-4xl md:text-5xl text-[#B50141]  font-bold mb-4">Privacy Policy</h1>
           <p className="text-muted-foreground">
             Last updated: {lastUpdated}
           </p>

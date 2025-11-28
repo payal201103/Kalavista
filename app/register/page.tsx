@@ -86,7 +86,7 @@ export default function RegisterPage() {
     <div className="container mx-auto px-4 py-16 flex items-center justify-center min-h-[calc(100vh-200px)]">
       <Card className="w-full max-w-md border-b-4 border-r-black border-b-black rounded-3xl border-r-4">
         <CardHeader className="space-y-1">
-          <CardTitle className="text-2xl font-bold text-center">Sign Up</CardTitle>
+          <CardTitle className="text-2xl font-bold text-[#B50141]  text-center">Sign Up</CardTitle>
           <CardDescription className="text-center">
             Enter your information to create a new account
           </CardDescription>

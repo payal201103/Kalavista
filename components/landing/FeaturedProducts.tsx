@@ -22,7 +22,7 @@ export default async function FeaturedProducts() {
                     >
                         {/* Title + Subtitle */}
                         <div className="text-center md:text-start">
-                            <h2 className="text-4xl sm:text-4xl font-normal text-[#323232] font-bangers mb-2">
+                            <h2 className="text-4xl sm:text-4xl font-normal text-[#B50141] font-bangers mb-2">
                                 Newest Selections
                             </h2>
                             <p className="text-muted-foreground font-comicNeue text-base max-w-xl mx-auto md:mx-0">
@@ -32,9 +32,9 @@ export default async function FeaturedProducts() {
 
                         {/* CTA Button */}
                         <div className="flex justify-center md:justify-end">
-                            <Button 
-                                asChild 
-                                size="lg" 
+                            <Button
+                                asChild
+                                size="lg"
                                 className="w-full sm:w-auto md:w-auto"
                             >
                                 <Link href="/shop">View All Products</Link>

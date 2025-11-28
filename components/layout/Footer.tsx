@@ -20,9 +20,6 @@ export default function Footer() {
                                 <Facebook size={24} />
                             </a>
                             <a href="#" className="hover:text-gray-300 transition-colors">
-                                <Linkedin size={24} />
-                            </a>
-                            <a href="#" className="hover:text-gray-300 transition-colors">
                                 <Youtube size={24} />
                             </a>
                             <a href="#" className="hover:text-gray-300 transition-colors">
@@ -127,7 +124,7 @@ export default function Footer() {
                         <p>
                             <span className="font-semibold">Address:</span>{' '}
                             <span className="text-gray-300">
-                                Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                                Noida,Uttar Pradesh,India, 201301
                             </span>
                         </p>
                     </div>

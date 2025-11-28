@@ -33,7 +33,7 @@ export default function Logo() {
 
     if (loading) {
         return (
-            <div className="relative h-12 w-32 md:h-16 md:w-40 lg:h-20 lg:w-48 bg-gray-800 animate-pulse rounded" />
+            <div className="relative h-12 w-32 md:h-16 md:w-40 lg:h-20 lg:w-48 animate-pulse rounded" />
         );
     }
 
