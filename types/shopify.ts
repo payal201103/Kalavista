@@ -41,6 +41,15 @@ export interface ShopifyProduct {
   productType: string;
   createdAt: string;
   updatedAt: string;
+  collections?: {
+    edges: Array<{
+      node: {
+        id: string;
+        title: string;
+        handle: string;
+      };
+    }>;
+  };
 }
 
 export interface ShopifyVariant {

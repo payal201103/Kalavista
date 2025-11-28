@@ -290,6 +290,15 @@ export const GET_PRODUCTS_QUERY = `
           productType
           createdAt
           updatedAt
+          collections(first: 10) {
+            edges {
+              node {
+                id
+                title
+                handle
+              }
+            }
+          }
         }
       }
       pageInfo {

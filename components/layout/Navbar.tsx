@@ -8,8 +8,6 @@ import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { CustomerManager } from "@/lib/shopify/customers";
 import Logo from "../Logo";
-import { useDebounce } from '@/hooks/use-debounce';
-import ProductCard from '@/components/product/product-card';
 import SearchBar from "../navbar/SearchBar";
 
 export default function Navbar() {
@@ -24,70 +22,9 @@ export default function Navbar() {
     const cartItemCount = itemCount || 0;
     const wishlistCount = wishlistItems?.length || 0;
 
-    const [isSearchOpen, setIsSearchOpen] = useState(false);
-    const [searchQuery, setSearchQuery] = useState('');
-    const [searchResults, setSearchResults] = useState<any[]>([]);
-    const [isSearching, setIsSearching] = useState(false);
-
-    const searchInputRef = useRef<HTMLInputElement>(null);
-    const searchContainerRef = useRef<HTMLDivElement>(null);
-
-    const debouncedSearchQuery = useDebounce(searchQuery, 300);
-
     const handleSearchToggle = () => {
         setSearchOpen(!searchOpen);
-        if (!searchOpen) {
-            setTimeout(() => {
-                searchInputRef.current?.focus();
-            }, 100);
-        } else {
-            setSearchQuery('');
-            setSearchResults([]);
-        }
     };
-
-    useEffect(() => {
-        const fetchSearchResults = async () => {
-            if (!debouncedSearchQuery.trim()) {
-                setSearchResults([]);
-                return;
-            }
-
-            setIsSearching(true);
-            try {
-                const response = await fetch(`/api/search?q=${encodeURIComponent(debouncedSearchQuery.trim())}&limit=10`);
-                if (!response.ok) {
-                    throw new Error('Failed to fetch search results');
-                }
-                const data = await response.json();
-                setSearchResults(data.products || []);
-            } catch (error) {
-                console.error('Error fetching search results:', error);
-                setSearchResults([]);
-            } finally {
-                setIsSearching(false);
-            }
-        };
-
-        fetchSearchResults();
-    }, [debouncedSearchQuery]);
-
-    // Close search when clicking outside
-    useEffect(() => {
-        const handleClickOutside = (event: MouseEvent) => {
-            if (searchContainerRef.current && !searchContainerRef.current.contains(event.target as Node)) {
-                setIsSearchOpen(false);
-            }
-        };
-
-        if (isSearchOpen) {
-            document.addEventListener('mousedown', handleClickOutside);
-        }
-
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, [isSearchOpen]);
 
     // Check login status on mount and when pathname changes
     useEffect(() => {
@@ -129,12 +66,6 @@ export default function Navbar() {
         };
     }, [isMenuOpen]);
 
-    // Close search when clicking on a product card
-    const handleProductClick = () => {
-        setIsSearchOpen(false);
-        setSearchQuery('');
-        setSearchResults([]);
-    };
 
     return (
         <>
@@ -186,65 +117,14 @@ export default function Navbar() {
 
                         {/* Icons */}
                         <div className="flex items-center gap-4 z-10 relative">
-                            {/* Search with Dropdown */}
-                            <div ref={searchContainerRef} className="relative">
-                                <button
-                                    onClick={handleSearchToggle}
-                                    className="hover:text-gray-400 transition-colors"
-                                    aria-label="Search"
-                                >
-                                    <Search size={24} className="text-[#FFFFFF]" />
-                                </button>
-
-                                {/* Search Dropdown */}
-                                {isSearchOpen && (
-                                    <div className="absolute right-0 top-full mt-2 w-[90vw] sm:w-[500px] bg-white rounded-lg shadow-2xl overflow-hidden">
-                                        {/* Search Input */}
-                                        <div className="flex items-center gap-3 p-4 border-b border-gray-200">
-                                            <Search className="h-5 w-5 text-gray-400 flex-shrink-0" />
-                                            <input
-                                                ref={searchInputRef}
-                                                type="text"
-                                                value={searchQuery}
-                                                onChange={(e) => setSearchQuery(e.target.value)}
-                                                placeholder="Search for products..."
-                                                className="flex-1 border-none focus:ring-0 text-base outline-none text-gray-900"
-                                            />
-                                        </div>
-
-                                        {/* Search Results */}
-                                        <div className="max-h-[70vh] overflow-y-auto">
-                                            {isSearching ? (
-                                                <div className="text-center py-8">
-                                                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#323232] mx-auto mb-2"></div>
-                                                    <p className="text-gray-500 text-sm">Searching...</p>
-                                                </div>
-                                            ) : searchResults.length > 0 ? (
-                                                <div className="p-4">
-                                                    <p className="text-sm text-gray-500 mb-3">{searchResults.length} results found</p>
-                                                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                                                        {searchResults.map((product) => (
-                                                            <div key={product.id} onClick={handleProductClick}>
-                                                                <ProductCard product={product} />
-                                                            </div>
-                                                        ))}
-                                                    </div>
-                                                </div>
-                                            ) : searchQuery ? (
-                                                <div className="text-center py-12 px-4">
-                                                    <p className="text-gray-500 text-base mb-1">No products found</p>
-                                                    <p className="text-gray-400 text-sm">Try a different search term</p>
-                                                </div>
-                                            ) : (
-                                                <div className="text-center py-12 px-4">
-                                                    <Search className="h-10 w-10 text-gray-300 mx-auto mb-3" />
-                                                    <p className="text-gray-500 text-sm">Start typing to search products</p>
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
+                            {/* Search Button */}
+                            <button
+                                onClick={handleSearchToggle}
+                                className="hover:text-gray-400 transition-colors"
+                                aria-label="Search"
+                            >
+                                <Search size={24} className="text-[#FFFFFF]" />
+                            </button>
 
                             <Link
                                 href={isLoggedIn ? "/profile" : "/login"}
@@ -412,11 +292,7 @@ export default function Navbar() {
 
             <SearchBar
                 isOpen={searchOpen}
-                onClose={() => {
-                    setSearchOpen(false);
-                    setSearchQuery('');
-                    setSearchResults([]);
-                }}
+                onClose={() => setSearchOpen(false)}
             />
         </>
     );
