@@ -21,6 +21,7 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
+  const [sortOpen, setSortOpen] = useState(true);
   const [availabilityOpen, setAvailabilityOpen] = useState(true);
   const [priceOpen, setPriceOpen] = useState(true);
   const [typeOpen, setTypeOpen] = useState(true);
@@ -78,54 +79,54 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
 
   const applyFilters = () => {
     const params = new URLSearchParams(searchParams.toString());
-    
+
     // Update sort if changed
     params.set('sort', currentSort);
-    
+
     // Apply availability filter
     if (localFilters.available) {
       params.set('available', 'true');
     } else {
       params.delete('available');
     }
-    
+
     // Apply price filters
     if (localFilters.priceMin) {
       params.set('priceMin', localFilters.priceMin);
     } else {
       params.delete('priceMin');
     }
-    
+
     if (localFilters.priceMax) {
       params.set('priceMax', localFilters.priceMax);
     } else {
       params.delete('priceMax');
     }
-    
+
     // Apply product type filter
     if (localFilters.productType) {
       params.set('productType', localFilters.productType);
     } else {
       params.delete('productType');
     }
-    
+
     // Apply vendor filter
     if (localFilters.vendor) {
       params.set('vendor', localFilters.vendor);
     } else {
       params.delete('vendor');
     }
-    
+
     // Apply collection filter
     if (localFilters.collectionHandle) {
       params.set('collectionHandle', localFilters.collectionHandle);
     } else {
       params.delete('collectionHandle');
     }
-    
+
     // Reset to first page when filters change
     params.delete('page');
-    
+
     router.push(`?${params.toString()}`);
   };
 
@@ -138,7 +139,7 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
       vendor: '',
       collectionHandle: '',
     });
-    
+
     const params = new URLSearchParams();
     if (currentSort !== 'CREATED_NEW_OLD') {
       params.set('sort', currentSort);
@@ -147,7 +148,7 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
   };
 
   const hasActiveFilters = currentAvailable || currentPriceMin || currentPriceMax || currentProductType || currentVendor || currentCollection;
-  const hasLocalChanges = 
+  const hasLocalChanges =
     localFilters.available !== (currentAvailable === 'true') ||
     localFilters.priceMin !== currentPriceMin ||
     localFilters.priceMax !== currentPriceMax ||
@@ -155,34 +156,54 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
     localFilters.vendor !== (currentVendor || '') ||
     localFilters.collectionHandle !== (currentCollection || '');
 
+  // Sort options with checkbox functionality
+  const sortOptions = [
+    { value: 'CREATED_NEW_OLD', label: 'Newest First' },
+    { value: 'CREATED_OLD_NEW', label: 'Oldest First' },
+    { value: 'BEST_SELLING', label: 'Best Selling' },
+    { value: 'PRICE_LOW_HIGH', label: 'Price: Low to High' },
+    { value: 'PRICE_HIGH_LOW', label: 'Price: High to Low' },
+    { value: 'TITLE_A_Z', label: 'Name: A to Z' },
+    { value: 'TITLE_Z_A', label: 'Name: Z to A' },
+    { value: 'RELEVANCE', label: 'Most Relevant' },
+  ];
+
   return (
     <div className="space-y-4">
-      {/* Sort Dropdown */}
+      {/* Sort Section with Checkboxes */}
       <Card>
         <CardHeader className="pb-4">
-          <CardTitle className="text-base">Sort By</CardTitle>
+          <Collapsible open={sortOpen} onOpenChange={setSortOpen}>
+            <CollapsibleTrigger className="flex items-center justify-between w-full">
+              <CardTitle className="text-base">Sort By</CardTitle>
+              {sortOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+            </CollapsibleTrigger>
+          </Collapsible>
         </CardHeader>
-        <CardContent>
-          <Select value={currentSort} onValueChange={(value) => {
-            const params = new URLSearchParams(searchParams.toString());
-            params.set('sort', value);
-            router.push(`?${params.toString()}`);
-          }}>
-            <SelectTrigger>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="CREATED_NEW_OLD">Newest First</SelectItem>
-              <SelectItem value="CREATED_OLD_NEW">Oldest First</SelectItem>
-              <SelectItem value="BEST_SELLING">Best Selling</SelectItem>
-              <SelectItem value="PRICE_LOW_HIGH">Price: Low to High</SelectItem>
-              <SelectItem value="PRICE_HIGH_LOW">Price: High to Low</SelectItem>
-              <SelectItem value="TITLE_A_Z">Name: A to Z</SelectItem>
-              <SelectItem value="TITLE_Z_A">Name: Z to A</SelectItem>
-              <SelectItem value="RELEVANCE">Most Relevant</SelectItem>
-            </SelectContent>
-          </Select>
-        </CardContent>
+        <Collapsible open={sortOpen} onOpenChange={setSortOpen}>
+          <CollapsibleContent>
+            <CardContent className="space-y-2">
+              {sortOptions.map((option) => (
+                <div key={option.value} className="flex items-center space-x-2">
+                  <Checkbox
+                    id={`sort-${option.value}`}
+                    checked={currentSort === option.value}
+                    onCheckedChange={(checked) => {
+                      if (checked) {
+                        const params = new URLSearchParams(searchParams.toString());
+                        params.set('sort', option.value);
+                        router.push(`?${params.toString()}`);
+                      }
+                    }}
+                  />
+                  <Label htmlFor={`sort-${option.value}`} className="text-sm cursor-pointer">
+                    {option.label}
+                  </Label>
+                </div>
+              ))}
+            </CardContent>
+          </CollapsibleContent>
+        </Collapsible>
       </Card>
 
       {/* Filters */}
@@ -194,9 +215,9 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
               Filters
             </CardTitle>
             {hasActiveFilters && (
-              <Button variant="ghost" size="sm" onClick={clearAllFilters}>
+              <Button variant="ghost" size="sm" className="text-xs" onClick={clearAllFilters}>
                 <X className="mr-1 h-3 w-3" />
-                Clear
+                Clear All
               </Button>
             )}
           </div>
@@ -204,7 +225,7 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
         <CardContent className="space-y-4">
           {/* Availability Filter */}
           <Collapsible open={availabilityOpen} onOpenChange={setAvailabilityOpen}>
-            <CollapsibleTrigger className="flex items-center justify-between w-full">
+            <CollapsibleTrigger className="flex items-center justify-between w-full py-2">
               <Label className="text-sm font-medium">Availability</Label>
               {availabilityOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             </CollapsibleTrigger>
@@ -213,7 +234,7 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
                 <Checkbox
                   id="available"
                   checked={localFilters.available}
-                  onCheckedChange={(checked) => 
+                  onCheckedChange={(checked) =>
                     updateLocalFilter('available', checked === true)
                   }
                 />
@@ -226,7 +247,7 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
 
           {/* Price Filter */}
           <Collapsible open={priceOpen} onOpenChange={setPriceOpen}>
-            <CollapsibleTrigger className="flex items-center justify-between w-full">
+            <CollapsibleTrigger className="flex items-center justify-between w-full py-2">
               <Label className="text-sm font-medium">Price</Label>
               {priceOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             </CollapsibleTrigger>
@@ -264,7 +285,7 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
           {productTypes.length > 0 && (
             <>
               <Collapsible open={typeOpen} onOpenChange={setTypeOpen}>
-                <CollapsibleTrigger className="flex items-center justify-between w-full">
+                <CollapsibleTrigger className="flex items-center justify-between w-full py-2">
                   <Label className="text-sm font-medium">Product Type</Label>
                   {typeOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                 </CollapsibleTrigger>
@@ -274,7 +295,7 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
                       <Checkbox
                         id={`type-${type}`}
                         checked={localFilters.productType === type}
-                        onCheckedChange={(checked) => 
+                        onCheckedChange={(checked) =>
                           updateLocalFilter('productType', checked ? type : '')
                         }
                       />
@@ -290,7 +311,7 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
           {/* Vendor Filter */}
           {vendors.length > 0 && (
             <Collapsible open={vendorOpen} onOpenChange={setVendorOpen}>
-              <CollapsibleTrigger className="flex items-center justify-between w-full">
+              <CollapsibleTrigger className="flex items-center justify-between w-full py-2">
                 <Label className="text-sm font-medium">Brand</Label>
                 {vendorOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
               </CollapsibleTrigger>
@@ -300,7 +321,7 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
                     <Checkbox
                       id={`vendor-${vendor}`}
                       checked={localFilters.vendor === vendor}
-                      onCheckedChange={(checked) => 
+                      onCheckedChange={(checked) =>
                         updateLocalFilter('vendor', checked ? vendor : '')
                       }
                     />
@@ -342,9 +363,9 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
           {/* Apply Filters Button */}
           {hasLocalChanges && (
             <div className="pt-4 border-t">
-              <Button 
-                onClick={applyFilters} 
-                className="w-full"
+              <Button
+                onClick={applyFilters}
+                className="w-full mt-4"
                 variant="default"
               >
                 Apply Filters

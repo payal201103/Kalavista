@@ -41,7 +41,7 @@ export default function FilteredProductGrid({ products, showCount = true }: Filt
           <p className="text-sm text-muted-foreground">
             Showing {filteredProducts.length} product{filteredProducts.length !== 1 ? 's' : ''}
             {availableFilter && filteredProducts.length !== products.length && (
-              <span className="text-xs"> (filtered from {products.length} total)</span>
+              <span className="text-xs text-muted-foreground"> (filtered from {products.length} total)</span>
             )}
           </p>
         </div>
