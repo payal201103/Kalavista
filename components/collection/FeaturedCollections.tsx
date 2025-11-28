@@ -24,7 +24,6 @@ export default function FeaturedCollections() {
     const [itemsPerView, setItemsPerView] = useState(4);
 
     useEffect(() => {
-        // Fetch collections
         const fetchCollections = async () => {
             try {
                 const data = await getCollections(6);
@@ -35,7 +34,6 @@ export default function FeaturedCollections() {
         };
         fetchCollections();
 
-        // Handle responsive items per view
         const handleResize = () => {
             if (window.innerWidth < 640) {
                 setItemsPerView(1);
@@ -65,12 +63,12 @@ export default function FeaturedCollections() {
         return null;
     }
 
-    const progressPercentage = maxIndex > 0 ? (currentIndex / maxIndex) * 100 : 0;
+    const progressPercentage = maxIndex > 0 ? ((currentIndex / maxIndex) * 100) : 100;
 
     return (
         <section className="py-16">
             <div className="lg:mx-20 px-4">
-                <div className="text-center">
+                <div className="text-center mb-12">
                     <h2 className="text-6xl md:text-9xl font-bold bg-gradient-to-t via-[#B50141]/20 from-white to-[#B50141]/20 text-transparent bg-clip-text">
                         Collection List
                     </h2>
@@ -78,7 +76,7 @@ export default function FeaturedCollections() {
 
                 <div className="relative overflow-hidden">
                     <div
-                        className="flex gap-6"
+                        className="flex gap-6 transition-transform duration-500 ease-in-out"
                         style={{
                             transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)`,
                         }}
@@ -104,7 +102,6 @@ export default function FeaturedCollections() {
                                                     />
                                                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
-                                                    {/* Shop Now Badge */}
                                                     <div className="absolute bottom-4 left-4">
                                                         <div className="text-white px-4 py-1 rounded-md flex items-center gap-2 text-sm font-bold uppercase">
                                                             <span>Shop Now</span>
@@ -122,11 +119,10 @@ export default function FeaturedCollections() {
                         })}
                     </div>
 
-                    {/* Carousel Navigation Bar */}
-                    <div className="mt-8 flex items-center justify-between">
-                        <div className="h-1 w-96 bg-[#D3D3D3] rounded-lg relative overflow-hidden shadow-lg">
+                    <div className="mt-8 flex items-center justify-between gap-6">
+                        <div className="flex-1 max-w-7xl h-1 bg-transparent rounded-lg relative overflow-hidden shadow-lg">
                             <div
-                                className="h-full bg-[#B50141] transition-all duration-300 rounded-lg"
+                                className="h-full bg-[#D3D3D3] transition-all duration-500 ease-in-out rounded-lg"
                                 style={{ width: `${progressPercentage}%` }}
                             />
                         </div>

@@ -5,12 +5,7 @@ export default function Popup() {
     const [open, setOpen] = useState(false);
 
     useEffect(() => {
-        const hasSeenPopup = localStorage.getItem("popupShown");
-
-        if (!hasSeenPopup) {
-            setOpen(true);
-            localStorage.setItem("popupShown", "true");
-        }
+        setOpen(true);
     }, []);
 
     if (!open) return null;
