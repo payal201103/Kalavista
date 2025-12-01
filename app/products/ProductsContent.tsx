@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -11,7 +11,7 @@ import ProductCard from '@/components/product/product-card';
 import { ShopifyProduct } from '@/types/shopify';
 import { getCollections } from '@/lib/shopify/collections';
 
-export default function ProductsContent() {
+function ProductsContent() {
   const searchParams = useSearchParams();
   const minPriceParam = searchParams.get('minPrice');
   const maxPriceParam = searchParams.get('maxPrice');
@@ -348,3 +348,18 @@ export default function ProductsContent() {
     </div>
   );
 }
+
+export default function Page() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+      <div className="animate-pulse">
+        <div className="h-10 bg-gray-200 rounded w-64 mb-4"></div>
+        <div className="h-6 bg-gray-200 rounded w-96 animate-pulse"></div>
+      </div>
+    </div>
+    }>
+      <ProductsContent />
+    </Suspense>
+  )
+};
