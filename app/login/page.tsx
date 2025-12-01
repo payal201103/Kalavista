@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Eye, EyeOff, Loader2 } from 'lucide-react';
@@ -11,7 +11,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { toast } from 'sonner';
 import { CustomerManager } from '@/lib/shopify/customers';
 
-export default function LoginPage() {
+function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -125,5 +125,20 @@ export default function LoginPage() {
         </form>
       </Card>
     </div>
+  );
+}
+
+export default function Page() {
+  return(
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+      <div className="animate-pulse">
+        <div className="h-10 bg-gray-200 rounded w-64 mb-4"></div>
+        <div className="h-6 bg-gray-200 rounded w-96 animate-pulse"></div>
+      </div>
+    </div>}
+    >
+      <LoginPage />
+    </Suspense>
   );
 }

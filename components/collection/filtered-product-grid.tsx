@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { Suspense, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import ProductGrid from '@/components/product/product-grid';
 import { ShopifyProduct } from '@/types/shopify';
@@ -10,7 +10,7 @@ interface FilteredProductGridProps {
   showCount?: boolean;
 }
 
-export default function FilteredProductGrid({ products, showCount = true }: FilteredProductGridProps) {
+function FilteredProductGrid({ products, showCount = true }: FilteredProductGridProps) {
   const searchParams = useSearchParams();
   const availableFilter = searchParams.get('available') === 'true';
 
@@ -49,4 +49,19 @@ export default function FilteredProductGrid({ products, showCount = true }: Filt
       <ProductGrid products={filteredProducts} />
     </>
   );
+}
+
+export default function FilteredProductGridContent({ products, showCount = true }: FilteredProductGridProps) {
+  return(
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-pulse">
+          <div className="h-10 bg-gray-200 rounded w-64 mb-4"></div>
+          <div className="h-6 bg-gray-200 rounded w-96 animate-pulse"></div>
+        </div>
+      </div>
+    }>
+      <FilteredProductGrid products={products} showCount={showCount} />
+    </Suspense>
+  )
 }
