@@ -128,6 +128,103 @@ export const GET_POP_CARD_QUERY = `
   }
 `;
 
+// Interactive Poster Queries
+export const GET_INTERACTIVE_POSTER_QUERY = `
+  query getInteractivePoster($first: Int!) {
+    metaobjects(type: "interactive_poster", first: $first) {
+      edges {
+        node {
+          id
+          handle
+          fields {
+            key
+            value
+            reference {
+              ... on MediaImage {
+                id
+                image {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+// Poster Hotspot Queries
+export const GET_POSTER_HOTSPOTS_QUERY = `
+  query getPosterHotspots($first: Int!) {
+    metaobjects(type: "poster_hotspot", first: $first) {
+      edges {
+        node {
+          id
+          handle
+          fields {
+            key
+            value
+            reference {
+              ... on MediaImage {
+                id
+                image {
+                  url
+                  altText
+                }
+              }
+              ... on Product {
+                id
+                title
+                handle
+                images(first: 1) {
+                  edges {
+                    node {
+                      id
+                      url
+                      altText
+                      width
+                      height
+                    }
+                  }
+                }
+                priceRange {
+                  minVariantPrice {
+                    amount
+                    currencyCode
+                  }
+                }
+                compareAtPriceRange {
+                  minVariantPrice {
+                    amount
+                    currencyCode
+                  }
+                }
+                variants(first: 1) {
+                  edges {
+                    node {
+                      id
+                      availableForSale
+                      quantityAvailable
+                    }
+                  }
+                }
+              }
+              ... on Metaobject {
+                id
+                handle
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
 // colorKitQueries.ts
 
 export const GET_COLORKIT_POP_QUERY = `
