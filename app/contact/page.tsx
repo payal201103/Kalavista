@@ -66,8 +66,7 @@ export default function ContactPage() {
 
 					{/* Text */}
 					<p className="text-gray-600 text-sm text-center">
-						Lorem Ipsum is simply dummy text of the printing and typesetting
-						industry.
+						Noida,Uttar Pradesh,India, 201301
 					</p>
 				</div>
 			</div>

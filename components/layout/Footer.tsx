@@ -22,7 +22,7 @@ export default function Footer() {
                             <a href="#" className="hover:text-gray-300 transition-colors">
                                 <Youtube size={24} />
                             </a>
-                            <a href="#" className="hover:text-gray-300 transition-colors">
+                            <a href="https://www.instagram.com/kalavista.official?igsh=MXhxZW4zOWtjZWUxaA%3D%3D&utm_source=qr" className="hover:text-gray-300 transition-colors">
                                 <Instagram size={24} />
                             </a>
                         </div>
