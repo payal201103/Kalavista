@@ -14,6 +14,7 @@ export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [searchOpen, setSearchOpen] = useState(false);
+    const [isNavbarVisible, setIsNavbarVisible] = useState(true);
     const { itemCount } = useCart();
     const { notification } = useCartNotification();
     const { wishlistItems } = useWishlist();
@@ -21,6 +22,8 @@ export default function Navbar() {
     const pathname = usePathname();
     const cartItemCount = itemCount || 0;
     const wishlistCount = wishlistItems?.length || 0;
+    const lastScrollY = useRef(0);
+    const ticking = useRef(false);
 
     const handleSearchToggle = () => {
         setSearchOpen(!searchOpen);
@@ -66,6 +69,40 @@ export default function Navbar() {
         };
     }, [isMenuOpen]);
 
+    // Handle scroll-based navbar visibility
+    useEffect(() => {
+        const handleScroll = () => {
+            if (!ticking.current) {
+                window.requestAnimationFrame(() => {
+                    const currentScrollY = window.scrollY;
+                    
+                    // Show navbar when scrolling up, hide when scrolling down
+                    // Only hide if scrolled past a threshold (e.g., 10px) to avoid flickering at top
+                    if (currentScrollY < 10) {
+                        // Always show at the top
+                        setIsNavbarVisible(true);
+                    } else if (currentScrollY > lastScrollY.current) {
+                        // Scrolling down - hide navbar
+                        setIsNavbarVisible(false);
+                    } else {
+                        // Scrolling up - show navbar
+                        setIsNavbarVisible(true);
+                    }
+                    
+                    lastScrollY.current = currentScrollY;
+                    ticking.current = false;
+                });
+                ticking.current = true;
+            }
+        };
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+        };
+    }, []);
+
 
     return (
         <>
@@ -87,8 +124,15 @@ export default function Navbar() {
                 </div>
             </div>
 
+            {/* Spacer to prevent content jump when navbar is fixed (main navbar ~73px + scrolling text navbar ~52px) */}
+            <div className="h-[113px]" aria-hidden="true" />
+            
             {/* Main Navbar */}
-            <nav className="bg-[#323232] border-b border-[#323232] sticky top-0 z-50">
+            <nav 
+                className={`bg-[#323232] border-b border-[#323232] fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ease-in-out ${
+                    isNavbarVisible ? 'translate-y-0' : '-translate-y-full'
+                }`}
+            >
                 <div className="lg:mx-20 px-6 py-4">
                     <div className="flex items-center justify-between">
                         {/* Logo */}
