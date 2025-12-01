@@ -42,10 +42,13 @@ const bangers = Bangers({
 });
 
 export const metadata: Metadata = {
-  title: 'My Store - Premium eCommerce Experience',
+  title: 'Kalavista - Creative DIY Painting Kits for Kids',
   description:
-    'Discover quality products with an exceptional shopping experience. Built with Next.js and Shopify.',
+    'Kalavista brings magical DIY painting kits for kids, designed to spark creativity, imagination, and hands-on learning. Discover colourful, fun, and screen-free art experiences for little creators.',
   keywords: 'ecommerce, shopping, products, online store, shopify',
+  icons: {
+    icon: '/favicon.ico',
+  },
 };
 
 export default function RootLayout({
