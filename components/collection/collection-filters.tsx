@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Filter, X, ChevronDown, ChevronUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -17,7 +17,7 @@ interface CollectionFiltersProps {
   collection: ProcessedCollection;
 }
 
-export default function CollectionFilters({ collection }: CollectionFiltersProps) {
+function CollectionFilters({ collection }: CollectionFiltersProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
@@ -388,4 +388,19 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
       </div>
     </div>
   );
+}
+
+export default function CollectionFiltersContent({ collection }: CollectionFiltersProps) {
+  return(
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+      <div className="animate-pulse">
+        <div className="h-10 bg-gray-200 rounded w-64 mb-4"></div>
+        <div className="h-6 bg-gray-200 rounded w-96 animate-pulse"></div>
+      </div>
+    </div>
+    }>
+      <CollectionFiltersContent collection={collection} />
+    </Suspense>
+  )
 }
