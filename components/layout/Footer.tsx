@@ -12,7 +12,7 @@ export default function Footer() {
                             <Logo />
                         </div>
                         <p className="text-gray-400 text-sm leading-relaxed">
-                            Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                            Paint your joy,not just canvas
                         </p>
                         {/* Social Icons */}
                         <div className="flex gap-4 mt-6">
