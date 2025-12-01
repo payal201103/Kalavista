@@ -16,13 +16,13 @@ export default function Footer() {
                         </p>
                         {/* Social Icons */}
                         <div className="flex gap-4 mt-6">
-                            <a href="#" className="hover:text-gray-300 transition-colors">
+                            <a href="#" target='_blank' className="hover:text-gray-300 transition-colors">
                                 <Facebook size={24} />
                             </a>
-                            <a href="#" className="hover:text-gray-300 transition-colors">
+                            <a href="#" target='_blank' className="hover:text-gray-300 transition-colors">
                                 <Youtube size={24} />
                             </a>
-                            <a href="https://www.instagram.com/kalavista.official?igsh=MXhxZW4zOWtjZWUxaA%3D%3D&utm_source=qr" className="hover:text-gray-300 transition-colors">
+                            <a href="https://www.instagram.com/kalavista.official?igsh=MXhxZW4zOWtjZWUxaA%3D%3D&utm_source=qr" target='_blank' className="hover:text-gray-300 transition-colors">
                                 <Instagram size={24} />
                             </a>
                         </div>
