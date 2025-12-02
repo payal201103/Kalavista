@@ -33,7 +33,7 @@ export default function WhyShopWithUs() {
                                 </h1>
                                 <p className="text-sm font-comicNeue text-[#626262]">
                                     {/* We showcase handcrafted art and support independent creators. */}
-                                    India's most trusted and largest provider of premium art and craft supplies, offering over 10,000 products both in physical stores and online.
+                                    India's most trusted and largest provider of premium art and craft supplies, offering over 1000 products both in physical stores and online.
                                 </p>
                             </div>
                         </div>
@@ -55,7 +55,7 @@ export default function WhyShopWithUs() {
                                 </h1>
                                 <p className="text-sm font-comicNeue text-[#626262]">
                                     {/* Empowering rural women with sustainable livelihoods. */}
-                                    Over 3000+ women in rural areas are employed with Itsy Bitsy, both directly and indirectly
+                                    Over 100+ women in rural areas are employed with Kalavista, both directly and indirectly
                                 </p>
                             </div>
                         </div>
