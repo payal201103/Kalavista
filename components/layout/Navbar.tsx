@@ -125,8 +125,8 @@ export default function Navbar() {
             </div>
 
             {/* Spacer to prevent content jump when navbar is fixed (main navbar ~73px + scrolling text navbar ~52px) */}
-            <div className="h-[113px]" aria-hidden="true" />
-            
+            <div className="xl:h-[113px] lg:h-[100px] md:h-[96px] h-[80px]" aria-hidden="true" />
+
             {/* Main Navbar */}
             <nav 
                 className={`bg-[#323232] border-b border-[#323232] fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ease-in-out ${
