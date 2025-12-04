@@ -1,7 +1,12 @@
 import { Suspense } from 'react';
 import Banner from '@/components/Banner';
 import ProductsContent from '../products/ProductsContent';
-import ColorKitPopup from '@/components/ColorKitImage';
+import ColorKitPopup from '@/components/ColorKitImage'; 
+import WhoToWork from '@/components/landing/WhoToWork';
+import BestSellerCard from '@/components/bestSellers/bestseller-card';
+import WhyShopWithUs from '@/components/landing/WhyShopWithUs';
+import CustomerReviews from '@/components/landing/CustomerReviews';
+import FaqSection from '@/components/landing/FaqSection';
 
 
 export default function ProductsPage() {
@@ -17,6 +22,11 @@ export default function ProductsPage() {
         </Suspense>
       </div>
       <ProductsContent />
+      <WhoToWork />
+      <BestSellerCard />
+      <WhyShopWithUs />
+      <CustomerReviews />
+      <FaqSection />
     </>
   );
 }
