@@ -28,7 +28,7 @@ function ProductCard({ product, className = '' }: ProductCardProps) {
   // Memoize expensive calculations
   const primaryImage = useMemo(() => getProductImage(product), [product]);
   const variantEdges = product?.variants?.edges || [];
-  
+
   const { firstAvailableVariant, fallbackVariant, variant, isAvailable, onSale } = useMemo(() => {
     const firstAvailable = variantEdges.find(({ node }) => {
       if (!node.availableForSale) return false;
@@ -127,7 +127,7 @@ function ProductCard({ product, className = '' }: ProductCardProps) {
 
           {/* Sold Out Badge */}
           {!isAvailable && (
-            <Badge className="absolute top-5 left-5 bg-gray-800 hover:bg-gray-900 text-white font-bangers text-sm px-3 py-1 rounded-full z-10">
+            <Badge className="absolute top-5 left-5 bg-[#323232] hover:bg-gray-900 text-white font-bangers text-sm px-3 py-1 rounded-full z-10">
               SOLD OUT
             </Badge>
           )}
@@ -202,6 +202,6 @@ function ProductCard({ product, className = '' }: ProductCardProps) {
 // Memoize ProductCard to prevent unnecessary re-renders
 export default memo(ProductCard, (prevProps, nextProps) => {
   // Only re-render if product ID or className changes
-  return prevProps.product.id === nextProps.product.id && 
-         prevProps.className === nextProps.className;
+  return prevProps.product.id === nextProps.product.id &&
+    prevProps.className === nextProps.className;
 });
