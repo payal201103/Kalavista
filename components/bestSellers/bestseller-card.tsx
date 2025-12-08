@@ -1,61 +1,260 @@
+"use client";
+
 import Link from "next/link";
-import { Card, CardContent } from "../ui/card";
+import { Card } from "../ui/card";
 import Image from "next/image";
+import { Button } from "../ui/button";
+import { ChevronsLeft, ChevronsRight } from "lucide-react";
+import { useEffect, useState, useRef } from "react";
 import { formatPrice, getFeaturedProducts, getProductImage } from "@/lib/shopify/products";
 
-export default async function BestSellerCard() {
+interface Product {
+    id: string;
+    handle: string;
+    title: string;
+    priceRange: {
+        minVariantPrice: {
+            amount: string;
+            currencyCode: string;
+        };
+    };
+    variants: {
+        edges: Array<{
+            node: any;
+        }>;
+    };
+    images?: {
+        edges: Array<{
+            node: {
+                url: string;
+                altText?: string;
+            };
+        }>;
+    };
+}
 
-    const { products } = await getFeaturedProducts(4);
+export default function BestSellerCard() {
+    const [products, setProducts] = useState<Product[]>([]);
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const [itemsPerView, setItemsPerView] = useState(4);
+    const scrollContainerRef = useRef<HTMLDivElement>(null);
+    const isDraggingRef = useRef(false);
+    const startXRef = useRef(0);
+    const scrollLeftRef = useRef(0);
 
-    if (products.length === 0) return null;
+    useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                const { products: fetchedProducts } = await getFeaturedProducts(6);
+                setProducts(fetchedProducts);
+            } catch (error) {
+                console.error('Error loading products:', error);
+            }
+        };
+        fetchProducts();
+
+        const handleResize = () => {
+            if (window.innerWidth < 640) {
+                setItemsPerView(1);
+            } else if (window.innerWidth < 1024) {
+                setItemsPerView(2);
+            } else {
+                setItemsPerView(4);
+            }
+        };
+
+        handleResize();
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+    const maxIndex = Math.max(0, products.length - itemsPerView);
+
+    const handlePrevious = () => {
+        setCurrentIndex((prev) => Math.max(0, prev - 1));
+    };
+
+    const handleNext = () => {
+        setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
+    };
+
+    // Mouse/Touch drag handlers
+    const handleMouseDown = (e: React.MouseEvent) => {
+        isDraggingRef.current = true;
+        startXRef.current = e.pageX;
+        scrollLeftRef.current = currentIndex;
+    };
+
+    const handleTouchStart = (e: React.TouchEvent) => {
+        isDraggingRef.current = true;
+        startXRef.current = e.touches[0].pageX;
+        scrollLeftRef.current = currentIndex;
+    };
+
+    const handleMouseMove = (e: React.MouseEvent) => {
+        if (!isDraggingRef.current) return;
+        e.preventDefault();
+
+        const x = e.pageX;
+        const walk = startXRef.current - x;
+        const containerWidth = scrollContainerRef.current?.offsetWidth || 0;
+        const threshold = containerWidth / itemsPerView / 3;
+
+        if (Math.abs(walk) > threshold) {
+            if (walk > 0 && currentIndex < maxIndex) {
+                setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
+                startXRef.current = x;
+            } else if (walk < 0 && currentIndex > 0) {
+                setCurrentIndex((prev) => Math.max(0, prev - 1));
+                startXRef.current = x;
+            }
+        }
+    };
+
+    const handleTouchMove = (e: React.TouchEvent) => {
+        if (!isDraggingRef.current) return;
+
+        const x = e.touches[0].pageX;
+        const walk = startXRef.current - x;
+        const containerWidth = scrollContainerRef.current?.offsetWidth || 0;
+        const threshold = containerWidth / itemsPerView / 3;
+
+        if (Math.abs(walk) > threshold) {
+            if (walk > 0 && currentIndex < maxIndex) {
+                setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
+                startXRef.current = x;
+            } else if (walk < 0 && currentIndex > 0) {
+                setCurrentIndex((prev) => Math.max(0, prev - 1));
+                startXRef.current = x;
+            }
+        }
+    };
+
+    const handleMouseUp = () => {
+        isDraggingRef.current = false;
+    };
+
+    const handleTouchEnd = () => {
+        isDraggingRef.current = false;
+    };
+
+    // Wheel scroll handler
+    const handleWheel = (e: React.WheelEvent) => {
+        e.preventDefault();
+
+        if (e.deltaX > 30 && currentIndex < maxIndex) {
+            setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
+        } else if (e.deltaX < -30 && currentIndex > 0) {
+            setCurrentIndex((prev) => Math.max(0, prev - 1));
+        }
+    };
+
+    if (products.length === 0) {
+        return null;
+    }
+
+    // Calculate scrollbar thumb position and width
+    const scrollbarThumbWidth = (itemsPerView / products.length) * 100;
+    const scrollbarThumbPosition = (currentIndex / products.length) * 100;
+
     return (
-        <>
-            <section>
-                <div className="text-center">
-                    <h2 className="text-6xl md:text-9xl font-bold bg-gradient-to-t via-[#B50141]/20 from-white to-[#B50141]/20 text-transparent bg-clip-text">
-                        POPULARS
-                    </h2>
+        <section className="py-16">
+            <div className="text-center mb-4">
+                <h2 className="text-6xl md:text-9xl font-bold bg-gradient-to-t via-[#B50141]/20 from-white to-[#B50141]/20 text-transparent bg-clip-text">
+                    POPULARS
+                </h2>
+            </div>
 
-                </div>
+            <div className="text-center mb-12">
+                <h1 className="font-bangers font-normal text-[#B50141] text-3xl">CHECK THE BESTSELLERS</h1>
+            </div>
 
-                <div className=" text-center">
-                    <h1 className="font-bangers font-normal text-[#B50141] text-3xl">CHECK THE BESTSELLERS</h1>
-                </div>
-
-                <div className="mx-4 sm:mx-10 lg:mx-20 px-4 py-10">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="lg:mx-20 px-4">
+                <div
+                    className="relative overflow-hidden cursor-grab active:cursor-grabbing"
+                    ref={scrollContainerRef}
+                    onMouseDown={handleMouseDown}
+                    onMouseMove={handleMouseMove}
+                    onMouseUp={handleMouseUp}
+                    onMouseLeave={handleMouseUp}
+                    onTouchStart={handleTouchStart}
+                    onTouchMove={handleTouchMove}
+                    onTouchEnd={handleTouchEnd}
+                    onWheel={handleWheel}
+                >
+                    <div
+                        className="flex gap-6 transition-transform duration-500 ease-in-out"
+                        style={{
+                            transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)`,
+                        }}
+                    >
                         {products.map((product) => {
                             const image = getProductImage(product);
                             const price = formatPrice(
                                 product.priceRange.minVariantPrice.amount,
                                 product.priceRange.minVariantPrice.currencyCode
                             );
-                            const variant = product.variants.edges[0].node;
 
                             return (
-                                <Card
+                                <div
                                     key={product.id}
-                                    className="overflow-hidden rounded-3xl border hover:shadow-xl transition-all"
+                                    className="flex-shrink-0"
+                                    style={{ width: `calc(${100 / itemsPerView}% - ${(itemsPerView - 1) * 24 / itemsPerView}px)` }}
                                 >
                                     <Link href={`/products/${product.handle}`}>
-                                        <div className="relative aspect-square">
-                                            {image && (
-                                                <Image
-                                                    src={image.url}
-                                                    alt={image.altText || product.title}
-                                                    fill
-                                                    className="object-cover"
-                                                />
-                                            )}
-                                        </div>
+                                        <Card className="overflow-hidden rounded-3xl border-0 transition-all duration-300">
+                                            <div className="relative aspect-square">
+                                                {image && (
+                                                    <Image
+                                                        src={image.url}
+                                                        alt={image.altText || product.title}
+                                                        fill
+                                                        className="object-cover"
+                                                        draggable={false}
+                                                    />
+                                                )}
+                                            </div>
+                                        </Card>
                                     </Link>
-
-                                </Card>
+                                </div>
                             );
                         })}
                     </div>
+
+                    <div className="mt-8 flex items-center justify-between gap-6">
+                        <div className="flex-1 h-1 bg-gray-300 rounded-full relative overflow-hidden">
+                            <div
+                                className="absolute h-full bg-gray-600 rounded-full transition-all duration-500 ease-in-out"
+                                style={{
+                                    width: `${scrollbarThumbWidth}%`,
+                                    left: `${scrollbarThumbPosition}%`
+                                }}
+                            />
+                        </div>
+
+                        <div className="flex space-x-4">
+                            <Button
+                                variant="ghost"
+                                size="icon"
+                                className="bg-[#D3D3D3] hover:bg-white rounded-full h-8 w-8 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                onClick={handlePrevious}
+                                disabled={currentIndex === 0}
+                            >
+                                <ChevronsLeft className="h-5 w-5 text-gray-700" />
+                            </Button>
+                            <Button
+                                variant="ghost"
+                                size="icon"
+                                className="bg-[#D3D3D3] hover:bg-white rounded-full h-8 w-8 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                onClick={handleNext}
+                                disabled={currentIndex >= maxIndex}
+                            >
+                                <ChevronsRight className="h-5 w-5 text-gray-700" />
+                            </Button>
+                        </div>
+                    </div>
                 </div>
-            </section>
-        </>
-    )
+            </div>
+        </section>
+    );
 }

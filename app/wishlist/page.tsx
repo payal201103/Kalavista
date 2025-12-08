@@ -43,8 +43,8 @@ export default function WishlistPage() {
             </div>
 
             {/* Wishlist Table Header */}
-            <div className="max-w-6xl mx-auto mb-6">
-                <div className="grid grid-cols-12 gap-4 px-4 py-3 bg-gray-100 text-sm font-medium text-gray-700">
+            <div className="container mx-auto mb-3">
+                <div className="grid grid-cols-12 gap-4 px-4 py-3 text-lg font-medium text-gray-700">
                     <div className="col-span-6">Product</div>
                     <div className="col-span-3 text-center">Quantity</div>
                     <div className="col-span-3 text-right">Total</div>
@@ -52,7 +52,7 @@ export default function WishlistPage() {
             </div>
 
             {/* Wishlist Items */}
-            <div className="max-w-6xl mx-auto space-y-4">
+            <div className="container mx-auto space-y-4">
                 {wishlistItems.map((item) => (
                     <div
                         key={item.id}
@@ -128,7 +128,7 @@ export default function WishlistPage() {
             </div>
 
             {/* Action Buttons */}
-            <div className="max-w-6xl mx-auto mt-8 flex justify-between items-center">
+            <div className="container mx-auto mt-8 flex justify-between items-center">
                 <Button asChild variant="outline" size="lg" className="rounded-full">
                     <Link href="/shop">
                         Continue Shopping

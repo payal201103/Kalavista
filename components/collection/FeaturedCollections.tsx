@@ -6,7 +6,7 @@ import { Card, CardContent } from "../ui/card";
 import Image from "next/image";
 import { Button } from "../ui/button";
 import { ArrowRight, ChevronsLeft, ChevronsRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 interface Collection {
     id: string;
@@ -22,6 +22,10 @@ export default function FeaturedCollections() {
     const [collections, setCollections] = useState<Collection[]>([]);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [itemsPerView, setItemsPerView] = useState(4);
+    const scrollContainerRef = useRef<HTMLDivElement>(null);
+    const isDraggingRef = useRef(false);
+    const startXRef = useRef(0);
+    const scrollLeftRef = useRef(0);
 
     useEffect(() => {
         const fetchCollections = async () => {
@@ -59,11 +63,84 @@ export default function FeaturedCollections() {
         setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
     };
 
+    // Mouse/Touch drag handlers
+    const handleMouseDown = (e: React.MouseEvent) => {
+        isDraggingRef.current = true;
+        startXRef.current = e.pageX;
+        scrollLeftRef.current = currentIndex;
+    };
+
+    const handleTouchStart = (e: React.TouchEvent) => {
+        isDraggingRef.current = true;
+        startXRef.current = e.touches[0].pageX;
+        scrollLeftRef.current = currentIndex;
+    };
+
+    const handleMouseMove = (e: React.MouseEvent) => {
+        if (!isDraggingRef.current) return;
+        e.preventDefault();
+
+        const x = e.pageX;
+        const walk = startXRef.current - x;
+        const containerWidth = scrollContainerRef.current?.offsetWidth || 0;
+        const threshold = containerWidth / itemsPerView / 3;
+
+        if (Math.abs(walk) > threshold) {
+            if (walk > 0 && currentIndex < maxIndex) {
+                setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
+                startXRef.current = x;
+            } else if (walk < 0 && currentIndex > 0) {
+                setCurrentIndex((prev) => Math.max(0, prev - 1));
+                startXRef.current = x;
+            }
+        }
+    };
+
+    const handleTouchMove = (e: React.TouchEvent) => {
+        if (!isDraggingRef.current) return;
+
+        const x = e.touches[0].pageX;
+        const walk = startXRef.current - x;
+        const containerWidth = scrollContainerRef.current?.offsetWidth || 0;
+        const threshold = containerWidth / itemsPerView / 3;
+
+        if (Math.abs(walk) > threshold) {
+            if (walk > 0 && currentIndex < maxIndex) {
+                setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
+                startXRef.current = x;
+            } else if (walk < 0 && currentIndex > 0) {
+                setCurrentIndex((prev) => Math.max(0, prev - 1));
+                startXRef.current = x;
+            }
+        }
+    };
+
+    const handleMouseUp = () => {
+        isDraggingRef.current = false;
+    };
+
+    const handleTouchEnd = () => {
+        isDraggingRef.current = false;
+    };
+
+    // Wheel scroll handler
+    const handleWheel = (e: React.WheelEvent) => {
+        e.preventDefault();
+
+        if (e.deltaX > 30 && currentIndex < maxIndex) {
+            setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
+        } else if (e.deltaX < -30 && currentIndex > 0) {
+            setCurrentIndex((prev) => Math.max(0, prev - 1));
+        }
+    };
+
     if (collections.length === 0) {
         return null;
     }
 
-    const progressPercentage = maxIndex > 0 ? ((currentIndex / maxIndex) * 100) : 100;
+    // Calculate scrollbar thumb position and width
+    const scrollbarThumbWidth = (itemsPerView / collections.length) * 100;
+    const scrollbarThumbPosition = (currentIndex / collections.length) * 100;
 
     return (
         <section className="py-16">
@@ -74,7 +151,18 @@ export default function FeaturedCollections() {
                     </h2>
                 </div>
 
-                <div className="relative overflow-hidden">
+                <div
+                    className="relative overflow-hidden cursor-grab active:cursor-grabbing"
+                    ref={scrollContainerRef}
+                    onMouseDown={handleMouseDown}
+                    onMouseMove={handleMouseMove}
+                    onMouseUp={handleMouseUp}
+                    onMouseLeave={handleMouseUp}
+                    onTouchStart={handleTouchStart}
+                    onTouchMove={handleTouchMove}
+                    onTouchEnd={handleTouchEnd}
+                    onWheel={handleWheel}
+                >
                     <div
                         className="flex gap-6 transition-transform duration-500 ease-in-out"
                         style={{
@@ -91,7 +179,7 @@ export default function FeaturedCollections() {
                                     style={{ width: `calc(${100 / itemsPerView}% - ${(itemsPerView - 1) * 24 / itemsPerView}px)` }}
                                 >
                                     <Link href={`/collections/${collection.handle}`}>
-                                        <Card className="overflow-hidden rounded-3xl border-0 shadow-2xl hover:shadow-2xl transition-all duration-300">
+                                        <Card className="overflow-hidden rounded-3xl border-0  transition-all duration-300">
                                             {image && (
                                                 <div className="relative aspect-[3/4]">
                                                     <Image
@@ -99,6 +187,7 @@ export default function FeaturedCollections() {
                                                         alt={image.altText || collection.title}
                                                         fill
                                                         className="object-cover"
+                                                        draggable={false}
                                                     />
                                                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
@@ -120,12 +209,16 @@ export default function FeaturedCollections() {
                     </div>
 
                     <div className="mt-8 flex items-center justify-between gap-6">
-                        <div className="flex-1 max-w-7xl h-1 bg-transparent rounded-lg relative overflow-hidden shadow-lg">
+                        <div className="flex-1 h-1 bg-gray-300 rounded-full relative overflow-hidden">
                             <div
-                                className="h-full bg-[#D3D3D3] transition-all duration-500 ease-in-out rounded-lg"
-                                style={{ width: `${progressPercentage}%` }}
+                                className="absolute h-full bg-gray-600 rounded-full transition-all duration-500 ease-in-out"
+                                style={{
+                                    width: `${scrollbarThumbWidth}%`,
+                                    left: `${scrollbarThumbPosition}%`
+                                }}
                             />
                         </div>
+
                         <div className="flex space-x-4">
                             <Button
                                 variant="ghost"

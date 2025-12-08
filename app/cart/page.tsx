@@ -106,8 +106,8 @@ export default function CartPage() {
         {/* Left Side - Cart Items */}
         <div className="lg:col-span-2">
           {/* Cart Table Header */}
-          <div className="mb-6">
-            <div className="grid grid-cols-12 gap-4 px-4 py-3 bg-gray-100 text-sm font-medium text-gray-700 rounded-t-lg">
+          <div className="mb-3">
+            <div className="grid grid-cols-12 gap-4 px-4 py-3 text-lg font-medium text-gray-700 rounded-t-lg">
               <div className="col-span-6">Product</div>
               <div className="col-span-3 text-center">Quantity</div>
               <div className="col-span-3 text-right">Total</div>
