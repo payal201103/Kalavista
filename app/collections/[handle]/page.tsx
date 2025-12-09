@@ -150,8 +150,6 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
       notFound();
     }
 
-    console.log("collection data:", collection);
-
     return (
       <div className="lg:mx-20 px-4 py-8">
         <CollectionHeader collection={collection} />
@@ -185,7 +183,6 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
 }
 
 export default async function CollectionPage({ params, searchParams }: CollectionPageProps) {
-  console.log('Rendering collection page with params:', params, 'and searchParams:', searchParams);
   return (
     <Suspense fallback={<ProductDetailSkeleton />}>
       <CollectionContent params={params} searchParams={searchParams} />

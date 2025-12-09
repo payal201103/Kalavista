@@ -6,6 +6,9 @@ import { Switch } from '@/components/ui/switch';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { SlidersHorizontal } from 'lucide-react';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { Input } from '@/components/ui/input';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 
 export interface FilterState {
     inStockOnly: boolean;
@@ -27,6 +30,7 @@ export default function ProductFilters({
     maxPrice = 10000,
 }: ProductFiltersProps) {
     const [localFilters, setLocalFilters] = useState<FilterState>(filters);
+    const [priceOpen, setPriceOpen] = useState(true);
 
     const updateFilters = (updates: Partial<FilterState>) => {
         const newFilters = { ...localFilters, ...updates };
@@ -62,21 +66,44 @@ export default function ProductFilters({
 
             {/* Price Range */}
             <div className="mb-6">
-                <Label className="text-sm font-medium mb-4 block">Price</Label>
-                <Slider
-                    min={0}
-                    max={maxPrice}
-                    step={100}
-                    value={localFilters.priceRange}
-                    onValueChange={(value: number[]) => {
-                        updateFilters({ priceRange: value as [number, number] });
-                    }}
-                    className="mb-3"
-                />
-                <div className="flex items-center justify-between text-sm text-gray-600">
-                    <span>₹ {localFilters.priceRange[0]}</span>
-                    <span>₹ {localFilters.priceRange[1]}</span>
-                </div>
+                <Collapsible open={priceOpen} onOpenChange={setPriceOpen}>
+                    <CollapsibleTrigger className="flex items-center justify-between w-full py-2">
+                        <Label className="text-sm font-medium">Price</Label>
+                        {priceOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="mt-2 space-y-2">
+                        <div className="grid grid-cols-2 gap-2">
+                            <div>
+                                <Label htmlFor="priceMin" className="text-xs text-muted-foreground">Min</Label>
+                                <Input
+                                    id="priceMin"
+                                    type="number"
+                                    placeholder="₹0"
+                                    value={localFilters.priceRange[0]}
+                                    onChange={(e) => {
+                                        const minPrice = parseInt(e.target.value, 10) || 0;
+                                        updateFilters({ priceRange: [minPrice, localFilters.priceRange[1]] });
+                                    }}
+                                    className="h-8"
+                                />
+                            </div>
+                            <div>
+                                <Label htmlFor="priceMax" className="text-xs text-muted-foreground">Max</Label>
+                                <Input
+                                    id="priceMax"
+                                    type="number"
+                                    placeholder={`₹${maxPrice}`}
+                                    value={localFilters.priceRange[1]}
+                                    onChange={(e) => {
+                                        const newMaxPrice = parseInt(e.target.value, 10) || maxPrice;
+                                        updateFilters({ priceRange: [localFilters.priceRange[0], newMaxPrice] });
+                                    }}
+                                    className="h-8"
+                                />
+                            </div>
+                        </div>
+                    </CollapsibleContent>
+                </Collapsible>
             </div>
 
             <hr className="my-4 border-gray-300" />
