@@ -153,25 +153,20 @@ export default function WishlistPage() {
                                     </div>
                                 </div>
                             </div>
+
+                            {/* Action Column */}
                             <div className="col-span-3 flex justify-center">
-                                {item.variantId && item.availableForSale !== false ? (
-                                    <AddToCartButton
-                                        variantId={item.variantId}
-                                        variant={{ id: item.variantId, title: item.variant }}
-                                        productTitle={item.title}
-                                        quantity={1}
-                                        className="rounded-full bg-[#323232] text-white px-6"
-                                    />
-                                ) : (
-                                    <Button
-                                        disabled
-                                        className="rounded-full"
-                                        variant="secondary"
+                                <div className="flex items-center gap-2">
+                                    <button
+                                        className="rounded-full bg-[#323232] text-white px-4 py-2 text-sm"
+                                        onClick={() => alert(`Quantity for ${item.title}: 1`)}
                                     >
-                                        Out of Stock
-                                    </Button>
-                                )}
+                                        Quantity: 1
+                                    </button>
+                                </div>
                             </div>
+
+                            {/* Price Column */}
                             <div className="col-span-3 text-right">
                                 <p className="text-lg font-bold">{item.price}</p>
                                 <p className="text-xs text-gray-500">Tax included. Shipping calculated at checkout.</p>
