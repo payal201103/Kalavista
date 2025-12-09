@@ -55,16 +55,13 @@ export default function ContactPage() {
 					<p className="text-[#323232] font-semibold">Instagram</p>
 					<p className="text-gray-600 text-sm text-center">@kalavista.in</p>
 				</div>
-				<div
-					className="bg-white shadow-md p-6 rounded-xl border border-gray-200 text-center 
-                                max-w-md flex flex-col items-center gap-3"
-				>
-					{/* Icon */}
+				<div className="bg-white shadow-md p-6 rounded-xl border border-gray-200 text-center max-w-md flex flex-col items-center gap-2">
 					<div className="w-12 h-12 rounded-full bg-[#EDEDED] flex items-center justify-center">
 						<MdLocationOn size={22} className="text-[#323232]" />
 					</div>
 
 					{/* Text */}
+					<p className="text-[#323232] font-semibold">Location</p>
 					<p className="text-gray-600 text-sm text-center">
 						Noida,Uttar Pradesh,India, 201301
 					</p>

@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
 import { CustomerManager } from '@/lib/shopify/customers';
 import { formatPrice } from '@/lib/shopify/products';
@@ -17,6 +18,17 @@ import { ShopifyCustomer } from '@/types/shopify';
 export default function ProfilePage() {
   const [customer, setCustomer] = useState<ShopifyCustomer | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isEditing, setIsEditing] = useState(false);
+  const [editedData, setEditedData] = useState({
+    email: '',
+    phone: '',
+    address1: '',
+    address2: '',
+    city: '',
+    province: '',
+    zip: '',
+    country: '',
+  });
   const router = useRouter();
   const customerManager = CustomerManager.getInstance();
 
@@ -46,6 +58,56 @@ export default function ProfilePage() {
 
     loadCustomer();
   }, [router]);
+
+  useEffect(() => {
+    if (customer) {
+      setEditedData({
+        email: customer.email || '',
+        phone: customer.phone || '',
+        address1: customer.defaultAddress?.address1 || '',
+        address2: customer.defaultAddress?.address2 || '',
+        city: customer.defaultAddress?.city || '',
+        province: customer.defaultAddress?.province || '',
+        zip: customer.defaultAddress?.zip || '',
+        country: customer.defaultAddress?.country || '',
+      });
+    }
+  }, [customer]);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setEditedData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSave = async () => {
+    try {
+      console.log('Customer data to be updated:', editedData);
+      setCustomer((prevCustomer) => {
+        if (!prevCustomer || !prevCustomer.defaultAddress) return prevCustomer;
+        return {
+          ...prevCustomer,
+          email: editedData.email,
+          phone: editedData.phone,
+          defaultAddress: {
+            ...prevCustomer.defaultAddress,
+            id: prevCustomer.defaultAddress.id,
+            address1: editedData.address1,
+            address2: editedData.address2,
+            city: editedData.city,
+            province: editedData.province,
+            zip: editedData.zip,
+            country: editedData.country,
+          },
+        };
+      });
+
+      toast.success('Profile updated successfully');
+      setIsEditing(false);
+    } catch (error) {
+      console.error('Error updating profile:', error);
+      toast.error('Failed to update profile');
+    }
+  };
 
   const handleSignOut = async () => {
     try {
@@ -140,48 +202,114 @@ export default function ProfilePage() {
                 </CardHeader>
                 <CardContent className="space-y-6 pt-6">
                   <div className="space-y-4">
-                    <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                      <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#323232]/10 flex items-center justify-center">
-                        <Mail className="h-5 w-5 text-[#323232]" />
-                      </div>
-                      <span className="text-sm text-gray-700 break-all">{customer.email}</span>
-                    </div>
-
-                    {customer.phone && (
-                      <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#323232]/10 flex items-center justify-center">
-                          <Phone className="h-5 w-5 text-[#323232]" />
+                    {isEditing ? (
+                      <>
+                        <div className="space-y-3">
+                          <Input
+                            name="email"
+                            value={editedData.email}
+                            onChange={handleInputChange}
+                            placeholder="Email"
+                          />
+                          <Input
+                            name="phone"
+                            value={editedData.phone}
+                            onChange={handleInputChange}
+                            placeholder="Phone"
+                          />
                         </div>
-                        <span className="text-sm text-gray-700">{customer.phone}</span>
-                      </div>
-                    )}
-
-                    {customer.defaultAddress && (
-                      <div className="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#323232]/10 flex items-center justify-center mt-0.5">
-                          <MapPin className="h-5 w-5 text-[#323232]" />
+                        <div className="space-y-3">
+                          <Input
+                            name="address1"
+                            value={editedData.address1}
+                            onChange={handleInputChange}
+                            placeholder="Address Line 1"
+                          />
+                          <Input
+                            name="address2"
+                            value={editedData.address2}
+                            onChange={handleInputChange}
+                            placeholder="Address Line 2"
+                          />
+                          <Input
+                            name="city"
+                            value={editedData.city}
+                            onChange={handleInputChange}
+                            placeholder="City"
+                          />
+                          <Input
+                            name="province"
+                            value={editedData.province}
+                            onChange={handleInputChange}
+                            placeholder="Province"
+                          />
+                          <Input
+                            name="zip"
+                            value={editedData.zip}
+                            onChange={handleInputChange}
+                            placeholder="ZIP Code"
+                          />
+                          <Input
+                            name="country"
+                            value={editedData.country}
+                            onChange={handleInputChange}
+                            placeholder="Country"
+                          />
                         </div>
-                        <div className="text-sm text-gray-700 flex-1">
-                          <p className="font-medium mb-1">Default Address</p>
-                          <p>{customer.defaultAddress.address1}</p>
-                          {customer.defaultAddress.address2 && (
-                            <p>{customer.defaultAddress.address2}</p>
-                          )}
-                          <p>
-                            {customer.defaultAddress.city}, {customer.defaultAddress.province} {customer.defaultAddress.zip}
-                          </p>
-                          <p className="text-gray-600">{customer.defaultAddress.country}</p>
+                      </>
+                    ) : (
+                      <>
+                        <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                          <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#323232]/10 flex items-center justify-center">
+                            <Mail className="h-5 w-5 text-[#323232]" />
+                          </div>
+                          <span className="text-sm text-gray-700 break-all">{customer.email}</span>
                         </div>
-                      </div>
+                        {customer.phone && (
+                          <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#323232]/10 flex items-center justify-center">
+                              <Phone className="h-5 w-5 text-[#323232]" />
+                            </div>
+                            <span className="text-sm text-gray-700">{customer.phone}</span>
+                          </div>
+                        )}
+                        {customer.defaultAddress && (
+                          <div className="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#323232]/10 flex items-center justify-center mt-0.5">
+                              <MapPin className="h-5 w-5 text-[#323232]" />
+                            </div>
+                            <div className="text-sm text-gray-700 flex-1">
+                              <p className="font-medium mb-1">Address</p>
+                              <p>{customer.defaultAddress.address1}</p>
+                              {customer.defaultAddress.address2 && <p>{customer.defaultAddress.address2}</p>}
+                              <p>
+                                {customer.defaultAddress.city}, {customer.defaultAddress.province} {customer.defaultAddress.zip}
+                              </p>
+                              <p className="text-gray-600">{customer.defaultAddress.country}</p>
+                            </div>
+                          </div>
+                        )}
+                      </>
                     )}
                   </div>
 
                   <Separator />
 
-                  <Button variant="outline" className="w-full border-2 hover:bg-gray-50 transition-all">
-                    <Edit className="mr-2 h-4 w-4" />
-                    Edit Profile
-                  </Button>
+                  {isEditing ? (
+                    <div className="flex space-x-4">
+                      <Button variant="outline" className="w-full border-2 hover:bg-gray-50 transition-all" onClick={() => setIsEditing(false)}>
+                        Cancel
+                      </Button>
+                      <Button className="w-full bg-[#323232]" onClick={handleSave}>
+                        Save
+                      </Button>
+                    </div>
+                  ) : (
+                    <Button variant="outline" className="w-full border-2 hover:bg-gray-50 transition-all" onClick={() => setIsEditing(true)}>
+                      <Edit className="mr-2 h-4 w-4" />
+                      Edit Profile
+                    </Button>
+                  )}
                 </CardContent>
               </Card>
             </div>
