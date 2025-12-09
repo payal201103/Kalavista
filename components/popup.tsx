@@ -31,7 +31,7 @@ export default function Popup() {
                     <X size={26} />
                 </button>
 
-                <h2 className="text-4xl text-[#B50141] font-bangers my-4">
+                <h2 className="text-xl md:text-2xl lg:text-4xl text-[#B50141] font-bangers my-4">
                     Join Our WhatsApp COMMUNITY
                 </h2>
 

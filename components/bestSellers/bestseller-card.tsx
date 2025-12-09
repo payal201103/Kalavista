@@ -153,7 +153,6 @@ export default function BestSellerCard() {
         return null;
     }
 
-    // Calculate scrollbar thumb position and width
     const scrollbarThumbWidth = (itemsPerView / products.length) * 100;
     const scrollbarThumbPosition = (currentIndex / products.length) * 100;
 
@@ -236,20 +235,20 @@ export default function BestSellerCard() {
                             <Button
                                 variant="ghost"
                                 size="icon"
-                                className="bg-[#D3D3D3] hover:bg-white rounded-full h-8 w-8 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="bg-[#D3D3D3] hover:bg-white rounded-full md:h-8 md:w-8 lg:h-10 lg:w-10 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                                 onClick={handlePrevious}
                                 disabled={currentIndex === 0}
                             >
-                                <ChevronsLeft className="h-5 w-5 text-gray-700" />
+                                <ChevronsLeft className="md:h-5 md:w-5 lg:h-6 lg:w-6 text-gray-700" />
                             </Button>
                             <Button
                                 variant="ghost"
                                 size="icon"
-                                className="bg-[#D3D3D3] hover:bg-white rounded-full h-8 w-8 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="bg-[#D3D3D3] hover:bg-white rounded-full md:h-8 md:w-8 lg:h-10 lg:w-10 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                                 onClick={handleNext}
                                 disabled={currentIndex >= maxIndex}
                             >
-                                <ChevronsRight className="h-5 w-5 text-gray-700" />
+                                <ChevronsRight className="md:h-5 md:w-5 lg:h-6 lg:w-6 text-gray-700" />
                             </Button>
                         </div>
                     </div>
