@@ -27,10 +27,8 @@ function CollectionFilters({ collection }: CollectionFiltersProps) {
   const [typeOpen, setTypeOpen] = useState(true);
   const [vendorOpen, setVendorOpen] = useState(true);
 
-  // Extract unique values from products
   const productTypes = Array.from(new Set(collection.products.map(p => p.productType).filter(Boolean)));
   const vendors = Array.from(new Set(collection.products.map(p => p.vendor).filter(Boolean)));
-  // Extract collection handles from nested structure
   const collectionHandles = Array.from(
     new Set(
       collection.products
@@ -80,7 +78,6 @@ function CollectionFilters({ collection }: CollectionFiltersProps) {
   const applyFilters = () => {
     const params = new URLSearchParams(searchParams.toString());
 
-    // Update sort if changed
     params.set('sort', currentSort);
 
     // Apply availability filter
@@ -103,28 +100,24 @@ function CollectionFilters({ collection }: CollectionFiltersProps) {
       params.delete('priceMax');
     }
 
-    // Apply product type filter
     if (localFilters.productType) {
       params.set('productType', localFilters.productType);
     } else {
       params.delete('productType');
     }
 
-    // Apply vendor filter
     if (localFilters.vendor) {
       params.set('vendor', localFilters.vendor);
     } else {
       params.delete('vendor');
     }
 
-    // Apply collection filter
     if (localFilters.collectionHandle) {
       params.set('collectionHandle', localFilters.collectionHandle);
     } else {
       params.delete('collectionHandle');
     }
 
-    // Reset to first page when filters change
     params.delete('page');
 
     router.push(`?${params.toString()}`);
@@ -258,7 +251,7 @@ function CollectionFilters({ collection }: CollectionFiltersProps) {
                   <Input
                     id="priceMin"
                     type="number"
-                    placeholder="$0"
+                    placeholder="₹0"
                     value={localFilters.priceMin}
                     onChange={(e) => updateLocalFilter('priceMin', e.target.value)}
                     className="h-8"
@@ -269,7 +262,7 @@ function CollectionFilters({ collection }: CollectionFiltersProps) {
                   <Input
                     id="priceMax"
                     type="number"
-                    placeholder="$999"
+                    placeholder="₹999"
                     value={localFilters.priceMax}
                     onChange={(e) => updateLocalFilter('priceMax', e.target.value)}
                     className="h-8"
@@ -391,14 +384,14 @@ function CollectionFilters({ collection }: CollectionFiltersProps) {
 }
 
 export default function CollectionFiltersContent({ collection }: CollectionFiltersProps) {
-  return(
+  return (
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center">
-      <div className="animate-pulse">
-        <div className="h-10 bg-gray-200 rounded w-64 mb-4"></div>
-        <div className="h-6 bg-gray-200 rounded w-96 animate-pulse"></div>
+        <div className="animate-pulse">
+          <div className="h-10 bg-gray-200 rounded w-64 mb-4"></div>
+          <div className="h-6 bg-gray-200 rounded w-96 animate-pulse"></div>
+        </div>
       </div>
-    </div>
     }>
       <CollectionFilters collection={collection} />
     </Suspense>

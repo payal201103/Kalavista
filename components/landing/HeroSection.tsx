@@ -8,7 +8,7 @@ export default async function HeroSection() {
   const bannerImage = hero?.image || "/images/banr.jpg";
 
   return (
-    <section className="relative w-full h-[75vh] sm:h-[80vh] md:h-[90vh]">
+    <section className="relative w-full h-[75vh] md:h-[82vh]">
       <Image
         src={bannerImage}
         alt="Hero Banner"
