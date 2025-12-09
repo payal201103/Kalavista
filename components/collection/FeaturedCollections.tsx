@@ -164,9 +164,10 @@ export default function FeaturedCollections() {
                     onWheel={handleWheel}
                 >
                     <div
-                        className="flex gap-6 transition-transform duration-500 ease-in-out"
+                        className="flex transition-transform duration-500 ease-in-out"
                         style={{
                             transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)`,
+                            gap: itemsPerView === 1 ? '0' : '1.5rem'
                         }}
                     >
                         {collections.map((collection) => {
@@ -176,10 +177,14 @@ export default function FeaturedCollections() {
                                 <div
                                     key={collection.id}
                                     className="flex-shrink-0"
-                                    style={{ width: `calc(${100 / itemsPerView}% - ${(itemsPerView - 1) * 24 / itemsPerView}px)` }}
+                                    style={{
+                                        width: itemsPerView === 1
+                                            ? '100%'
+                                            : `calc(${100 / itemsPerView}% - ${(itemsPerView - 1) * 24 / itemsPerView}px)`
+                                    }}
                                 >
                                     <Link href={`/collections/${collection.handle}`}>
-                                        <Card className="overflow-hidden rounded-3xl border-0  transition-all duration-300">
+                                        <Card className="overflow-hidden rounded-3xl border-0 transition-all duration-300">
                                             {image && (
                                                 <div className="relative aspect-[3/4]">
                                                     <Image

@@ -400,7 +400,7 @@ export default function CollectionFiltersContent({ collection }: CollectionFilte
       </div>
     </div>
     }>
-      <CollectionFiltersContent collection={collection} />
+      <CollectionFilters collection={collection} />
     </Suspense>
   )
 }
