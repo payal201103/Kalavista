@@ -7,8 +7,6 @@ import CollectionFilters from '@/components/collection/collection-filters';
 import CollectionHeader from '@/components/collection/collection-header';
 import { ProductDetailSkeleton } from '@/components/ui/loading-skeleton';
 
-
-// Force dynamic rendering to handle search parameters
 export const dynamic = 'force-dynamic';
 
 interface CollectionPageProps {
@@ -29,8 +27,7 @@ interface CollectionPageProps {
 
 export async function generateStaticParams() {
   try {
-    // Get all collections for static generation
-    const collections = await getCollections(100); // Get more collections if needed
+    const collections = await getCollections(100);
     
     return collections.map((collection) => ({
       handle: collection.handle,
@@ -38,7 +35,6 @@ export async function generateStaticParams() {
 
   } catch (error) {
     console.error('Error generating static params for collections:', error);
-    // Return empty array as fallback - pages will be generated on-demand
     return [];
   }
 }
@@ -82,14 +78,10 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
     const pageParams = await params;
     const pageSearchParams = await searchParams;
     
-    // Parse search parameters with defaults for static generation
     const sortKey = pageSearchParams?.sort || 'CREATED_NEW_OLD';
     const page = parseInt(pageSearchParams?.page || '1');
-    const first = 20; // Products per page
+    const first = 20;
     const after = page > 1 ? btoa(`arrayconnection:${(page - 1) * first - 1}`) : undefined;
-
-    // Prepare filters based on search parameters
-    // Note: available filter is handled client-side for better accuracy with variant quantities
     const filters: any[] = [];
     
     if (pageSearchParams?.priceMin || pageSearchParams?.priceMax) {
@@ -158,6 +150,8 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
       notFound();
     }
 
+    console.log("collection data:", collection);
+
     return (
       <div className="lg:mx-20 px-4 py-8">
         <CollectionHeader collection={collection} />
@@ -191,6 +185,7 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
 }
 
 export default async function CollectionPage({ params, searchParams }: CollectionPageProps) {
+  console.log('Rendering collection page with params:', params, 'and searchParams:', searchParams);
   return (
     <Suspense fallback={<ProductDetailSkeleton />}>
       <CollectionContent params={params} searchParams={searchParams} />

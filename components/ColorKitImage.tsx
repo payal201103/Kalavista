@@ -12,18 +12,15 @@ export default function ColorKitPopup() {
             const result = await getColorKitPop();
             setData(result);
         }
-
         load();
-
-        // Auto open popup on page load
         setOpen(true);
     }, []);
 
     if (!open) return null;
 
     return (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[9999]">
-            <div className="bg-white rounded-xl shadow-xl relative max-w-sm w-full text-center">
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[9999] px-4">
+            <div className="bg-white rounded-xl shadow-xl relative w-full max-w-md p-4">
 
                 {/* Close Button */}
                 <button
@@ -34,13 +31,17 @@ export default function ColorKitPopup() {
                 </button>
 
                 {data.length > 0 && (
-                    <>
-                        <img
-                            src={data[0].image}
-                            alt={data[0].alt}
-                            className="rounded-lg"
-                        />
-                    </>
+                    <img
+                        src={data[0].image}
+                        alt={data[0].alt}
+                        className="
+                            w-full
+                            h-auto
+                            max-h-[70vh]
+                            object-contain
+                            rounded-lg
+                        "
+                    />
                 )}
             </div>
         </div>

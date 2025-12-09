@@ -67,14 +67,14 @@ export default function CartPage() {
 
   if (!cart || cartItems.length === 0) {
     return (
-      <div className="container mx-auto px-4 py-16 text-center">
+      <div className="container mx-auto px-3 sm:px-4 py-8 sm:py-16 text-center">
         <div className="max-w-md mx-auto">
-          <ShoppingBag className="h-24 w-24 mx-auto mb-6 text-muted-foreground" />
-          <h1 className="text-2xl font-bold mb-4">Your cart is empty</h1>
-          <p className="text-muted-foreground mb-8">
+          <ShoppingBag className="h-16 w-16 sm:h-24 sm:w-24 mx-auto mb-4 sm:mb-6 text-muted-foreground" />
+          <h1 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Your cart is empty</h1>
+          <p className="text-sm sm:text-base text-muted-foreground mb-6 sm:mb-8">
             Discover amazing products and add them to your cart to get started.
           </p>
-          <Button asChild size="lg">
+          <Button asChild size="lg" className="w-full sm:w-auto">
             <Link href="/shop">
               Continue Shopping
               <ArrowRight className="ml-2 h-4 w-4" />
@@ -94,20 +94,20 @@ export default function CartPage() {
   const giftWrappingCost = giftWrapping ? 120 : 0;
 
   return (
-    <div className="px-4 py-8 min-h-[calc(100vh-200px)]">
+    <div className="px-3 sm:px-4 py-6 sm:py-8 min-h-[calc(100vh-200px)]">
       {/* Header */}
-      <div className="flex justify-center border-b items-center mb-8">
-        <div className='flex items-center justify-center py-10'>
-          <h1 className="text-[#B50141]  font-barlow text-4xl lg:text-5xl font-semibold">Cart</h1>
+      <div className="flex justify-center border-b items-center mb-6 sm:mb-8">
+        <div className='flex items-center justify-center py-6 sm:py-10'>
+          <h1 className="text-[#B50141] font-barlow text-3xl sm:text-4xl lg:text-5xl font-semibold">Cart</h1>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 max-w-7xl mx-auto">
         {/* Left Side - Cart Items */}
         <div className="lg:col-span-2">
-          {/* Cart Table Header */}
-          <div className="mb-3">
-            <div className="grid grid-cols-12 gap-4 px-4 py-3 text-lg font-medium text-gray-700 rounded-t-lg">
+          {/* Cart Table Header - Desktop Only */}
+          <div className="mb-3 hidden md:block">
+            <div className="grid grid-cols-12 gap-4 px-4 py-3 text-base lg:text-lg font-medium text-gray-700 rounded-t-lg">
               <div className="col-span-6">Product</div>
               <div className="col-span-3 text-center">Quantity</div>
               <div className="col-span-3 text-right">Total</div>
@@ -115,7 +115,7 @@ export default function CartPage() {
           </div>
 
           {/* Cart Items */}
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {cartItems.map((item) => {
               const isUpdating = updatingItems.has(item.id);
               const lineTotal = parseFloat(item.price.amount) * item.quantity;
@@ -123,14 +123,14 @@ export default function CartPage() {
               return (
                 <div
                   key={item.id}
-                  className="grid grid-cols-12 gap-4 items-center border-b pb-4"
+                  className="border rounded-lg md:rounded-none md:border-0 md:border-b p-3 sm:p-4 md:p-0 md:pb-4"
                 >
-                  {/* Product Column */}
-                  <div className="col-span-6">
-                    <div className="flex items-center gap-4">
+                  {/* Mobile Layout */}
+                  <div className="md:hidden">
+                    <div className="flex gap-3 mb-3">
                       <Link
                         href={item.productHandle ? `/products/${item.productHandle}` : '#'}
-                        className="relative w-20 h-20 flex-shrink-0"
+                        className="relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0"
                       >
                         {item.image ? (
                           <Image
@@ -138,7 +138,7 @@ export default function CartPage() {
                             alt={item.image.altText || item.title}
                             fill
                             className="object-cover rounded-lg"
-                            sizes="80px"
+                            sizes="(max-width: 640px) 80px, 96px"
                           />
                         ) : (
                           <div className="w-full h-full bg-gray-200 flex items-center justify-center rounded-lg">
@@ -146,15 +146,15 @@ export default function CartPage() {
                           </div>
                         )}
                       </Link>
-                      <div className="flex-1">
+                      <div className="flex-1 min-w-0">
                         <Link
                           href={item.productHandle ? `/products/${item.productHandle}` : '#'}
-                          className="font-bangers text-lg text-[#323232] line-clamp-2 hover:underline"
+                          className="font-bangers text-base sm:text-lg text-[#323232] line-clamp-2 hover:underline mb-1"
                         >
                           {item.title}
                         </Link>
                         {item.selectedOptions.length > 0 && (
-                          <p className="text-sm text-gray-600">
+                          <p className="text-xs sm:text-sm text-gray-600 mb-2">
                             {item.selectedOptions.map((option, index) => (
                               <span key={option.name}>
                                 {option.value}
@@ -163,47 +163,125 @@ export default function CartPage() {
                             ))}
                           </p>
                         )}
+                        <p className="text-base sm:text-lg font-bold text-[#323232] mb-2">
+                          {formatPrice(lineTotal.toString(), item.price.currencyCode)}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 bg-gray-800 rounded-full px-3 py-1.5">
                         <button
-                          onClick={() => handleRemoveItem(item.id)}
-                          disabled={isUpdating}
-                          className="text-sm text-red-600 hover:text-red-700 hover:underline mt-1 flex items-center gap-1 disabled:opacity-50"
+                          onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
+                          disabled={isUpdating || item.quantity <= 1}
+                          className="text-white hover:text-gray-300 disabled:opacity-50 text-lg"
                         >
-                          <Trash2 className="h-3 w-3" />
-                          Remove
+                          −
+                        </button>
+                        <span className="text-white px-2 min-w-[2ch] text-center text-sm">
+                          {item.quantity.toString().padStart(2, '0')}
+                        </span>
+                        <button
+                          onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
+                          disabled={isUpdating}
+                          className="text-white hover:text-gray-300 disabled:opacity-50 text-lg"
+                        >
+                          +
+                        </button>
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleRemoveItem(item.id)}
+                        disabled={isUpdating}
+                        className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Desktop Layout */}
+                  <div className="hidden md:grid md:grid-cols-12 gap-4 items-center">
+                    {/* Product Column */}
+                    <div className="col-span-6">
+                      <div className="flex items-center gap-4">
+                        <Link
+                          href={item.productHandle ? `/products/${item.productHandle}` : '#'}
+                          className="relative w-20 h-20 flex-shrink-0"
+                        >
+                          {item.image ? (
+                            <Image
+                              src={item.image.url}
+                              alt={item.image.altText || item.title}
+                              fill
+                              className="object-cover rounded-lg"
+                              sizes="80px"
+                            />
+                          ) : (
+                            <div className="w-full h-full bg-gray-200 flex items-center justify-center rounded-lg">
+                              <span className="text-xs text-gray-400">No image</span>
+                            </div>
+                          )}
+                        </Link>
+                        <div className="flex-1 min-w-0">
+                          <Link
+                            href={item.productHandle ? `/products/${item.productHandle}` : '#'}
+                            className="font-bangers text-lg text-[#323232] line-clamp-2 hover:underline"
+                          >
+                            {item.title}
+                          </Link>
+                          {item.selectedOptions.length > 0 && (
+                            <p className="text-sm text-gray-600">
+                              {item.selectedOptions.map((option, index) => (
+                                <span key={option.name}>
+                                  {option.value}
+                                  {index < item.selectedOptions.length - 1 && ', '}
+                                </span>
+                              ))}
+                            </p>
+                          )}
+                          <button
+                            onClick={() => handleRemoveItem(item.id)}
+                            disabled={isUpdating}
+                            className="text-sm text-red-600 hover:text-red-700 hover:underline mt-1 flex items-center gap-1 disabled:opacity-50"
+                          >
+                            <Trash2 className="h-3 w-3" />
+                            Remove
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Quantity Column */}
+                    <div className="col-span-3 flex justify-center">
+                      <div className="flex items-center gap-2 bg-gray-800 rounded-full px-3 py-1">
+                        <button
+                          onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
+                          disabled={isUpdating || item.quantity <= 1}
+                          className="text-white hover:text-gray-300 disabled:opacity-50"
+                        >
+                          −
+                        </button>
+                        <span className="text-white px-2 min-w-[2ch] text-center">
+                          {item.quantity.toString().padStart(2, '0')}
+                        </span>
+                        <button
+                          onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
+                          disabled={isUpdating}
+                          className="text-white hover:text-gray-300 disabled:opacity-50"
+                        >
+                          +
                         </button>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Quantity Column */}
-                  <div className="col-span-3 flex justify-center">
-                    <div className="flex items-center gap-2 bg-gray-800 rounded-full px-3 py-1">
-                      <button
-                        onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
-                        disabled={isUpdating || item.quantity <= 1}
-                        className="text-white hover:text-gray-300 disabled:opacity-50"
-                      >
-                        −
-                      </button>
-                      <span className="text-white px-2 min-w-[2ch] text-center">
-                        {item.quantity.toString().padStart(2, '0')}
-                      </span>
-                      <button
-                        onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
-                        disabled={isUpdating}
-                        className="text-white hover:text-gray-300 disabled:opacity-50"
-                      >
-                        +
-                      </button>
+                    {/* Total Column */}
+                    <div className="col-span-3 text-right">
+                      <p className="text-lg font-bold">
+                        {formatPrice(lineTotal.toString(), item.price.currencyCode)}
+                      </p>
+                      <p className="text-xs text-gray-500">Tax included.</p>
                     </div>
-                  </div>
-
-                  {/* Total Column */}
-                  <div className="col-span-3 text-right">
-                    <p className="text-lg font-bold">
-                      {formatPrice(lineTotal.toString(), item.price.currencyCode)}
-                    </p>
-                    <p className="text-xs text-gray-500">Tax included.</p>
                   </div>
                 </div>
               );
@@ -211,27 +289,27 @@ export default function CartPage() {
           </div>
 
           {/* Gift Wrapping & Message */}
-          <div className="mt-8 space-y-4">
-            <div className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg">
+          <div className="mt-6 sm:mt-8 space-y-3 sm:space-y-4">
+            <div className="flex items-start gap-3 p-3 sm:p-4 bg-gray-50 rounded-lg">
               <input
                 type="checkbox"
                 id="gift-wrapping"
                 checked={giftWrapping}
                 onChange={(e) => setGiftWrapping(e.target.checked)}
-                className="mt-1"
+                className="mt-1 flex-shrink-0"
               />
-              <label htmlFor="gift-wrapping" className="text-sm text-gray-700 flex-1">
+              <label htmlFor="gift-wrapping" className="text-xs sm:text-sm text-gray-700 flex-1">
                 <span className="font-medium">Gift Wrapping For Rs. 120.00,</span> please gift wrap all the products in this order.
               </label>
             </div>
 
-            <div className="p-4 bg-gray-50 rounded-lg">
+            <div className="p-3 sm:p-4 bg-gray-50 rounded-lg">
               <input
                 type="text"
                 placeholder="Gift message"
                 value={giftMessage}
                 onChange={(e) => setGiftMessage(e.target.value)}
-                className="w-full px-4 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-gray-400"
+                className="w-full px-3 sm:px-4 py-2 bg-white border border-gray-300 rounded-md text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gray-400"
               />
             </div>
           </div>
@@ -239,11 +317,11 @@ export default function CartPage() {
 
         {/* Right Side - Order Summary */}
         <div className="lg:col-span-1">
-          <Card className="sticky top-4">
-            <CardContent className="p-6">
-              <h2 className="text-lg font-semibold mb-4">Order Summary</h2>
+          <Card className="lg:sticky lg:top-4">
+            <CardContent className="p-4 sm:p-6">
+              <h2 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4">Order Summary</h2>
               
-              <div className="space-y-3">
+              <div className="space-y-2 sm:space-y-3 text-sm sm:text-base">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
                   <span>{formatPrice(cartSubtotal.toString(), currencyCode)}</span>
@@ -263,41 +341,41 @@ export default function CartPage() {
                   </div>
                 )}
                 
-                <div className="flex justify-between text-sm text-muted-foreground">
+                <div className="flex justify-between text-xs sm:text-sm text-muted-foreground">
                   <span>Shipping</span>
                   <span>Calculated at checkout</span>
                 </div>
                 
                 <Separator />
                 
-                <div className="flex justify-between text-lg font-semibold">
+                <div className="flex justify-between text-base sm:text-lg font-semibold">
                   <span>Total</span>
                   <span>{formatPrice((cartTotal + giftWrappingCost).toString(), currencyCode)}</span>
                 </div>
               </div>
 
               <Button 
-                className="w-full mt-6 rounded-full bg-[#323232] text-white" 
+                className="w-full mt-4 sm:mt-6 rounded-full bg-[#323232] text-white text-sm sm:text-base" 
                 size="lg"
                 asChild
               >
                 <a href="/checkout" rel="noopener noreferrer">
-                  <ShoppingBag className="mr-2 h-5 w-5" />
+                  <ShoppingBag className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
                   Checkout
                 </a>
               </Button>
 
-              <div className="mt-4 text-center">
+              <div className="mt-3 sm:mt-4 text-center">
                 <Link 
                   href="/shop" 
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  className="text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   ← Continue Shopping
                 </Link>
               </div>
 
               {/* Security & Trust Indicators */}
-              <div className="mt-6 pt-6 border-t">
+              <div className="mt-4 sm:mt-6 pt-4 sm:pt-6 border-t">
                 <div className="text-xs text-muted-foreground text-center">
                   <p className="mb-2">Secure checkout with Shopify</p>
                   <p>Free shipping on orders over $50</p>

@@ -61,7 +61,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${roboto.variable} ${barlow.variable} ${comicNeue.variable} ${bangers.variable} font-sans`}
       >
-        <Popup />
+        {/* <Popup /> */}
         <WishlistProvider>
           <CartProvider>
             <CartContext>
