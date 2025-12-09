@@ -249,21 +249,46 @@ export default function Navbar() {
                     </div>
                 </div>
             </div>
-
             <div className="bg-[#B50141] overflow-hidden py-2 sm:py-3 md:py-4">
                 <style>{`
-                    @keyframes scroll {
-                        0% { transform: translateX(0); }
-                        100% { transform: translateX(-50%); }
-                    }
-                    .animate-scroll { animation: scroll 20s linear infinite; }
-                `}</style>
-                <div className="flex whitespace-nowrap animate-scroll">
-                    {[...Array(20)].map((_, i) => (
-                        <span key={i} className="text-white font-roboto font-bold text-xs sm:text-sm md:text-base px-4 sm:px-6 md:px-8">
-                            Kalavista
-                        </span>
-                    ))}
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 60s linear infinite;
+    }
+  `}</style>
+
+                <div className="relative w-full overflow-hidden">
+                    <div className="marquee whitespace-nowrap">
+                        {/* First set */}
+                        {[...Array(20)].map((_, i) => (
+                            <span
+                                key={`first-${i}`}
+                                className="text-white font-roboto font-bold text-xs sm:text-sm md:text-base px-4 sm:px-6 md:px-8"
+                            >
+                                Kalavista
+                            </span>
+                        ))}
+
+                        {/* Duplicate set */}
+                        {[...Array(20)].map((_, i) => (
+                            <span
+                                key={`second-${i}`}
+                                className="text-white font-roboto font-bold text-xs sm:text-sm md:text-base px-4 sm:px-6 md:px-8"
+                            >
+                                Kalavista
+                            </span>
+                        ))}
+                    </div>
                 </div>
             </div>
 

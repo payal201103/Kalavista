@@ -71,7 +71,15 @@ export default function ProductFilters({
                         <Label className="text-sm font-medium">Price</Label>
                         {priceOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                     </CollapsibleTrigger>
-                    <CollapsibleContent className="mt-2 space-y-2">
+                    <CollapsibleContent className="mt-2 space-y-4">
+                        <Slider
+                            value={localFilters.priceRange}
+                            onValueChange={(value) => updateFilters({ priceRange: [value[0], value[1]] })}
+                            min={0}
+                            max={maxPrice}
+                            step={1}
+                            className="w-full"
+                        />
                         <div className="grid grid-cols-2 gap-2">
                             <div>
                                 <Label htmlFor="priceMin" className="text-xs text-muted-foreground">Min</Label>
