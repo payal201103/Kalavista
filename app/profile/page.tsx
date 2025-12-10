@@ -19,7 +19,10 @@ export default function ProfilePage() {
   const [customer, setCustomer] = useState<ShopifyCustomer | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [editedData, setEditedData] = useState({
+    firstName: '',
+    lastName: '',
     email: '',
     phone: '',
     address1: '',
@@ -62,6 +65,8 @@ export default function ProfilePage() {
   useEffect(() => {
     if (customer) {
       setEditedData({
+        firstName: customer.firstName || '',
+        lastName: customer.lastName || '',
         email: customer.email || '',
         phone: customer.phone || '',
         address1: customer.defaultAddress?.address1 || '',
@@ -80,32 +85,60 @@ export default function ProfilePage() {
   };
 
   const handleSave = async () => {
+    setIsSaving(true);
     try {
-      console.log('Customer data to be updated:', editedData);
-      setCustomer((prevCustomer) => {
-        if (!prevCustomer || !prevCustomer.defaultAddress) return prevCustomer;
-        return {
-          ...prevCustomer,
-          email: editedData.email,
-          phone: editedData.phone,
-          defaultAddress: {
-            ...prevCustomer.defaultAddress,
-            id: prevCustomer.defaultAddress.id,
+      // Update customer information
+      await customerManager.updateCustomer({
+        firstName: editedData.firstName,
+        lastName: editedData.lastName,
+        email: editedData.email,
+        phone: editedData.phone,
+      });
+
+      // Update or create default address if address fields are provided
+      if (editedData.address1 && editedData.city && editedData.country) {
+        if (customer?.defaultAddress?.id) {
+          // Update existing address
+          await customerManager.updateAddress(customer.defaultAddress.id, {
             address1: editedData.address1,
             address2: editedData.address2,
             city: editedData.city,
             province: editedData.province,
             zip: editedData.zip,
             country: editedData.country,
-          },
-        };
-      });
+            firstName: editedData.firstName,
+            lastName: editedData.lastName,
+            phone: editedData.phone,
+          });
+        } else {
+          // Create new address and set as default
+          await customerManager.createAddress({
+            address1: editedData.address1,
+            address2: editedData.address2,
+            city: editedData.city,
+            province: editedData.province,
+            zip: editedData.zip,
+            country: editedData.country,
+            firstName: editedData.firstName,
+            lastName: editedData.lastName,
+            phone: editedData.phone,
+          });
+        }
+      }
+
+      // Reload customer data to reflect changes
+      const updatedCustomer = await customerManager.getCurrentCustomer();
+      if (updatedCustomer) {
+        setCustomer(updatedCustomer);
+      }
 
       toast.success('Profile updated successfully');
       setIsEditing(false);
     } catch (error) {
       console.error('Error updating profile:', error);
-      toast.error('Failed to update profile');
+      toast.error(error instanceof Error ? error.message : 'Failed to update profile');
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -192,7 +225,7 @@ export default function ProfilePage() {
                 <CardHeader className="text-center bg-[#323232] text-white pb-6">
                   <Avatar className="w-28 h-28 mx-auto mb-4 border-4 border-white shadow-xl">
                     <AvatarFallback className="text-3xl bg-white text-[#323232] font-bold">
-                      {customer.firstName?.[0]}{customer.lastName?.[0]}
+                      {(editedData.firstName?.[0] || customer.firstName?.[0] || '?')}{(editedData.lastName?.[0] || customer.lastName?.[0] || '?')}
                     </AvatarFallback>
                   </Avatar>
                   <CardTitle className="text-2xl font-bold">{customer.displayName}</CardTitle>
@@ -206,19 +239,35 @@ export default function ProfilePage() {
                       <>
                         <div className="space-y-3">
                           <Input
+                            name="firstName"
+                            value={editedData.firstName}
+                            onChange={handleInputChange}
+                            placeholder="First Name"
+                          />
+                          <Input
+                            name="lastName"
+                            value={editedData.lastName}
+                            onChange={handleInputChange}
+                            placeholder="Last Name"
+                          />
+                          <Input
                             name="email"
                             value={editedData.email}
                             onChange={handleInputChange}
                             placeholder="Email"
+                            type="email"
                           />
                           <Input
                             name="phone"
                             value={editedData.phone}
                             onChange={handleInputChange}
                             placeholder="Phone"
+                            type="tel"
                           />
                         </div>
+                        <Separator />
                         <div className="space-y-3">
+                          <p className="text-sm font-semibold text-gray-700">Address</p>
                           <Input
                             name="address1"
                             value={editedData.address1}
@@ -229,7 +278,7 @@ export default function ProfilePage() {
                             name="address2"
                             value={editedData.address2}
                             onChange={handleInputChange}
-                            placeholder="Address Line 2"
+                            placeholder="Address Line 2 (Optional)"
                           />
                           <Input
                             name="city"
@@ -241,13 +290,13 @@ export default function ProfilePage() {
                             name="province"
                             value={editedData.province}
                             onChange={handleInputChange}
-                            placeholder="Province"
+                            placeholder="State/Province"
                           />
                           <Input
                             name="zip"
                             value={editedData.zip}
                             onChange={handleInputChange}
-                            placeholder="ZIP Code"
+                            placeholder="ZIP/Postal Code"
                           />
                           <Input
                             name="country"
@@ -297,11 +346,37 @@ export default function ProfilePage() {
 
                   {isEditing ? (
                     <div className="flex space-x-4">
-                      <Button variant="outline" className="w-full border-2 hover:bg-gray-50 transition-all" onClick={() => setIsEditing(false)}>
+                      <Button 
+                        variant="outline" 
+                        className="w-full border-2 hover:bg-gray-50 transition-all" 
+                        onClick={() => {
+                          setIsEditing(false);
+                          // Reset to original values
+                          if (customer) {
+                            setEditedData({
+                              firstName: customer.firstName || '',
+                              lastName: customer.lastName || '',
+                              email: customer.email || '',
+                              phone: customer.phone || '',
+                              address1: customer.defaultAddress?.address1 || '',
+                              address2: customer.defaultAddress?.address2 || '',
+                              city: customer.defaultAddress?.city || '',
+                              province: customer.defaultAddress?.province || '',
+                              zip: customer.defaultAddress?.zip || '',
+                              country: customer.defaultAddress?.country || '',
+                            });
+                          }
+                        }}
+                        disabled={isSaving}
+                      >
                         Cancel
                       </Button>
-                      <Button className="w-full bg-[#323232]" onClick={handleSave}>
-                        Save
+                      <Button 
+                        className="w-full bg-[#323232]" 
+                        onClick={handleSave}
+                        disabled={isSaving}
+                      >
+                        {isSaving ? 'Saving...' : 'Save'}
                       </Button>
                     </div>
                   ) : (

@@ -5,8 +5,12 @@ import {
   CREATE_CUSTOMER_ACCESS_TOKEN_MUTATION,
   DELETE_CUSTOMER_ACCESS_TOKEN_MUTATION,
   CUSTOMER_RECOVER_MUTATION,
+  CUSTOMER_UPDATE_MUTATION,
+  CUSTOMER_ADDRESS_CREATE_MUTATION,
+  CUSTOMER_ADDRESS_UPDATE_MUTATION,
+  CUSTOMER_DEFAULT_ADDRESS_UPDATE_MUTATION,
 } from './queries';
-import { ShopifyCustomer } from '@/types/shopify';
+import { ShopifyCustomer, CustomerUpdateInput, AddressInput } from '@/types/shopify';
 
 export async function createCustomer({
   email,
@@ -85,6 +89,108 @@ export async function getCustomer(customerAccessToken: string) {
   });
 
   return result.data.customer;
+}
+
+export async function updateCustomer(
+  customerAccessToken: string,
+  input: CustomerUpdateInput
+) {
+  const result = await shopifyFetch<{
+    customerUpdate: {
+      customer: ShopifyCustomer;
+      customerUserErrors: Array<{ field: string[]; message: string }>;
+    };
+  }>({
+    query: CUSTOMER_UPDATE_MUTATION,
+    variables: {
+      customerAccessToken,
+      customer: input,
+    },
+    cache: 'no-store',
+  });
+
+  if (result.data.customerUpdate.customerUserErrors.length > 0) {
+    throw new Error(result.data.customerUpdate.customerUserErrors[0].message);
+  }
+
+  return result.data.customerUpdate.customer;
+}
+
+export async function createCustomerAddress(
+  customerAccessToken: string,
+  address: AddressInput
+) {
+  const result = await shopifyFetch<{
+    customerAddressCreate: {
+      customerAddress: any;
+      customerUserErrors: Array<{ field: string[]; message: string }>;
+    };
+  }>({
+    query: CUSTOMER_ADDRESS_CREATE_MUTATION,
+    variables: {
+      customerAccessToken,
+      address,
+    },
+    cache: 'no-store',
+  });
+
+  if (result.data.customerAddressCreate.customerUserErrors.length > 0) {
+    throw new Error(result.data.customerAddressCreate.customerUserErrors[0].message);
+  }
+
+  return result.data.customerAddressCreate.customerAddress;
+}
+
+export async function updateCustomerAddress(
+  customerAccessToken: string,
+  addressId: string,
+  address: AddressInput
+) {
+  const result = await shopifyFetch<{
+    customerAddressUpdate: {
+      customerAddress: any;
+      customerUserErrors: Array<{ field: string[]; message: string }>;
+    };
+  }>({
+    query: CUSTOMER_ADDRESS_UPDATE_MUTATION,
+    variables: {
+      customerAccessToken,
+      id: addressId,
+      address,
+    },
+    cache: 'no-store',
+  });
+
+  if (result.data.customerAddressUpdate.customerUserErrors.length > 0) {
+    throw new Error(result.data.customerAddressUpdate.customerUserErrors[0].message);
+  }
+
+  return result.data.customerAddressUpdate.customerAddress;
+}
+
+export async function updateCustomerDefaultAddress(
+  customerAccessToken: string,
+  addressId: string
+) {
+  const result = await shopifyFetch<{
+    customerDefaultAddressUpdate: {
+      customer: ShopifyCustomer;
+      customerUserErrors: Array<{ field: string[]; message: string }>;
+    };
+  }>({
+    query: CUSTOMER_DEFAULT_ADDRESS_UPDATE_MUTATION,
+    variables: {
+      customerAccessToken,
+      addressId,
+    },
+    cache: 'no-store',
+  });
+
+  if (result.data.customerDefaultAddressUpdate.customerUserErrors.length > 0) {
+    throw new Error(result.data.customerDefaultAddressUpdate.customerUserErrors[0].message);
+  }
+
+  return result.data.customerDefaultAddressUpdate.customer;
 }
 
 export async function deleteCustomerAccessToken(customerAccessToken: string) {
@@ -203,6 +309,55 @@ export class CustomerManager {
       this.signOut();
       return null;
     }
+  }
+
+  async updateCustomer(input: CustomerUpdateInput): Promise<ShopifyCustomer> {
+    if (!this.accessToken) {
+      throw new Error('Not authenticated');
+    }
+
+    this.customer = await updateCustomer(this.accessToken, input);
+    return this.customer;
+  }
+
+  async createAddress(address: AddressInput): Promise<any> {
+    if (!this.accessToken) {
+      throw new Error('Not authenticated');
+    }
+
+    const newAddress = await createCustomerAddress(this.accessToken, address);
+    
+    // Set as default address if it's the first one
+    if (newAddress?.id) {
+      await updateCustomerDefaultAddress(this.accessToken, newAddress.id);
+    }
+
+    // Refresh customer data
+    this.customer = await getCustomer(this.accessToken);
+    
+    return newAddress;
+  }
+
+  async updateAddress(addressId: string, address: AddressInput): Promise<any> {
+    if (!this.accessToken) {
+      throw new Error('Not authenticated');
+    }
+
+    const updatedAddress = await updateCustomerAddress(this.accessToken, addressId, address);
+    
+    // Refresh customer data
+    this.customer = await getCustomer(this.accessToken);
+    
+    return updatedAddress;
+  }
+
+  async setDefaultAddress(addressId: string): Promise<ShopifyCustomer> {
+    if (!this.accessToken) {
+      throw new Error('Not authenticated');
+    }
+
+    this.customer = await updateCustomerDefaultAddress(this.accessToken, addressId);
+    return this.customer;
   }
 
   isSignedIn(): boolean {
