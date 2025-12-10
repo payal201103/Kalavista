@@ -171,8 +171,8 @@ export default function Navbar() {
             )}
 
             {/* MOBILE/TABLET SIDEBAR */}
-            <div className={`lg:hidden fixed top-0 left-0 h-full w-64 sm:w-72 bg-[#323232] z-50 transform transition-transform duration-300 ease-in-out shadow-xl ${isMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-                <div className="p-4 sm:p-6 h-full overflow-y-auto">
+            <div className={`lg:hidden fixed top-0 left-0 h-full w-full bg-[#323232] z-50 transform transition-transform duration-300 ease-in-out shadow-xl ${isMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+                <div className="p-4 sm:p-6 h-full">
                     <div className="flex justify-between items-center mb-6 sm:mb-8">
                         <div className="scale-90 sm:scale-100 origin-left">
                             <Logo />
@@ -251,21 +251,20 @@ export default function Navbar() {
             </div>
             <div className="bg-[#B50141] overflow-hidden py-2 sm:py-3 md:py-4">
                 <style>{`
-    @keyframes marquee {
-      0% {
-        transform: translateX(0);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
-    }
+                        @keyframes marquee {
+                            0% {
+                                transform: translateX(0);
+                            }
+                            100% {
+                                transform: translateX(-50%);
+                            }
 
-    .marquee {
-      display: flex;
-      width: max-content;
-      animation: marquee 60s linear infinite;
-    }
-  `}</style>
+                            .marquee {
+                             display: flex;
+                             width: max-content;
+                             animation: marquee 60s linear infinite;
+                            }
+                        `}</style>
 
                 <div className="relative w-full overflow-hidden">
                     <div className="marquee whitespace-nowrap">
