@@ -157,12 +157,13 @@ export default function WishlistPage() {
                             {/* Action Column */}
                             <div className="col-span-3 flex justify-center">
                                 <div className="flex items-center gap-2">
-                                    <button
-                                        className="rounded-full bg-[#323232] text-white px-4 py-2 text-sm"
-                                        onClick={() => alert(`Quantity for ${item.title}: 1`)}
-                                    >
-                                        Quantity: 1
-                                    </button>
+                                    <AddToCartButton
+                                        variantId={item.variantId!}
+                                        variant={{ id: item.variantId!, title: item.variant }}
+                                        productTitle={item.title}
+                                        quantity={1}
+                                        className="rounded-full bg-[#323232] text-white text-sm"
+                                    />
                                 </div>
                             </div>
 
