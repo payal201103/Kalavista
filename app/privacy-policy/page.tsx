@@ -30,8 +30,8 @@ export default function PrivacyPolicyPage() {
             <section>
               <h2 className="text-2xl font-bold mb-4">Introduction</h2>
               <p className="text-muted-foreground">
-                We respect your privacy and are committed to protecting your personal data. This privacy policy 
-                will inform you about how we look after your personal data when you visit our website and tell 
+                We respect your privacy and are committed to protecting your personal data. This privacy policy
+                will inform you about how we look after your personal data when you visit our website and tell
                 you about your privacy rights and how the law protects you.
               </p>
             </section>
@@ -165,8 +165,8 @@ export default function PrivacyPolicyPage() {
             <section>
               <h2 className="text-2xl font-bold mb-4">Data Retention</h2>
               <p className="text-muted-foreground">
-                We retain your personal information only as long as necessary to fulfill the purposes outlined in this policy, 
-                comply with legal obligations, resolve disputes, and enforce our agreements. Account information is typically 
+                We retain your personal information only as long as necessary to fulfill the purposes outlined in this policy,
+                comply with legal obligations, resolve disputes, and enforce our agreements. Account information is typically
                 retained for 7 years after account closure, while marketing data may be retained until you opt out.
               </p>
             </section>
@@ -177,8 +177,8 @@ export default function PrivacyPolicyPage() {
             <section>
               <h2 className="text-2xl font-bold mb-4">International Data Transfers</h2>
               <p className="text-muted-foreground">
-                Your information may be transferred to and processed in countries other than your own. We ensure that such 
-                transfers are made in accordance with applicable data protection laws and that appropriate safeguards are in place 
+                Your information may be transferred to and processed in countries other than your own. We ensure that such
+                transfers are made in accordance with applicable data protection laws and that appropriate safeguards are in place
                 to protect your personal information.
               </p>
             </section>
@@ -189,8 +189,8 @@ export default function PrivacyPolicyPage() {
             <section>
               <h2 className="text-2xl font-bold mb-4">Policy Updates</h2>
               <p className="text-muted-foreground">
-                We may update this privacy policy from time to time to reflect changes in our practices or applicable laws. 
-                We will notify you of any material changes by posting the updated policy on our website and updating the 
+                We may update this privacy policy from time to time to reflect changes in our practices or applicable laws.
+                We will notify you of any material changes by posting the updated policy on our website and updating the
                 "Last updated" date. Your continued use of our services after any changes constitutes acceptance of the updated policy.
               </p>
             </section>
@@ -204,9 +204,9 @@ export default function PrivacyPolicyPage() {
                 If you have questions about this privacy policy or wish to exercise your privacy rights, please contact us:
               </p>
               <div className="space-y-2 text-muted-foreground">
-                <p><strong>Email:</strong> privacy@{storeName}.com</p>
-                <p><strong>Phone:</strong> 1-800-123-4567</p>
-                <p><strong>Mail:</strong> Privacy Officer, 123 Main Street, City, State 12345</p>
+                <p><strong>Email:</strong> kalavista@gmail.com</p>
+                <p><strong>Phone:</strong> +91 79-12158622</p>
+                <p><strong>Mail:</strong> Noida,Uttar Pradesh,India, 201301</p>
               </div>
             </section>
           </CardContent>

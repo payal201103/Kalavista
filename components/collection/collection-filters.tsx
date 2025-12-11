@@ -37,12 +37,10 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
     )
   );
 
-  // Calculate max price from products
   const maxPrice = Math.ceil(
     Math.max(...collection.products.map(p => parseFloat(p.priceRange?.maxVariantPrice?.amount || '0')))
   ) || 10000;
 
-  // Get current filter values from URL
   const currentSort = searchParams.get('sort') || 'CREATED_NEW_OLD';
   const currentAvailable = searchParams.get('available') === 'true';
   const currentPriceMin = parseInt(searchParams.get('priceMin') || '0');
@@ -163,12 +161,19 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
               <div key={option.value} className="flex items-center space-x-2">
                 <Checkbox
                   id={`sort-${option.value}`}
-                  checked={localFilters.sortBy === option.value}
+                  checked={localFilters.sortBy.split(',').includes(option.value)}
                   onCheckedChange={(checked) => {
+                    let selected = localFilters.sortBy.split(',').filter(Boolean);
+
                     if (checked) {
-                      updateFilters({ sortBy: option.value });
+                      selected.push(option.value);
+                    } else {
+                      selected = selected.filter((v) => v !== option.value);
                     }
+
+                    updateFilters({ sortBy: selected.join(',') });
                   }}
+
                 />
                 <label
                   htmlFor={`sort-${option.value}`}
