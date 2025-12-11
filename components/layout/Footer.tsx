@@ -39,9 +39,14 @@ export default function Footer() {
                                     Search
                                 </a>
                             </li>
-                            <li>
+                            {/* <li>
                                 <a href="/about" className="text-gray-300 hover:text-white transition-colors">
                                     About Us
+                                </a>
+                            </li> */}
+                            <li>
+                                <a href="/shop" className='text-gray-300 hover:text-white transition-colors'>
+                                    Shop
                                 </a>
                             </li>
                             <li>
