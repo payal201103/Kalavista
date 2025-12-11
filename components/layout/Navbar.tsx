@@ -251,24 +251,20 @@ export default function Navbar() {
             </div>
             <div className="bg-[#B50141] overflow-hidden py-2 sm:py-3 md:py-4">
                 <style>{`
-                        @keyframes marquee {
-                            0% {
-                                transform: translateX(0);
-                            }
-                            100% {
-                                transform: translateX(-50%);
-                            }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
 
-                            .marquee {
-                             display: flex;
-                             width: max-content;
-                             animation: marquee 60s linear infinite;
-                            }
-                        `}</style>
+        .marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 30s linear infinite;
+        }
+    `}</style>
 
                 <div className="relative w-full overflow-hidden">
                     <div className="marquee whitespace-nowrap">
-                        {/* First set */}
                         {[...Array(20)].map((_, i) => (
                             <span
                                 key={`first-${i}`}
@@ -278,7 +274,6 @@ export default function Navbar() {
                             </span>
                         ))}
 
-                        {/* Duplicate set */}
                         {[...Array(20)].map((_, i) => (
                             <span
                                 key={`second-${i}`}
@@ -290,6 +285,7 @@ export default function Navbar() {
                     </div>
                 </div>
             </div>
+
 
             <SearchBar isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
         </>

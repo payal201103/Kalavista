@@ -91,13 +91,13 @@ export default function QuickViewModal({
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative animate-fadeIn"
+        className="bg-white rounded-2xl shadow-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto relative animate-fadeIn"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 bg-white rounded-full p-2 shadow-lg hover:bg-gray-100 transition-colors"
+          className="absolute top-2 right-2 z-10 bg-white rounded-full p-2 shadow-lg hover:bg-gray-100 transition-colors"
           aria-label="Close modal"
         >
           <X className="h-5 w-5 text-gray-600" />
@@ -109,7 +109,7 @@ export default function QuickViewModal({
             <p className="text-gray-600">Loading product...</p>
           </div>
         ) : product ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
+          <div className=" gap-6 p-6">
             {/* Image Section */}
             <div className="space-y-4">
               <div className="relative aspect-square overflow-hidden rounded-xl border">
@@ -128,7 +128,6 @@ export default function QuickViewModal({
                   </div>
                 )}
 
-                {/* Sale Badge */}
                 {onSale && isAvailable && (
                   <Badge className="absolute top-4 left-4 bg-[#323232] text-white font-bangers text-sm px-3 py-1 rounded-full">
                     SALE
