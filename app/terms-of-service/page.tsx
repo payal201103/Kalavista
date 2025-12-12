@@ -18,7 +18,7 @@ export default function TermsOfServicePage() {
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Terms of Service</h1>
+          <h1 className="text-4xl md:text-5xl text-[#B50141] font-bold mb-4">Terms of Service</h1>
           <p className="text-muted-foreground">
             Last updated: {lastUpdated}
           </p>
@@ -255,9 +255,9 @@ export default function TermsOfServicePage() {
                 If you have any questions about these Terms of Service, please contact us:
               </p>
               <div className="space-y-2 text-muted-foreground">
-                <p><strong>Email:</strong> legal@{storeName}.com</p>
-                <p><strong>Phone:</strong> 1-800-123-4567</p>
-                <p><strong>Mail:</strong> Legal Department, 123 Main Street, City, State 12345</p>
+                <p><strong>Email:</strong> kalavista@gmail.com</p>
+                <p><strong>Phone:</strong> +91 79-12158622</p>
+                <p><strong>Mail:</strong> Noida,Uttar Pradesh,India, 201301</p>
               </div>
             </section>
           </CardContent>

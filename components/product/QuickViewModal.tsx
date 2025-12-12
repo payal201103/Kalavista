@@ -185,19 +185,19 @@ export default function QuickViewModal({
             {/* Product Info Section */}
             <div className="flex flex-col justify-between space-y-4">
               <div>
-                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
+                <h2 className="text-2xl md:text-3xl font-bangers pt-3 font-bold text-gray-900">
                   {product.title}
                 </h2>
 
                 {/* Price */}
-                <div className="flex items-center gap-3 mb-4">
+                <div className="flex items-center font-comicNeue gap-3">
                   {price && (
                     <span className="text-2xl font-bold text-[#323232]">
                       {formatPrice(price.amount, price.currencyCode)}
                     </span>
                   )}
                   {onSale && compareAtPrice && (
-                    <span className="text-lg text-gray-500 line-through">
+                    <span className="text-lg text-gray-500 font-comicNeue line-through">
                       {formatPrice(compareAtPrice.amount, compareAtPrice.currencyCode)}
                     </span>
                   )}
@@ -206,7 +206,7 @@ export default function QuickViewModal({
                 {/* Description */}
                 {product.description && (
                   <div
-                    className="text-gray-600 mb-4 line-clamp-4"
+                    className="text-gray-600 mb-4 font-comicNeue line-clamp-4"
                     dangerouslySetInnerHTML={{
                       __html: product.description.substring(0, 200) + '...',
                     }}
@@ -228,12 +228,12 @@ export default function QuickViewModal({
                     productId={product.id}
                     productTitle={product.title}
                     disabled={!isAvailable}
-                    className="w-full"
+                    className="w-full rounded-full"
                   />
                 )}
 
                 <Link href={`/products/${product.handle}`} className="block">
-                  <Button variant="outline" className="w-full" onClick={onClose}>
+                  <Button variant="outline" className="w-full rounded-full" onClick={onClose}>
                     View Full Details
                   </Button>
                 </Link>
