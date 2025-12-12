@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
@@ -11,6 +10,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { Input } from '@/components/ui/input';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { ProcessedCollection } from '@/types/shopify';
+import { Slider } from '../ui/slider';
 
 interface CollectionFiltersProps {
   collection: ProcessedCollection;
@@ -23,19 +23,10 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
   const [priceOpen, setPriceOpen] = useState(true);
   const [typeOpen, setTypeOpen] = useState(true);
   const [vendorOpen, setVendorOpen] = useState(true);
-  const [collectionOpen, setCollectionOpen] = useState(true);
   const [sortOpen, setSortOpen] = useState(true);
-
 
   const productTypes = Array.from(new Set(collection.products.map(p => p.productType).filter(Boolean)));
   const vendors = Array.from(new Set(collection.products.map(p => p.vendor).filter(Boolean)));
-  const collectionHandles = Array.from(
-    new Set(
-      collection.products
-        .flatMap(p => p.collections?.edges?.map(edge => edge.node.handle) || [])
-        .filter(Boolean)
-    )
-  );
 
   const maxPrice = Math.ceil(
     Math.max(...collection.products.map(p => parseFloat(p.priceRange?.maxVariantPrice?.amount || '0')))
@@ -47,7 +38,6 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
   const currentPriceMax = parseInt(searchParams.get('priceMax') || String(maxPrice));
   const currentProductTypes = searchParams.get('productType')?.split(',').filter(Boolean) || [];
   const currentVendors = searchParams.get('vendor')?.split(',').filter(Boolean) || [];
-  const currentCollections = searchParams.get('collectionHandle')?.split(',').filter(Boolean) || [];
 
   // Local filter state
   const [localFilters, setLocalFilters] = useState({
@@ -55,7 +45,6 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
     priceRange: [currentPriceMin, currentPriceMax] as [number, number],
     productTypes: currentProductTypes,
     vendors: currentVendors,
-    collections: currentCollections,
     sortBy: currentSort,
   });
 
@@ -65,7 +54,6 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
       priceRange: [currentPriceMin, currentPriceMax],
       productTypes: currentProductTypes,
       vendors: currentVendors,
-      collections: currentCollections,
       sortBy: currentSort,
     });
   }, [currentAvailable, currentPriceMin, currentPriceMax, currentSort]);
@@ -74,7 +62,6 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
     const newFilters = { ...localFilters, ...updates };
     setLocalFilters(newFilters);
 
-    // Update URL immediately
     const params = new URLSearchParams(searchParams.toString());
 
     // Sort
@@ -118,13 +105,6 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
       params.delete('vendor');
     }
 
-    // Collections
-    if (newFilters.collections.length > 0) {
-      params.set('collectionHandle', newFilters.collections.join(','));
-    } else {
-      params.delete('collectionHandle');
-    }
-
     params.delete('page');
     router.push(`?${params.toString()}`);
   };
@@ -139,6 +119,24 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
     { value: 'TITLE_Z_A', label: 'Name: Z to A' },
     { value: 'RELEVANCE', label: 'Most Relevant' },
   ];
+
+  // Dual slider handlersCDCDCD
+  const handleMinChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = parseInt(e.target.value);
+    if (value < localFilters.priceRange[1]) {
+      updateFilters({ priceRange: [value, localFilters.priceRange[1]] });
+    }
+  };
+
+  const handleMaxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = parseInt(e.target.value);
+    if (value > localFilters.priceRange[0]) {
+      updateFilters({ priceRange: [localFilters.priceRange[0], value] });
+    }
+  };
+
+  const getLeftPercentage = () => ((localFilters.priceRange[0]) / maxPrice) * 100;
+  const getRightPercentage = () => ((localFilters.priceRange[1]) / maxPrice) * 100;
 
   return (
     <div className="w-full bg-gray-100 p-6 rounded-lg">
@@ -172,7 +170,6 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
 
                     updateFilters({ sortBy: selected.join(',') });
                   }}
-
                 />
                 <label
                   htmlFor={`sort-${option.value}`}
@@ -206,7 +203,7 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
 
       <hr className="my-4 border-gray-300" />
 
-      {/* Price Range */}
+      {/* Price Range with Dual Handles */}
       <div className="mb-6">
         <Collapsible open={priceOpen} onOpenChange={setPriceOpen}>
           <CollapsibleTrigger className="flex items-center justify-between w-full py-2">
@@ -214,15 +211,19 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
             {priceOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </CollapsibleTrigger>
           <CollapsibleContent className="mt-2 space-y-4">
+            {/* Price Range using shadcn Slider (same as ProductFilters) */}
             <Slider
               value={localFilters.priceRange}
-              onValueChange={(value) => updateFilters({ priceRange: [value[0], value[1]] })}
+              onValueChange={(value) =>
+                updateFilters({ priceRange: [value[0], value[1]] })
+              }
               min={0}
               max={maxPrice}
-              step={100}
+              step={1}
               className="w-full"
             />
-            <div className="grid grid-cols-2 gap-2">
+
+            <div className="grid grid-cols-2 gap-2 mt-3">
               <div>
                 <Label htmlFor="priceMin" className="text-xs text-muted-foreground">Min</Label>
                 <Input
@@ -231,12 +232,15 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
                   placeholder="₹0"
                   value={localFilters.priceRange[0]}
                   onChange={(e) => {
-                    const minPrice = parseInt(e.target.value, 10) || 0;
-                    updateFilters({ priceRange: [minPrice, localFilters.priceRange[1]] });
+                    const minValue = parseInt(e.target.value) || 0;
+                    updateFilters({
+                      priceRange: [minValue, localFilters.priceRange[1]],
+                    });
                   }}
                   className="h-8"
                 />
               </div>
+
               <div>
                 <Label htmlFor="priceMax" className="text-xs text-muted-foreground">Max</Label>
                 <Input
@@ -245,8 +249,10 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
                   placeholder={`₹${maxPrice}`}
                   value={localFilters.priceRange[1]}
                   onChange={(e) => {
-                    const newMaxPrice = parseInt(e.target.value, 10) || maxPrice;
-                    updateFilters({ priceRange: [localFilters.priceRange[0], newMaxPrice] });
+                    const maxValue = parseInt(e.target.value) || maxPrice;
+                    updateFilters({
+                      priceRange: [localFilters.priceRange[0], maxValue],
+                    });
                   }}
                   className="h-8"
                 />
