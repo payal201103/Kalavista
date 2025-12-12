@@ -363,10 +363,10 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
         <section>
           <div className="space-y-3">
             <p className="text-sm">
-              <strong>Free Standard Shipping</strong> on orders over $50.
+              <strong>Free Standard Shipping</strong> on orders over ₹50.
             </p>
             <p className="text-sm">
-              <strong>Express Shipping</strong> available for $9.99.
+              <strong>Express Shipping</strong> available for ₹9.99.
             </p>
             <p className="text-sm">
               Orders placed before 2 PM EST ship the same day (Monday-Friday).
