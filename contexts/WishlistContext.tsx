@@ -9,10 +9,9 @@ interface WishlistItem {
     handle: string;
     price: string;
     image: string;
-    variantId?: string; // First available variant ID for quick add to cart
+    variantId?: string; 
     variant?: string;
     availableForSale?: boolean;
-    // Store full product data for proper rendering
     product?: ShopifyProduct;
 }
 
@@ -31,7 +30,6 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
     const [wishlistItems, setWishlistItems] = useState<WishlistItem[]>([]);
     const [isLoaded, setIsLoaded] = useState(false);
 
-    // Load wishlist from localStorage on mount
     useEffect(() => {
         try {
             const savedWishlist = localStorage.getItem("wishlist");
@@ -48,7 +46,6 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
         setIsLoaded(true);
     }, []);
 
-    // Save wishlist to localStorage whenever it changes
     useEffect(() => {
         if (isLoaded) {
             try {
@@ -61,13 +58,11 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
 
     const addToWishlist = (item: WishlistItem | ShopifyProduct) => {
         setWishlistItems((prev) => {
-            // Check if item already exists
             const itemId = item.id;
             if (prev.some((i) => i.id === itemId)) {
                 return prev;
             }
 
-            // If it's a ShopifyProduct, convert it to WishlistItem format
             if ('variants' in item && 'images' in item) {
                 const product = item as ShopifyProduct;
                 const firstVariant = product.variants?.edges?.[0]?.node;
@@ -85,12 +80,11 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
                     variantId: firstVariant?.id,
                     variant: firstVariant?.title,
                     availableForSale: firstVariant?.availableForSale ?? false,
-                    product: product, // Store full product for detailed rendering
+                    product: product, 
                 };
                 return [...prev, wishlistItem];
             }
 
-            // If it's already a WishlistItem, add it directly
             return [...prev, item as WishlistItem];
         });
     };

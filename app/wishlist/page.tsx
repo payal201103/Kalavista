@@ -3,7 +3,6 @@
 import { useWishlist } from '@/contexts/WishlistContext';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import AddToCartButton from '@/components/AddToCartButton';
 import { Heart, ShoppingBag, Trash2 } from 'lucide-react';
@@ -58,20 +57,28 @@ export default function WishlistPage() {
                     >
                         <div className="md:hidden">
                             <div className="flex gap-3 mb-3">
-                                <Link href={`/products/${item.handle}`} className="relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0">
+                                <Link href={`/products/${item.handle}`} className="relative w-20 h-20 flex-shrink-0">
                                     <Image
                                         src={item.image}
                                         alt={item.title}
                                         fill
                                         className="object-cover rounded-lg"
-                                        sizes="(max-width: 640px) 80px, 96px"
+                                        sizes="80px"
                                     />
+
+                                    {/* 🔥 Console added here */}
+                                    {(() => {
+                                        console.log("DESKTOP — Out of Stock Check:", item.title, "Available:", item.availableForSale);
+                                        return null;
+                                    })()}
+
                                     {item.availableForSale === false && (
                                         <div className="absolute inset-0 bg-black bg-opacity-50 rounded-lg flex items-center justify-center">
                                             <span className="text-white text-xs">Out of Stock</span>
                                         </div>
                                     )}
                                 </Link>
+
                                 <div className="flex-1 min-w-0">
                                     <Link href={`/products/${item.handle}`}>
                                         <h3 className="font-bangers text-base sm:text-lg text-[#323232] line-clamp-2 hover:underline mb-1">
