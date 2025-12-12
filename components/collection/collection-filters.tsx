@@ -26,7 +26,7 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
   const [collectionOpen, setCollectionOpen] = useState(true);
   const [sortOpen, setSortOpen] = useState(true);
 
-  // Extract unique values from collection products
+
   const productTypes = Array.from(new Set(collection.products.map(p => p.productType).filter(Boolean)));
   const vendors = Array.from(new Set(collection.products.map(p => p.vendor).filter(Boolean)));
   const collectionHandles = Array.from(
@@ -59,7 +59,6 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
     sortBy: currentSort,
   });
 
-  // Update local state when URL changes
   useEffect(() => {
     setLocalFilters({
       inStockOnly: currentAvailable,

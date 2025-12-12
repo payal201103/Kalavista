@@ -272,9 +272,9 @@ export default function CookiePolicyPage() {
                 If you have any questions about our use of cookies or this Cookie Policy, please contact us:
               </p>
               <div className="space-y-2 text-muted-foreground">
-                <p><strong>Email:</strong> privacy@{storeName}.com</p>
-                <p><strong>Phone:</strong> 1-800-123-4567</p>
-                <p><strong>Mail:</strong> Privacy Department, 123 Main Street, City, State 12345</p>
+                <p><strong>Email:</strong> kalavista@gmail.com</p>
+                <p><strong>Phone:</strong> +91 79-12158622</p>
+                <p><strong>Mail:</strong> Noida,Uttar Pradesh,India, 201301</p>
               </div>
               <p className="text-muted-foreground mt-4">
                 You can also manage your cookie preferences by visiting our Privacy Center or using the 
