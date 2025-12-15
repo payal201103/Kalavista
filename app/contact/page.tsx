@@ -34,7 +34,7 @@ export default function ContactPage() {
 					</div>
 					<p className="text-[#323232] font-semibold">Email</p>
 					<p className="text-gray-600 text-sm text-center">
-						kalavista@gmail.com
+						kalavista.official@gmail.com
 					</p>
 				</div>
 
@@ -44,7 +44,7 @@ export default function ContactPage() {
 						<MdPhone size={22} className="text-[#323232]" />
 					</div>
 					<p className="text-[#323232] font-semibold">Phone</p>
-					<p className="text-gray-600 text-sm text-center">+91 79-12158622</p>
+					<p className="text-gray-600 text-sm text-center">++91 7703979811</p>
 				</div>
 
 				{/* INSTAGRAM */}
