@@ -255,8 +255,8 @@ export default function TermsOfServicePage() {
                 If you have any questions about these Terms of Service, please contact us:
               </p>
               <div className="space-y-2 text-muted-foreground">
-                <p><strong>Email:</strong> kalavista@gmail.com</p>
-                <p><strong>Phone:</strong> +91 79-12158622</p>
+                <p><strong>Email:</strong> kalavista.official@gmail.com</p>
+                <p><strong>Phone:</strong> ++91 7703979811</p>
                 <p><strong>Mail:</strong> Noida,Uttar Pradesh,India, 201301</p>
               </div>
             </section>

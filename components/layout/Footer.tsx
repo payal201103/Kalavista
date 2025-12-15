@@ -85,17 +85,17 @@ export default function Footer() {
                     <div className="text-sm space-y-2">
                         <p>
                             <span className="font-semibold">Email:</span>{' '}
-                            <a href="mailto:kalavista@gmail.com" className="text-gray-300 hover:text-white">
-                                kalavista@gmail.com
+                            <a href="mailto:kalavista.official@gmail.com" className="text-gray-300 hover:text-white">
+                                kalavista.official@gmail.com
                             </a>
                         </p>
                         <p>
                             <span className="font-semibold">WhatsApp:</span>{' '}
-                            <span className="text-gray-300">+91 79-12158622</span>
+                            <span className="text-gray-300">+91 7703979811</span>
                         </p>
                         <p>
                             <span className="font-semibold">Phone:</span>{' '}
-                            <span className="text-gray-300">+91 79-12158622</span>
+                            <span className="text-gray-300">+91 7703979811</span>
                         </p>
                         <p>
                             <span className="font-semibold">Address:</span>{' '}

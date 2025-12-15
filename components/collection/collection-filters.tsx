@@ -39,7 +39,6 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
   const currentProductTypes = searchParams.get('productType')?.split(',').filter(Boolean) || [];
   const currentVendors = searchParams.get('vendor')?.split(',').filter(Boolean) || [];
 
-  // Local filter state
   const [localFilters, setLocalFilters] = useState({
     inStockOnly: currentAvailable,
     priceRange: [currentPriceMin, currentPriceMax] as [number, number],
@@ -64,21 +63,18 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
 
     const params = new URLSearchParams(searchParams.toString());
 
-    // Sort
     if (newFilters.sortBy !== 'CREATED_NEW_OLD') {
       params.set('sort', newFilters.sortBy);
     } else {
       params.delete('sort');
     }
 
-    // Availability
     if (newFilters.inStockOnly) {
       params.set('available', 'true');
     } else {
       params.delete('available');
     }
 
-    // Price range
     if (newFilters.priceRange[0] > 0) {
       params.set('priceMin', String(newFilters.priceRange[0]));
     } else {
@@ -119,24 +115,6 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
     { value: 'TITLE_Z_A', label: 'Name: Z to A' },
     { value: 'RELEVANCE', label: 'Most Relevant' },
   ];
-
-  // Dual slider handlersCDCDCD
-  const handleMinChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseInt(e.target.value);
-    if (value < localFilters.priceRange[1]) {
-      updateFilters({ priceRange: [value, localFilters.priceRange[1]] });
-    }
-  };
-
-  const handleMaxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseInt(e.target.value);
-    if (value > localFilters.priceRange[0]) {
-      updateFilters({ priceRange: [localFilters.priceRange[0], value] });
-    }
-  };
-
-  const getLeftPercentage = () => ((localFilters.priceRange[0]) / maxPrice) * 100;
-  const getRightPercentage = () => ((localFilters.priceRange[1]) / maxPrice) * 100;
 
   return (
     <div className="w-full bg-gray-100 p-6 rounded-lg">
@@ -211,7 +189,6 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
             {priceOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </CollapsibleTrigger>
           <CollapsibleContent className="mt-2 space-y-4">
-            {/* Price Range using shadcn Slider (same as ProductFilters) */}
             <Slider
               value={localFilters.priceRange}
               onValueChange={(value) =>

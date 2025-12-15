@@ -331,11 +331,11 @@ export default function ShippingInfoPage() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <div>
                     <h4 className="font-medium mb-2">Email Support</h4>
-                    <p className="text-sm text-muted-foreground">kalavista@gmail.com</p>
+                    <p className="text-sm text-muted-foreground">kalavista.official@gmail.com</p>
                   </div>
                   <div>
                     <h4 className="font-medium mb-2">Phone Support</h4>
-                    <p className="text-sm text-muted-foreground">+91 79-12158622</p>
+                    <p className="text-sm text-muted-foreground">++91 7703979811</p>
                   </div>
                   <div>
                     <h4 className="font-medium mb-2">Live Chat</h4>
