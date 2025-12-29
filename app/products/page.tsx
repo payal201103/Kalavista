@@ -5,6 +5,9 @@ import ProductsContent from './ProductsContent';
 // Enable Incremental Static Regeneration - revalidate every 60 seconds
 export const revalidate = 60;
 
+// Use dynamic rendering to avoid build-time API calls
+export const dynamic = 'force-dynamic';
+
 export default function ProductsPage() {
   return (
     <>
