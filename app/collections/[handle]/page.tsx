@@ -10,6 +10,12 @@ import { ProductDetailSkeleton } from '@/components/ui/loading-skeleton';
 // Enable Incremental Static Regeneration - revalidate every 60 seconds
 export const revalidate = 60;
 
+// Use dynamic rendering to avoid build-time API calls
+export const dynamic = 'force-dynamic';
+
+// Allow dynamic params for collections not generated at build time
+export const dynamicParams = true;
+
 interface CollectionPageProps {
   params: Promise<{
     handle: string;
@@ -27,15 +33,20 @@ interface CollectionPageProps {
 }
 
 export async function generateStaticParams() {
+  // Return empty array during build to avoid API calls
+  // Collections will be generated on-demand with ISR
+  if (process.env.SKIP_BUILD_STATIC_GENERATION === 'true') {
+    return [];
+  }
+  
   try {
     const collections = await getCollections(100);
-    
     return collections.map((collection) => ({
       handle: collection.handle,
     }));
-
   } catch (error) {
     console.error('Error generating static params for collections:', error);
+    // Return empty array on error - pages will be generated on-demand
     return [];
   }
 }

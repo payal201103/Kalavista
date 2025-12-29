@@ -12,6 +12,12 @@ import FaqSection from '@/components/landing/FaqSection';
 // Enable Incremental Static Regeneration - revalidate every 60 seconds
 export const revalidate = 60;
 
+// Use dynamic rendering to avoid build-time API calls
+export const dynamic = 'force-dynamic';
+
+// Allow dynamic params for products not generated at build time
+export const dynamicParams = true;
+
 interface ProductPageProps {
   params: Promise<{
     handle: string;
@@ -19,14 +25,20 @@ interface ProductPageProps {
 }
 
 export async function generateStaticParams() {
+  // Return empty array during build to avoid API calls
+  // Products will be generated on-demand with ISR
+  if (process.env.SKIP_BUILD_STATIC_GENERATION === 'true') {
+    return [];
+  }
+  
   try {
     const handles = await getAllProductHandles();
-
     return handles.map((handle: string) => ({
       handle: handle,
     }));
   } catch (error) {
     console.error('Error generating static params:', error);
+    // Return empty array on error - pages will be generated on-demand
     return [];
   }
 }
