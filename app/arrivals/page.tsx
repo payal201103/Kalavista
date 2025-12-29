@@ -4,8 +4,6 @@ import { ShopifyProduct } from '@/types/shopify';
 import ProductCard from '@/components/product/product-card';
 import ColorKitPopup from '@/components/ColorKitImage';
 
-export const revalidate = 60;
-
 // Use dynamic rendering to avoid build-time API calls
 export const dynamic = 'force-dynamic';
 

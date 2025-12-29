@@ -1,20 +1,14 @@
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { Metadata } from 'next';
-import { getCollection, getCollections } from '@/lib/shopify/collections';
+import { getCollection } from '@/lib/shopify/collections';
 import FilteredProductGrid from '@/components/collection/filtered-product-grid';
 import CollectionFilters from '@/components/collection/collection-filters';
 import CollectionHeader from '@/components/collection/collection-header';
 import { ProductDetailSkeleton } from '@/components/ui/loading-skeleton';
 
-// Enable Incremental Static Regeneration - revalidate every 60 seconds
-export const revalidate = 60;
-
 // Use dynamic rendering to avoid build-time API calls
 export const dynamic = 'force-dynamic';
-
-// Allow dynamic params for collections not generated at build time
-export const dynamicParams = true;
 
 interface CollectionPageProps {
   params: Promise<{
@@ -30,25 +24,6 @@ interface CollectionPageProps {
     available?: string;
     collectionHandle?: string;
   }>;
-}
-
-export async function generateStaticParams() {
-  // Return empty array during build to avoid API calls
-  // Collections will be generated on-demand with ISR
-  if (process.env.SKIP_BUILD_STATIC_GENERATION === 'true') {
-    return [];
-  }
-  
-  try {
-    const collections = await getCollections(100);
-    return collections.map((collection) => ({
-      handle: collection.handle,
-    }));
-  } catch (error) {
-    console.error('Error generating static params for collections:', error);
-    // Return empty array on error - pages will be generated on-demand
-    return [];
-  }
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {
