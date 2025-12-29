@@ -6,6 +6,9 @@ import { getCollections } from '@/lib/shopify/collections';
 import { Card, CardContent } from '@/components/ui/card';
 import ColorKitPopup from '@/components/ColorKitImage';
 
+// Enable Incremental Static Regeneration - revalidate every 60 seconds
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: 'Collections | My Store',
   description: 'Browse our curated collections of products',

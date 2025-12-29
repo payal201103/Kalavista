@@ -8,6 +8,8 @@ import WhyShopWithUs from '@/components/landing/WhyShopWithUs';
 import CustomerReviews from '@/components/landing/CustomerReviews';
 import FaqSection from '@/components/landing/FaqSection';
 
+// Enable Incremental Static Regeneration - revalidate every 60 seconds
+export const revalidate = 60;
 
 export default function ProductsPage() {
   return (

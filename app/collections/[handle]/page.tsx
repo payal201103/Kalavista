@@ -7,7 +7,8 @@ import CollectionFilters from '@/components/collection/collection-filters';
 import CollectionHeader from '@/components/collection/collection-header';
 import { ProductDetailSkeleton } from '@/components/ui/loading-skeleton';
 
-export const dynamic = 'force-dynamic';
+// Enable Incremental Static Regeneration - revalidate every 60 seconds
+export const revalidate = 60;
 
 interface CollectionPageProps {
   params: Promise<{

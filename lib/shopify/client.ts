@@ -12,19 +12,21 @@ if (!SHOPIFY_STORE_DOMAIN || !SHOPIFY_STOREFRONT_ACCESS_TOKEN) {
 const STOREFRONT_API_URL = `https://${SHOPIFY_STORE_DOMAIN}/api/${SHOPIFY_API_VERSION}/graphql.json`;
 const ADMIN_API_URL = `https://${SHOPIFY_STORE_DOMAIN}/admin/api/${SHOPIFY_API_VERSION}/graphql.json`;
 
+const DEFAULT_REVALIDATE_TIME = 60;
+
 // Storefront API Client - Handles all customer-facing operations
 export async function shopifyFetch<T>({ 
   query, 
   variables = {}, 
-  cache = 'force-cache', 
+  cache, 
   tags,
-  revalidate 
+  revalidate = DEFAULT_REVALIDATE_TIME 
 }: {
   query: string;
   variables?: Record<string, any>;
   cache?: RequestCache;
   tags?: string[];
-  revalidate?: number;
+  revalidate?: number | false;
 }): Promise<ShopifyResponse<T>> {
   try {
     const response = await fetch(STOREFRONT_API_URL, {
@@ -34,8 +36,11 @@ export async function shopifyFetch<T>({
         'X-Shopify-Storefront-Access-Token': SHOPIFY_STOREFRONT_ACCESS_TOKEN,
       },
       body: JSON.stringify({ query, variables }),
-      cache,
-      ...(tags && { next: { tags, ...(revalidate && { revalidate }) } }),
+      ...(cache && { cache }),
+      next: { 
+        ...(tags && { tags }),
+        ...(revalidate !== false && { revalidate }) 
+      },
     });
 
     if (!response.ok) {
