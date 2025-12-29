@@ -2,6 +2,9 @@ import { Suspense } from 'react';
 import Banner from '@/components/Banner';
 import ProductsContent from './ProductsContent';
 
+// Enable Incremental Static Regeneration - revalidate every 60 seconds
+export const revalidate = 60;
+
 export default function ProductsPage() {
   return (
     <>

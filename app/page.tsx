@@ -5,6 +5,9 @@ import { getFeaturedProducts, formatPrice, getProductImage } from '@/lib/shopify
 import { getCollections } from '@/lib/shopify/collections';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+
+// Enable Incremental Static Regeneration - revalidate every 60 seconds
+export const revalidate = 60;
 import HeroSection from '@/components/landing/HeroSection';
 import AboutUs from '@/components/landing/AboutUs';
 import FeaturedCollections from '@/components/collection/FeaturedCollections';
