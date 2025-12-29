@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { Metadata } from 'next';
-import { getProduct, getProductRecommendations, getAllProductHandles } from '@/lib/shopify/products';
+import { getProduct, getProductRecommendations } from '@/lib/shopify/products';
 import ProductDetails from '@/components/product/product-details';
 import ProductRecommendations from '@/components/product/product-recommendations';
 import Banner from '@/components/Banner';
@@ -9,38 +9,13 @@ import WhyShopWithUs from '@/components/landing/WhyShopWithUs';
 import CustomerReviews from '@/components/landing/CustomerReviews';
 import FaqSection from '@/components/landing/FaqSection';
 
-// Enable Incremental Static Regeneration - revalidate every 60 seconds
-export const revalidate = 60;
-
 // Use dynamic rendering to avoid build-time API calls
 export const dynamic = 'force-dynamic';
-
-// Allow dynamic params for products not generated at build time
-export const dynamicParams = true;
 
 interface ProductPageProps {
   params: Promise<{
     handle: string;
   }>;
-}
-
-export async function generateStaticParams() {
-  // Return empty array during build to avoid API calls
-  // Products will be generated on-demand with ISR
-  if (process.env.SKIP_BUILD_STATIC_GENERATION === 'true') {
-    return [];
-  }
-  
-  try {
-    const handles = await getAllProductHandles();
-    return handles.map((handle: string) => ({
-      handle: handle,
-    }));
-  } catch (error) {
-    console.error('Error generating static params:', error);
-    // Return empty array on error - pages will be generated on-demand
-    return [];
-  }
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
