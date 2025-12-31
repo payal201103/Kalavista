@@ -97,7 +97,7 @@ export default function Navbar() {
                             <Link href="/" className="hover:text-gray-300 transition-colors">Home</Link>
                             <Link href="/shop" className="hover:text-gray-300 transition-colors">Shop</Link>
                             <Link href="/arrivals" className="hover:text-gray-300 transition-colors">New Arrivals</Link>
-                            <Link href="/collections" className="hover:text-gray-300 transition-colors">Collections</Link>
+                            {/* <Link href="/collections" className="hover:text-gray-300 transition-colors">Collections</Link> */}
                             <Link href="/contact" className="hover:text-gray-300 transition-colors">Contact</Link>
                         </div>
 

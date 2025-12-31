@@ -16,7 +16,7 @@ export default function ProductRecommendations({ products }: ProductRecommendati
       <div className="flex items-center justify-between mb-8">
         <h2 className="text-2xl font-bold">You Might Also Like</h2>
         <Link 
-          href="/collections" 
+          href="/shop" 
           className="text-sm bg-[#323232] text-white rounded-lg py-2 px-3 hover:text-foreground transition-colors"
         >
           View All Products
