@@ -26,13 +26,15 @@ export default function HomePage() {
         <AboutUs />
       </section>
 
+      <BestSellerCard />
+
       {/* Collections */}
-      <Suspense fallback={null}>
+      {/* <Suspense fallback={null}>
         <FeaturedCollections />
-      </Suspense>
+      </Suspense> */}
       <section>
-        <ColorKit />
-        <InfiniteScroller />
+        {/* <ColorKit />
+        <InfiniteScroller /> */}
         <BudgetCardSection />
         <WhoToWork />
       </section>
@@ -52,12 +54,12 @@ export default function HomePage() {
       </Suspense>
 
       {/* Pop-up Card */}
-      <section>
+      {/* <section>
         <PopUpCard />
-      </section>
+      </section> */}
 
       <section>
-        <BestSellerCard />
+        {/* <BestSellerCard /> */}
         <WhyShopWithUs />
         <CustomerReviews />
         <FaqSection />
