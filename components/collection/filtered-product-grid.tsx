@@ -12,27 +12,55 @@ interface FilteredProductGridProps {
 
 function FilteredProductGrid({ products, showCount = true }: FilteredProductGridProps) {
   const searchParams = useSearchParams();
+
   const availableFilter = searchParams.get('available') === 'true';
+  const productTypeFilter = searchParams.get('productType')?.split(',').filter(Boolean) || [];
+  const vendorFilter = searchParams.get('vendor')?.split(',').filter(Boolean) || [];
+  const priceMin = parseFloat(searchParams.get('priceMin') || '0');
+  const priceMax = parseFloat(searchParams.get('priceMax') || 'Infinity');
 
   const filteredProducts = useMemo(() => {
-    if (!availableFilter) {
-      return products;
+    let filtered = [...products];
+
+    // Filter by availability
+    if (availableFilter) {
+      filtered = filtered.filter((product) => {
+        const variantEdges = product?.variants?.edges || [];
+        const hasAvailableVariant = variantEdges.some(({ node }) => {
+          if (!node.availableForSale) return false;
+          if (typeof node.quantityAvailable === 'number') {
+            return node.quantityAvailable > 0;
+          }
+          return node.availableForSale === true;
+        });
+        return hasAvailableVariant;
+      });
     }
 
-    // Filter products that have at least one variant in stock
-    return products.filter((product) => {
-      const variantEdges = product?.variants?.edges || [];
-      const hasAvailableVariant = variantEdges.some(({ node }) => {
-        if (!node.availableForSale) return false;
-        if (typeof node.quantityAvailable === 'number') {
-          return node.quantityAvailable > 0;
-        }
-        // If quantityAvailable is not available, check availableForSale
-        return node.availableForSale === true;
+    // Filter by product type
+    if (productTypeFilter.length > 0) {
+      filtered = filtered.filter((product) =>
+        product.productType && productTypeFilter.includes(product.productType)
+      );
+    }
+
+    // Filter by vendor
+    if (vendorFilter.length > 0) {
+      filtered = filtered.filter((product) =>
+        product.vendor && vendorFilter.includes(product.vendor)
+      );
+    }
+
+    // Filter by price range
+    if (priceMin > 0 || priceMax < Infinity) {
+      filtered = filtered.filter((product) => {
+        const price = parseFloat(product.priceRange?.minVariantPrice?.amount || '0');
+        return price >= priceMin && price <= priceMax;
       });
-      return hasAvailableVariant;
-    });
-  }, [products, availableFilter]);
+    }
+
+    return filtered;
+  }, [products, availableFilter, productTypeFilter, vendorFilter, priceMin, priceMax]);
 
   return (
     <>
@@ -40,8 +68,10 @@ function FilteredProductGrid({ products, showCount = true }: FilteredProductGrid
         <div className="mb-6">
           <p className="text-sm text-muted-foreground">
             Showing {filteredProducts.length} product{filteredProducts.length !== 1 ? 's' : ''}
-            {availableFilter && filteredProducts.length !== products.length && (
-              <span className="text-xs text-muted-foreground"> (filtered from {products.length} total)</span>
+            {filteredProducts.length !== products.length && (
+              <span className="text-xs text-muted-foreground ml-1">
+                (filtered from {products.length} total)
+              </span>
             )}
           </p>
         </div>
@@ -52,7 +82,7 @@ function FilteredProductGrid({ products, showCount = true }: FilteredProductGrid
 }
 
 export default function FilteredProductGridContent({ products, showCount = true }: FilteredProductGridProps) {
-  return(
+  return (
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-pulse">
@@ -63,5 +93,5 @@ export default function FilteredProductGridContent({ products, showCount = true 
     }>
       <FilteredProductGrid products={products} showCount={showCount} />
     </Suspense>
-  )
+  );
 }

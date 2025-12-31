@@ -6,6 +6,9 @@ import { getCollections } from '@/lib/shopify/collections';
 import { Card, CardContent } from '@/components/ui/card';
 import ColorKitPopup from '@/components/ColorKitImage';
 
+// Use dynamic rendering to avoid build-time API calls
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Collections | My Store',
   description: 'Browse our curated collections of products',

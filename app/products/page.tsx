@@ -2,6 +2,9 @@ import { Suspense } from 'react';
 import Banner from '@/components/Banner';
 import ProductsContent from './ProductsContent';
 
+// Use dynamic rendering to avoid build-time API calls
+export const dynamic = 'force-dynamic';
+
 export default function ProductsPage() {
   return (
     <>

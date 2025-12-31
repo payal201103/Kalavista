@@ -1,12 +1,11 @@
-import { Facebook, Linkedin, Youtube, Instagram } from 'lucide-react';
+import { Facebook, Youtube, Instagram } from 'lucide-react';
 import Logo from '../Logo';
 
 export default function Footer() {
     return (
         <footer className="bg-[#323232] text-white py-12 px-6">
             <div className="lg:mx-20">
-                <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-8">
-                    {/* Brand Section */}
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
                     <div>
                         <div className='pb-4'>
                             <Logo />
@@ -14,7 +13,6 @@ export default function Footer() {
                         <p className="text-gray-400 text-sm leading-relaxed">
                             Paint your joy,not just canvas
                         </p>
-                        {/* Social Icons */}
                         <div className="flex gap-4 mt-6">
                             <a href="#" target='_blank' className="hover:text-gray-300 transition-colors">
                                 <Facebook size={24} />
@@ -41,9 +39,14 @@ export default function Footer() {
                                     Search
                                 </a>
                             </li>
-                            <li>
+                            {/* <li>
                                 <a href="/about" className="text-gray-300 hover:text-white transition-colors">
                                     About Us
+                                </a>
+                            </li> */}
+                            <li>
+                                <a href="/shop" className='text-gray-300 hover:text-white transition-colors'>
+                                    Shop
                                 </a>
                             </li>
                             <li>
@@ -54,33 +57,6 @@ export default function Footer() {
                         </ul>
                     </div>
 
-                    {/* Quick Links 2 */}
-                    <div>
-                        <ul className="space-y-3">
-                            <li>
-                                <a href="/my-account" className="text-gray-300 hover:text-white transition-colors">
-                                    My Account
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/wishlist" className="text-gray-300 hover:text-white transition-colors">
-                                    My Wishlist
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/order" className="text-gray-300 hover:text-white transition-colors">
-                                    My Orders
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/my-adress" className="text-gray-300 hover:text-white transition-colors">
-                                    My Address
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    {/* Quick Links 3 & Contact Info */}
                     <div>
                         <ul className="space-y-3 mb-6">
                             <li>
@@ -109,17 +85,17 @@ export default function Footer() {
                     <div className="text-sm space-y-2">
                         <p>
                             <span className="font-semibold">Email:</span>{' '}
-                            <a href="mailto:kalavista@gmail.com" className="text-gray-300 hover:text-white">
-                                kalavista@gmail.com
+                            <a href="mailto:kalavista.official@gmail.com" className="text-gray-300 hover:text-white">
+                                kalavista.official@gmail.com
                             </a>
                         </p>
                         <p>
                             <span className="font-semibold">WhatsApp:</span>{' '}
-                            <span className="text-gray-300">+91 79-12158622</span>
+                            <span className="text-gray-300">+91 7703979811</span>
                         </p>
                         <p>
                             <span className="font-semibold">Phone:</span>{' '}
-                            <span className="text-gray-300">+91 79-12158622</span>
+                            <span className="text-gray-300">+91 7703979811</span>
                         </p>
                         <p>
                             <span className="font-semibold">Address:</span>{' '}

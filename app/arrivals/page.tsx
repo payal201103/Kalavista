@@ -4,10 +4,19 @@ import { ShopifyProduct } from '@/types/shopify';
 import ProductCard from '@/components/product/product-card';
 import ColorKitPopup from '@/components/ColorKitImage';
 
-export const revalidate = 60;
+// Use dynamic rendering to avoid build-time API calls
+export const dynamic = 'force-dynamic';
 
 export default async function Arrival() {
-    const { products } = await getNewArrivals(20);
+    let products: ShopifyProduct[] = [];
+    
+    try {
+        const result = await getNewArrivals(20);
+        products = result.products;
+    } catch (error) {
+        console.error('Error fetching new arrivals:', error);
+        // Return empty products array on error
+    }
 
     return (
         <>
@@ -23,11 +32,17 @@ export default async function Arrival() {
                     </div>
 
                     {/* Product Grid */}
-                    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 font-jost">
-                        {products.map((product: ShopifyProduct) => (
-                            <ProductCard key={product.id} product={product} />
-                        ))}
-                    </div>
+                    {products.length > 0 ? (
+                        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 font-jost">
+                            {products.map((product: ShopifyProduct) => (
+                                <ProductCard key={product.id} product={product} />
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="text-center py-12">
+                            <p className="text-gray-500">No products available at the moment. Please check back later.</p>
+                        </div>
+                    )}
                 </div>
             </div>
         </>

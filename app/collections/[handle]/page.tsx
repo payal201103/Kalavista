@@ -1,14 +1,13 @@
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { Metadata } from 'next';
-import { getCollection, getCollections } from '@/lib/shopify/collections';
+import { getCollection } from '@/lib/shopify/collections';
 import FilteredProductGrid from '@/components/collection/filtered-product-grid';
 import CollectionFilters from '@/components/collection/collection-filters';
 import CollectionHeader from '@/components/collection/collection-header';
 import { ProductDetailSkeleton } from '@/components/ui/loading-skeleton';
 
-
-// Force dynamic rendering to handle search parameters
+// Use dynamic rendering to avoid build-time API calls
 export const dynamic = 'force-dynamic';
 
 interface CollectionPageProps {
@@ -25,22 +24,6 @@ interface CollectionPageProps {
     available?: string;
     collectionHandle?: string;
   }>;
-}
-
-export async function generateStaticParams() {
-  try {
-    // Get all collections for static generation
-    const collections = await getCollections(100); // Get more collections if needed
-    
-    return collections.map((collection) => ({
-      handle: collection.handle,
-    }));
-
-  } catch (error) {
-    console.error('Error generating static params for collections:', error);
-    // Return empty array as fallback - pages will be generated on-demand
-    return [];
-  }
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {
@@ -82,14 +65,10 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
     const pageParams = await params;
     const pageSearchParams = await searchParams;
     
-    // Parse search parameters with defaults for static generation
     const sortKey = pageSearchParams?.sort || 'CREATED_NEW_OLD';
     const page = parseInt(pageSearchParams?.page || '1');
-    const first = 20; // Products per page
+    const first = 20;
     const after = page > 1 ? btoa(`arrayconnection:${(page - 1) * first - 1}`) : undefined;
-
-    // Prepare filters based on search parameters
-    // Note: available filter is handled client-side for better accuracy with variant quantities
     const filters: any[] = [];
     
     if (pageSearchParams?.priceMin || pageSearchParams?.priceMax) {

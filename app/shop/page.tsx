@@ -8,6 +8,8 @@ import WhyShopWithUs from '@/components/landing/WhyShopWithUs';
 import CustomerReviews from '@/components/landing/CustomerReviews';
 import FaqSection from '@/components/landing/FaqSection';
 
+// Use dynamic rendering to avoid build-time API calls
+export const dynamic = 'force-dynamic';
 
 export default function ProductsPage() {
   return (

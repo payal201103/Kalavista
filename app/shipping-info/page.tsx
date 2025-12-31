@@ -70,7 +70,7 @@ export default function ShippingInfoPage() {
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-12 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Shipping Information</h1>
+          <h1 className="text-4xl md:text-5xl text-[#B50141] font-bold mb-4">Shipping Information</h1>
           <p className="text-muted-foreground text-lg">
             Everything you need to know about our shipping options and delivery services
           </p>
@@ -331,18 +331,15 @@ export default function ShippingInfoPage() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <div>
                     <h4 className="font-medium mb-2">Email Support</h4>
-                    <p className="text-sm text-muted-foreground">shipping@{storeName}.com</p>
-                    <p className="text-xs text-muted-foreground">Response within 24 hours</p>
+                    <p className="text-sm text-muted-foreground">kalavista.official@gmail.com</p>
                   </div>
                   <div>
                     <h4 className="font-medium mb-2">Phone Support</h4>
-                    <p className="text-sm text-muted-foreground">1-800-123-4567</p>
-                    <p className="text-xs text-muted-foreground">Mon-Fri 9 AM - 6 PM EST</p>
+                    <p className="text-sm text-muted-foreground">++91 7703979811</p>
                   </div>
                   <div>
                     <h4 className="font-medium mb-2">Live Chat</h4>
                     <p className="text-sm text-muted-foreground">Available on our website</p>
-                    <p className="text-xs text-muted-foreground">Mon-Fri 9 AM - 5 PM EST</p>
                   </div>
                 </div>
               </div>

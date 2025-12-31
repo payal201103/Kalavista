@@ -3,18 +3,23 @@ import { getInteractivePoster, getPosterHotspots } from "@/lib/shopify/interacti
 import InteractivePopupCard from "./InteractivePopupCard";
 
 async function PopupCardContent() {
-  const [posters, hotspots] = await Promise.all([
-    getInteractivePoster(1),
-    getPosterHotspots(50),
-  ]);
+  try {
+    const [posters, hotspots] = await Promise.all([
+      getInteractivePoster(1),
+      getPosterHotspots(50),
+    ]);
 
-  const poster = posters[0];
+    const poster = posters[0];
 
-  if (!poster) {
-    return <div className="hidden md:block text-center py-10">No interactive poster found</div>;
+    if (!poster) {
+      return null;
+    }
+
+    return <InteractivePopupCard poster={poster} hotspots={hotspots} />;
+  } catch (error) {
+    console.error("Error loading popup card:", error);
+    return null;
   }
-
-  return <InteractivePopupCard poster={poster} hotspots={hotspots} />;
 }
 
 export default function PopupCard() {

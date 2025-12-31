@@ -11,6 +11,7 @@ import { ShopifyProduct, ShopifyVariant } from '@/types/shopify';
 import { formatPrice, isProductOnSale, getVariantByOptions } from '@/lib/shopify/products';
 import BuyNowButton from '../BuyNowButton';
 import AddToCartButton from '../AddToCartButton';
+import { useWishlist } from '@/contexts/WishlistContext';
 
 interface ProductDetailsProps {
   product: ShopifyProduct;
@@ -29,7 +30,10 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
   });
   const [quantity, setQuantity] = useState(1);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
-  const [isWishlisted, setIsWishlisted] = useState(false);
+
+  // Use wishlist context instead of local state
+  const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
+  const isWishlisted = isInWishlist(product.id);
 
   const onSale = isProductOnSale(product);
   const quantityAvailable = selectedVariant?.quantityAvailable ?? 0;
@@ -75,8 +79,18 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
   };
 
   const handleWishlist = () => {
-    setIsWishlisted(!isWishlisted);
-    toast.success(isWishlisted ? 'Removed from wishlist' : 'Added to wishlist');
+    try {
+      if (isWishlisted) {
+        removeFromWishlist(product.id);
+        toast.success('Removed from wishlist');
+      } else {
+        addToWishlist(product);
+        toast.success('Added to wishlist');
+      }
+    } catch (error) {
+      console.error('Error updating wishlist:', error);
+      toast.error('Failed to update wishlist');
+    }
   };
 
   const handleShare = async () => {
@@ -349,10 +363,10 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
         <section>
           <div className="space-y-3">
             <p className="text-sm">
-              <strong>Free Standard Shipping</strong> on orders over $50.
+              <strong>Free Standard Shipping</strong> on orders over ₹50.
             </p>
             <p className="text-sm">
-              <strong>Express Shipping</strong> available for $9.99.
+              <strong>Express Shipping</strong> available for ₹9.99.
             </p>
             <p className="text-sm">
               Orders placed before 2 PM EST ship the same day (Monday-Friday).
@@ -362,58 +376,6 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
             </p>
           </div>
         </section>
-
-        {/* Product Tabs */}
-        {/* <Tabs defaultValue="description" className="w-full">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="description">Description</TabsTrigger>
-            <TabsTrigger value="details">Details</TabsTrigger>
-            <TabsTrigger value="shipping">Shipping</TabsTrigger>
-          </TabsList>
-          <TabsContent value="description" className="mt-4">
-            <div className="prose prose-sm max-w-none">
-              {product.description ? (
-                <div dangerouslySetInnerHTML={{ __html: product.description }} />
-              ) : (
-                <p>No description available.</p>
-              )}
-            </div>
-          </TabsContent>
-          <TabsContent value="details" className="mt-4">
-            <div className="space-y-2">
-              <div className="flex justify-between">
-                <span className="font-medium">Product Type:</span>
-                <span>{product.productType || 'N/A'}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="font-medium">Vendor:</span>
-                <span>{product.vendor || 'N/A'}</span>
-              </div>
-              {product.tags.length > 0 && (
-                <div className="flex justify-between">
-                  <span className="font-medium">Tags:</span>
-                  <span>{product.tags.join(', ')}</span>
-                </div>
-              )}
-            </div>
-          </TabsContent>
-          <TabsContent value="shipping" className="mt-4">
-            <div className="space-y-3">
-              <p className="text-sm">
-                <strong>Free Standard Shipping</strong> on orders over $50.
-              </p>
-              <p className="text-sm">
-                <strong>Express Shipping</strong> available for $9.99.
-              </p>
-              <p className="text-sm">
-                Orders placed before 2 PM EST ship the same day (Monday-Friday).
-              </p>
-              <p className="text-sm">
-                <strong>International Shipping</strong> available to select countries.
-              </p>
-            </div>
-          </TabsContent>
-        </Tabs> */}
       </div>
     </div>
   );

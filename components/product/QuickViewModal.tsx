@@ -91,13 +91,13 @@ export default function QuickViewModal({
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative animate-fadeIn"
+        className="bg-white rounded-2xl shadow-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto relative animate-fadeIn"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 bg-white rounded-full p-2 shadow-lg hover:bg-gray-100 transition-colors"
+          className="absolute top-2 right-2 z-10 bg-white rounded-full p-2 shadow-lg hover:bg-gray-100 transition-colors"
           aria-label="Close modal"
         >
           <X className="h-5 w-5 text-gray-600" />
@@ -109,7 +109,7 @@ export default function QuickViewModal({
             <p className="text-gray-600">Loading product...</p>
           </div>
         ) : product ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
+          <div className=" gap-6 p-6">
             {/* Image Section */}
             <div className="space-y-4">
               <div className="relative aspect-square overflow-hidden rounded-xl border">
@@ -128,7 +128,6 @@ export default function QuickViewModal({
                   </div>
                 )}
 
-                {/* Sale Badge */}
                 {onSale && isAvailable && (
                   <Badge className="absolute top-4 left-4 bg-[#323232] text-white font-bangers text-sm px-3 py-1 rounded-full">
                     SALE
@@ -186,19 +185,19 @@ export default function QuickViewModal({
             {/* Product Info Section */}
             <div className="flex flex-col justify-between space-y-4">
               <div>
-                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
+                <h2 className="text-2xl md:text-3xl font-bangers pt-3 font-bold text-gray-900">
                   {product.title}
                 </h2>
 
                 {/* Price */}
-                <div className="flex items-center gap-3 mb-4">
+                <div className="flex items-center font-comicNeue gap-3">
                   {price && (
                     <span className="text-2xl font-bold text-[#323232]">
                       {formatPrice(price.amount, price.currencyCode)}
                     </span>
                   )}
                   {onSale && compareAtPrice && (
-                    <span className="text-lg text-gray-500 line-through">
+                    <span className="text-lg text-gray-500 font-comicNeue line-through">
                       {formatPrice(compareAtPrice.amount, compareAtPrice.currencyCode)}
                     </span>
                   )}
@@ -207,7 +206,7 @@ export default function QuickViewModal({
                 {/* Description */}
                 {product.description && (
                   <div
-                    className="text-gray-600 mb-4 line-clamp-4"
+                    className="text-gray-600 mb-4 font-comicNeue line-clamp-4"
                     dangerouslySetInnerHTML={{
                       __html: product.description.substring(0, 200) + '...',
                     }}
@@ -229,12 +228,12 @@ export default function QuickViewModal({
                     productId={product.id}
                     productTitle={product.title}
                     disabled={!isAvailable}
-                    className="w-full"
+                    className="w-full rounded-full"
                   />
                 )}
 
                 <Link href={`/products/${product.handle}`} className="block">
-                  <Button variant="outline" className="w-full" onClick={onClose}>
+                  <Button variant="outline" className="w-full rounded-full" onClick={onClose}>
                     View Full Details
                   </Button>
                 </Link>

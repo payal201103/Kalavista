@@ -368,6 +368,7 @@ export interface CustomerAddress {
   phone?: string;
 }
 
+
 // Auth response types
 export interface CustomerAuthResponse {
   customer: ShopifyCustomer;

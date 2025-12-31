@@ -1,10 +1,8 @@
-import Link from 'next/link';
-import Image from 'next/image';
 import { Suspense } from 'react';
-import { getFeaturedProducts, formatPrice, getProductImage } from '@/lib/shopify/products';
-import { getCollections } from '@/lib/shopify/collections';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+
+// Use dynamic rendering to avoid build-time API calls
+export const dynamic = 'force-dynamic';
+
 import HeroSection from '@/components/landing/HeroSection';
 import AboutUs from '@/components/landing/AboutUs';
 import FeaturedCollections from '@/components/collection/FeaturedCollections';

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { Metadata } from 'next';
-import { getProduct, getProductRecommendations, getAllProductHandles } from '@/lib/shopify/products';
+import { getProduct, getProductRecommendations } from '@/lib/shopify/products';
 import ProductDetails from '@/components/product/product-details';
 import ProductRecommendations from '@/components/product/product-recommendations';
 import Banner from '@/components/Banner';
@@ -9,23 +9,13 @@ import WhyShopWithUs from '@/components/landing/WhyShopWithUs';
 import CustomerReviews from '@/components/landing/CustomerReviews';
 import FaqSection from '@/components/landing/FaqSection';
 
+// Use dynamic rendering to avoid build-time API calls
+export const dynamic = 'force-dynamic';
+
 interface ProductPageProps {
   params: Promise<{
     handle: string;
   }>;
-}
-
-export async function generateStaticParams() {
-  try {
-    const handles = await getAllProductHandles();
-
-    return handles.map((handle: string) => ({
-      handle: handle,
-    }));
-  } catch (error) {
-    console.error('Error generating static params:', error);
-    return [];
-  }
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
