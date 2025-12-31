@@ -33,19 +33,39 @@ function ProductsContent() {
     collections: [],
   });
 
-  // Load products
+  // Load products - fetch all products using pagination
   useEffect(() => {
-    async function loadProducts() {
+    async function loadAllProducts() {
       try {
-        const { products: fetchedProducts } = await getProducts({ first: 20 });
-        setProducts(fetchedProducts);
+        let allProducts: ShopifyProduct[] = [];
+        let hasNextPage = true;
+        let cursor: string | undefined = undefined;
+        const batchSize = 100; // Fetch 100 products at a time (max allowed by Shopify)
+
+        // Keep fetching until we have all products
+        while (hasNextPage) {
+          const { products: fetchedProducts, pageInfo } = await getProducts({
+            first: batchSize,
+            after: cursor
+          });
+
+          allProducts = [...allProducts, ...fetchedProducts];
+          hasNextPage = pageInfo?.hasNextPage || false;
+          cursor = pageInfo?.endCursor;
+
+          // Optional: Update UI progressively as products load
+          setProducts([...allProducts]);
+        }
+
+        console.log(`Loaded ${allProducts.length} total products`);
+        setProducts(allProducts);
 
         const collections = await getCollections(100);
         const collectionNames = collections.map((col) => col.title);
         setCollections(collectionNames);
 
         // Calculate max price
-        const prices = fetchedProducts.map((p) =>
+        const prices = allProducts.map((p) =>
           parseFloat(p.priceRange.minVariantPrice.amount)
         );
         const max = Math.max(...prices);
@@ -74,7 +94,7 @@ function ProductsContent() {
       }
     }
 
-    loadProducts();
+    loadAllProducts();
   }, [minPriceParam, maxPriceParam, hasBudgetFilter]);
 
   const filteredProducts = useMemo(() => {
@@ -101,10 +121,8 @@ function ProductsContent() {
 
     if (filters.collections.length > 0) {
       filtered = filtered.filter((p) => {
-        // Get collection titles from the product's collections
         const productCollections = p.collections?.edges?.map(edge => edge.node.title) || [];
-        // Check if product belongs to any of the selected collections
-        return filters.collections.some(selectedCollection => 
+        return filters.collections.some(selectedCollection =>
           productCollections.includes(selectedCollection)
         );
       });
@@ -194,6 +212,9 @@ function ProductsContent() {
                 <div key={i} className="h-96 bg-gray-200 rounded animate-pulse"></div>
               ))}
             </div>
+            <div className="text-center mt-4 text-sm text-muted-foreground">
+              Loading all products... ({products.length} loaded)
+            </div>
           </div>
         </div>
       </div>
@@ -230,10 +251,9 @@ function ProductsContent() {
 
   return (
     <div className="lg:mx-20 px-4 py-8">
-
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         <div className="lg:col-span-1">
-          <div className="sticky top-4">
+          <div className="sticky top-0">
             <ProductFilters
               filters={filters}
               onFilterChange={setFilters}
@@ -258,7 +278,6 @@ function ProductsContent() {
             </div>
           ) : (
             <>
-
               <div className='border-b mb-6'>
                 {hasBudgetFilter && (
                   <div className="mb-6">
@@ -292,12 +311,19 @@ function ProductsContent() {
                     ))}
                   </div>
                 )}
+
+                <div className="mb-4 text-sm text-muted-foreground">
+                  Showing {currentProducts.length} of {filteredProducts.length} products
+                  {filteredProducts.length !== products.length && ` (${products.length} total)`}
+                </div>
               </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
                 {currentProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
               </div>
+
               {totalPages > 1 && (
                 <div className="flex justify-center items-center gap-2 mt-8">
                   <Button
@@ -353,13 +379,13 @@ export default function Page() {
   return (
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center">
-      <div className="animate-pulse">
-        <div className="h-10 bg-gray-200 rounded w-64 mb-4"></div>
-        <div className="h-6 bg-gray-200 rounded w-96 animate-pulse"></div>
+        <div className="animate-pulse">
+          <div className="h-10 bg-gray-200 rounded w-64 mb-4"></div>
+          <div className="h-6 bg-gray-200 rounded w-96 animate-pulse"></div>
+        </div>
       </div>
-    </div>
     }>
       <ProductsContent />
     </Suspense>
   )
-};
+}

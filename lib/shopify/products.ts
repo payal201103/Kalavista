@@ -1,7 +1,7 @@
 import { shopifyFetch } from './client';
-import { 
-  GET_PRODUCTS_QUERY, 
-  GET_PRODUCT_QUERY, 
+import {
+  GET_PRODUCTS_QUERY,
+  GET_PRODUCT_QUERY,
   GET_PRODUCT_RECOMMENDATIONS_QUERY,
   GET_COLLECTION_PRODUCTS_BY_ID_QUERY
 } from './queries';
@@ -22,10 +22,10 @@ export async function getProducts({
 } = {}) {
   // Build query string with collection filtering
   let queryString = query || '';
-  
+
   // Use collection from parameter, config, or none
   const targetCollection = collectionHandle || process.env.NEXT_PUBLIC_COLLECTION_HANDLE;
-  
+
   if (targetCollection) {
     const collectionQuery = `collection:${targetCollection}`;
     queryString = queryString ? `${queryString} AND ${collectionQuery}` : collectionQuery;
@@ -82,8 +82,8 @@ export async function getProductRecommendations(productId: string) {
 export async function getFeaturedProducts(limit: number = 8, collectionHandle?: string) {
   const configuredHandle = process.env.NEXT_PUBLIC_COLLECTION_HANDLE;
   const configuredId = process.env.NEXT_PUBLIC_COLLECTION_ID;
-  
-  if (configuredId && (!collectionHandle || collectionHandle === configuredHandle)) {    
+
+  if (configuredId && (!collectionHandle || collectionHandle === configuredHandle)) {
     try {
       const result = await shopifyFetch<{
         collection: {
@@ -109,7 +109,7 @@ export async function getFeaturedProducts(limit: number = 8, collectionHandle?: 
       });
 
       const productsData = result.data.collection?.products;
-      
+
       return {
         products: productsData?.edges.map(edge => edge.node) || [],
         pageInfo: productsData?.pageInfo || {
@@ -132,64 +132,41 @@ export async function getFeaturedProducts(limit: number = 8, collectionHandle?: 
   });
 }
 
-export async function getNewArrivals(limit: number = 12, collectionHandle?: string) {
-  // Check if we have collection ID configured
-  const configuredHandle = process.env.NEXT_PUBLIC_COLLECTION_HANDLE;
-  const configuredId = process.env.NEXT_PUBLIC_COLLECTION_ID;
-  
-  // Use collection ID if available and matches the request (or no specific handle requested)
-  if (configuredId && (!collectionHandle || collectionHandle === configuredHandle)) {    
-    try {
-      const result = await shopifyFetch<{
-        collection: {
-          products: {
-            edges: Array<{ node: ShopifyProduct }>;
-            pageInfo: {
-              hasNextPage: boolean;
-              hasPreviousPage: boolean;
-              startCursor: string;
-              endCursor: string;
-            };
-          };
+export async function getNewArrivals(limit: number = 12) {
+  try {
+    const result = await shopifyFetch<{
+      products: {
+        edges: Array<{ node: ShopifyProduct }>;
+        pageInfo: {
+          hasNextPage: boolean;
+          hasPreviousPage: boolean;
+          startCursor: string;
+          endCursor: string;
         };
-      }>({
-        query: GET_COLLECTION_PRODUCTS_BY_ID_QUERY,
-        variables: {
-          globalId: configuredId,
-          first: limit,
-          sortKey: 'CREATED',
-          reverse: true,
-        },
-        tags: ['products', 'new-arrivals'],
-      });
-
-      const productsData = result.data.collection?.products;
-      
-      return {
-        products: productsData?.edges.map(edge => edge.node) || [],
-        pageInfo: productsData?.pageInfo || {
-          hasNextPage: false,
-          hasPreviousPage: false,
-          startCursor: '',
-          endCursor: '',
-        },
       };
-    } catch (error) {
-      console.error('Error fetching new arrivals with collection ID:', error);
-    }
-  }
+    }>({
+      query: GET_PRODUCTS_QUERY,
+      variables: {
+        first: limit,
+        sortKey: 'CREATED_AT',
+        reverse: true,
+      },
+      tags: ['products', 'new-arrivals'],
+    });
 
-  // Fallback to original method
-  return getProducts({
-    first: limit,
-    sortKey: { key: 'CREATED', reverse: true },
-    collectionHandle: collectionHandle || configuredHandle,
-  });
+    return {
+      products: result.data.products.edges.map(edge => edge.node),
+      pageInfo: result.data.products.pageInfo,
+    };
+  } catch (error) {
+    console.error('Error fetching new arrivals:', error);
+    return { products: [], pageInfo: {} };
+  }
 }
 
 export async function searchProducts(searchTerm: string, limit: number = 20, collectionHandle?: string) {
   const configuredHandle = process.env.NEXT_PUBLIC_COLLECTION_HANDLE;
-  
+
   return getProducts({
     first: limit,
     query: searchTerm,
@@ -211,9 +188,9 @@ export function formatPrice(amount: string, currencyCode: string = 'USD') {
 export function isProductOnSale(product: ShopifyProduct) {
   const variant = product?.variants?.edges[0]?.node;
   if (!variant) return false;
-  
-  return variant.compareAtPrice && 
-         parseFloat(variant.compareAtPrice.amount) > parseFloat(variant.price.amount);
+
+  return variant.compareAtPrice &&
+    parseFloat(variant.compareAtPrice.amount) > parseFloat(variant.price.amount);
 }
 
 // Helper function to get product's main image
@@ -224,7 +201,7 @@ export function getProductImage(product: ShopifyProduct) {
 // Helper function to get variant by selected options
 export function getVariantByOptions(product: ShopifyProduct, selectedOptions: Record<string, string>) {
   return product.variants.edges.find(({ node: variant }) =>
-    variant.selectedOptions.every(option => 
+    variant.selectedOptions.every(option =>
       selectedOptions[option.name] === option.value
     )
   )?.node;
