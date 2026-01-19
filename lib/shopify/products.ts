@@ -227,7 +227,7 @@ export async function getAllProductHandles() {
       after = result.pageInfo.endCursor;
 
       // Safety check to prevent infinite loops
-      if (allHandles.length > 10000) {
+      if (allHandles.length > 800) {
         console.warn('Breaking loop - too many products for static generation');
         break;
       }

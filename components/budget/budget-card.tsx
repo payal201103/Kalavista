@@ -16,10 +16,10 @@ export default async function BudgetCardSection() {
             <section className="lg:mx-20 mx-4 lg:py-10">
                 <div className="text-center mb-6 lg:text-start">
                     <h2 className="text-4xl font-normal text-[#B50141] font-bangers mb-2">
-                        Shop by Budget
+                        Shop by Categories
                     </h2>
                     <p className="text-muted-foreground font-comicNeue text-base max-w-xl">
-                        Creative joy for every price range — pick what works best for you.
+                        Discover creativity across every category - choose what fits you best.
                     </p>
                 </div>
 
@@ -46,13 +46,13 @@ export default async function BudgetCardSection() {
                                         className="w-full h-96 lg:h-[500px] object-cover opacity-80 rounded-lg"
                                     />
                                 )}
-                                <div className="absolute text-4xl items-center flex flex-col justify-between py-5 lg:py-20 h-96 lg:h-[550px]">
-                                    <div className="pt-28">
+                                <div className="absolute text-4xl items-center flex flex-col justify-end py-5 lg:py-20 h-96 lg:h-[550px]">
+                                    {/* <div className="pt-28">
                                         <h3 className="font-bangers text-[#B50141] mt-3">{card.title}</h3>
                                         <p className="font-comicNeuen text-[#B50141] mt-1">
                                             ₹{card.price}
                                         </p>
-                                    </div>
+                                    </div> */}
                                     <Button className="w-full rounded-full bg-[#323232] text-white hover:bg-[#323232]/90 font-comicNeue">
                                         <ShoppingCart className="mr-2 h-4 w-4" />
                                         shop now
