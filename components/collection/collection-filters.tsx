@@ -30,7 +30,7 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
 
   const maxPrice = Math.ceil(
     Math.max(...collection.products.map(p => parseFloat(p.priceRange?.maxVariantPrice?.amount || '0')))
-  ) || 10000;
+  ) || 800;
 
   const currentSort = searchParams.get('sort') || 'CREATED_NEW_OLD';
   const currentAvailable = searchParams.get('available') === 'true';
@@ -102,7 +102,7 @@ export default function CollectionFilters({ collection }: CollectionFiltersProps
     }
 
     params.delete('page');
-    router.push(`?${params.toString()}`);
+    router.replace(`?${params.toString()}`, { scroll: false });
   };
 
   const sortOptions = [

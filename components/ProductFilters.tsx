@@ -27,7 +27,7 @@ export default function ProductFilters({
     filters,
     onFilterChange,
     collections,
-    maxPrice = 10000,
+    maxPrice = 800,
 }: ProductFiltersProps) {
     const [localFilters, setLocalFilters] = useState<FilterState>(filters);
     const [priceOpen, setPriceOpen] = useState(true);
