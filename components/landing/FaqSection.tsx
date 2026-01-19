@@ -6,23 +6,23 @@ export default function FaqSection() {
     const faqs = [
         {
             question: "What is your return policy?",
-            answer: "You can return any item within 30 days of purchase."
+            answer: "We do not offer returns. We only provide exchange if the product is received damaged."
         },
         {
             question: "What is your return policy?",
-            answer: "You can return any item within 30 days of purchase."
+            answer: "Exchange is available only for damaged products. The product must be unused and in original packaging."
         },
         {
-            question: "What is your return policy?",
-            answer: "You can return any item within 30 days of purchase."
+            question: "IS OPENING / UNBOXING VIDEO REQUIRED FOR EXCHANGE?",
+            answer: "Yes. An opening/unboxing video is mandatory to raise a damage exchange request."
         },
         {
-            question: "Do you offer international shipping?",
-            answer: "Yes, we ship to most countries worldwide."
+            question: "WHAT IF I DON’T HAVE AN OPENING VIDEO?",
+            answer: "Without an opening video, we won’t be able to verify the issue and exchange requests may not be accepted."
         },
         {
-            question: "How can I track my order?",
-            answer: "Once your order is shipped, we will send you a tracking number via email."
+            question: "HOW CAN I REQUEST AN EXCHANGE?",
+            answer: "Contact us with your order details, photos of the product, and the opening video. Our team will assist you with the next steps."
         }
     ];
 

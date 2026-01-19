@@ -63,7 +63,7 @@ export default function HomePage() {
       <section>
         {/* <BestSellerCard /> */}
         <WhyShopWithUs />
-        <CustomerReviews />
+        {/* <CustomerReviews /> */}
         <FaqSection />
       </section>
     </>
