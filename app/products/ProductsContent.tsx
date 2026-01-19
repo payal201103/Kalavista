@@ -21,7 +21,7 @@ function ProductsContent() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [collections, setCollections] = useState<string[]>([]);
-  const [maxPrice, setMaxPrice] = useState(10000);
+  const [maxPrice, setMaxPrice] = useState(800);
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
@@ -29,11 +29,10 @@ function ProductsContent() {
 
   const [filters, setFilters] = useState<FilterState>({
     inStockOnly: false,
-    priceRange: [0, 10000],
+    priceRange: [0, 800],
     collections: [],
   });
 
-  // Load products - fetch all products using pagination
   useEffect(() => {
     async function loadAllProducts() {
       try {

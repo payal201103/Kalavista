@@ -6,6 +6,8 @@ import FilteredProductGrid from '@/components/collection/filtered-product-grid';
 import CollectionFilters from '@/components/collection/collection-filters';
 import CollectionHeader from '@/components/collection/collection-header';
 import { ProductDetailSkeleton } from '@/components/ui/loading-skeleton';
+import { Ban } from 'lucide-react';
+import Banner from '@/components/Banner';
 
 // Use dynamic rendering to avoid build-time API calls
 export const dynamic = 'force-dynamic';
@@ -31,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ handle: s
     const pageParams = await params;
     const collection = await getCollection({ handle: pageParams.handle });
     const storeName = 'My Store';
-    
+
     if (!collection) {
       return {
         title: 'Collection Not Found',
@@ -64,13 +66,13 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
   try {
     const pageParams = await params;
     const pageSearchParams = await searchParams;
-    
+
     const sortKey = pageSearchParams?.sort || 'CREATED_NEW_OLD';
     const page = parseInt(pageSearchParams?.page || '1');
     const first = 20;
     const after = page > 1 ? btoa(`arrayconnection:${(page - 1) * first - 1}`) : undefined;
     const filters: any[] = [];
-    
+
     if (pageSearchParams?.priceMin || pageSearchParams?.priceMax) {
       const priceFilter: any = { price: {} };
       if (pageSearchParams?.priceMin) {
@@ -81,11 +83,11 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
       }
       filters.push(priceFilter);
     }
-    
+
     if (pageSearchParams?.productType) {
       filters.push({ productType: pageSearchParams.productType });
     }
-    
+
     if (pageSearchParams?.vendor) {
       filters.push({ productVendor: pageSearchParams.vendor });
     }
@@ -121,7 +123,7 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
       case 'RELEVANCE':
         sortKeyParsed = { key: 'RELEVANCE', reverse: false };
         break;
-      default:sortKeyParsed = { key: 'CREATED', reverse: true };
+      default: sortKeyParsed = { key: 'CREATED', reverse: true };
         break;
     }
 
@@ -132,34 +134,36 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
       sortKey: sortKeyParsed,
       filters: filters.length > 0 ? filters : undefined,
     });
-    
+
     if (!collection) {
       notFound();
     }
 
     return (
-      <div className="lg:mx-20 px-4 py-8">
-        <CollectionHeader collection={collection} />
-        
-        <div className="flex flex-col lg:flex-row gap-8">
-          {/* Filters Sidebar */}
-          <aside className="lg:w-64 flex-shrink-0">
-            <CollectionFilters collection={collection} />
-          </aside>
-          
-          {/* Products Grid */}
-          <main className="flex-1">
-            <FilteredProductGrid products={collection.products} />
-            
-            {/* Pagination could be added here */}
-            {collection.pageInfo?.hasNextPage && (
-              <div className="mt-8 text-center">
-                <p className="text-sm text-muted-foreground">
-                  Load more products functionality can be added here
-                </p>
-              </div>
-            )}
-          </main>
+      <div>
+        {/* <CollectionHeader collection={collection} /> */}
+        <Banner />
+        <div className="lg:mx-20 px-4 py-8">
+          <div className="flex flex-col lg:flex-row gap-8">
+            {/* Filters Sidebar */}
+            <aside className="lg:w-64 flex-shrink-0">
+              <CollectionFilters collection={collection} />
+            </aside>
+
+            {/* Products Grid */}
+            <main className="flex-1">
+              <FilteredProductGrid products={collection.products} />
+
+              {/* Pagination could be added here */}
+              {collection.pageInfo?.hasNextPage && (
+                <div className="mt-8 text-center">
+                  <p className="text-sm text-muted-foreground">
+                    Load more products functionality can be added here
+                  </p>
+                </div>
+              )}
+            </main>
+          </div>
         </div>
       </div>
     );
