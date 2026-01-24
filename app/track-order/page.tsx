@@ -71,7 +71,7 @@ export default function TrackOrderPage() {
   const [trackingData, setTrackingData] = useState<TrackingData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
-  const storeName = 'My Store';
+  const storeName = 'Kalavista';
 
   // Sample tracking data for demonstration
   const sampleTrackingData: TrackingData = {

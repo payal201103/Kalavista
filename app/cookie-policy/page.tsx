@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function CookiePolicyPage() {
   const lastUpdated = 'July 1, 2025';
-  const storeName = 'My Store';
+  const storeName = 'Kalavista';
 
   const cookieTypes = [
     {

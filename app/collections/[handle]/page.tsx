@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ handle: s
   try {
     const pageParams = await params;
     const collection = await getCollection({ handle: pageParams.handle });
-    const storeName = 'My Store';
+    const storeName = 'Kalavista';
 
     if (!collection) {
       return {

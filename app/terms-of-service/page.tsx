@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TermsOfServicePage() {
   const lastUpdated = 'July 1, 2025';
-  const storeName = 'My Store';
+  const storeName = 'Kalavista';
 
   return (
     <div className="container mx-auto px-4 py-16">

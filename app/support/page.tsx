@@ -8,7 +8,7 @@ import { Separator } from '@/components/ui/separator';
 
 
 export default function SupportPage() {
-  const storeName = 'My Store';
+  const storeName = 'Kalavista';
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="max-w-4xl mx-auto">

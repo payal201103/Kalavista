@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function ShippingInfoPage() {
-  const storeName = 'My Store';
+  const storeName = 'Kalavista';
   const shippingMethods = [
     {
       name: 'Standard Shipping',
@@ -335,7 +335,7 @@ export default function ShippingInfoPage() {
                   </div>
                   <div>
                     <h4 className="font-medium mb-2">Phone Support</h4>
-                    <p className="text-sm text-muted-foreground">++91 7703979811</p>
+                    <p className="text-sm text-muted-foreground">+91 7703979811</p>
                   </div>
                   <div>
                     <h4 className="font-medium mb-2">Live Chat</h4>

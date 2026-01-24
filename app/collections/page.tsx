@@ -10,7 +10,7 @@ import ColorKitPopup from '@/components/ColorKitImage';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Collections | My Store',
+  title: 'Collections | Kalavista',
   description: 'Browse our curated collections of products',
 };
 

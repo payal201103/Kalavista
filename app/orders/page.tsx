@@ -197,7 +197,7 @@ function OrdersContent() {
                     <div className="flex items-center space-x-3">
                       {getStatusIcon(order.fulfillmentStatus, order.financialStatus)}
                       <div>
-                        <CardTitle className="text-lg">Order #{order.orderNumber}</CardTitle>
+                        <CardTitle className="text-lg">Order Id #{order?.id.split("/")[4]?.split("?")[0] || order?.orderNumber}</CardTitle>
                         <p className="text-sm text-muted-foreground">
                           Placed on {new Date(order.processedAt).toLocaleDateString('en-US', {
                             year: 'numeric',
@@ -260,7 +260,7 @@ function OrdersContent() {
                     <div>
                       <p className="font-medium mb-1">Payment Status</p>
                       <p className="text-muted-foreground capitalize">
-                        {order.financialStatus.toLowerCase().replace('_', ' ')}
+                        {order?.financialStatus?.toLowerCase().replace('_', ' ')}
                       </p>
                     </div>
                     <div>

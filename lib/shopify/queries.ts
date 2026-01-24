@@ -1,3 +1,37 @@
+// Draft Order Mutations (Admin API)
+export const CREATE_DRAFT_ORDER_MUTATION = `
+  mutation draftOrderCreate($input: DraftOrderInput!) {
+    draftOrderCreate(input: $input) {
+      draftOrder {
+        id
+        name
+      }
+      userErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+export const COMPLETE_DRAFT_ORDER_MUTATION = `
+  mutation draftOrderComplete($id: ID!, $paymentPending: Boolean) {
+    draftOrderComplete(id: $id, paymentPending: $paymentPending) {
+      draftOrder {
+        id
+        order {
+          id
+          name
+          legacyResourceId
+        }
+      }
+      userErrors {
+        field
+        message
+      }
+    }
+  }
+`;
 
 //HeroSection Queries
 export const GET_HERO_SECTIONS_QUERY = `

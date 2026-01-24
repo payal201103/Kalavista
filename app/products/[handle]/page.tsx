@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     const primaryImage = product.images.edges[0]?.node;
 
     return {
-      title: `${product.title} | My Store`,
+      title: `${product.title} | Kalavista`,
       description: product.description || `Shop ${product.title}`,
       openGraph: {
         title: product.title,

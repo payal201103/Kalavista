@@ -9,8 +9,6 @@ interface BuyNowButtonProps {
     variantId: string | null;
     productId?: string;
     quantity?: number;
-    isCustomTailored?: boolean;
-    customSize?: string;
     disabled?: boolean;
 }
 
@@ -18,8 +16,6 @@ export default function BuyNowButton({
     variantId,
     productId,
     quantity = 1,
-    isCustomTailored = false,
-    customSize,
     disabled = false
 }: BuyNowButtonProps) {
     const { addItem, isAddingToCart } = useCart();
@@ -41,15 +37,7 @@ export default function BuyNowButton({
                 return;
             }
 
-            // Store custom tailoring info in localStorage if applicable
-            if (isCustomTailored) {
-                const customTailoringKey = `custom-tailoring-${idToUse}`;
-                localStorage.setItem(customTailoringKey, JSON.stringify({
-                    isCustomTailored: true,
-                    customSize: customSize || 'CUSTOM TAILORED',
-                    timestamp: Date.now()
-                }));
-            }
+
 
             await addItem(idToUse, quantity);
             // Redirect to checkout page after adding item

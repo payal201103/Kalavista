@@ -35,61 +35,6 @@ export default function CheckoutPage() {
   const [customer, setCustomer] = useState<ShopifyCustomer | null>(null);
   const customerManager = CustomerManager.getInstance();
 
-  // Memoize custom tailoring info for all cart items to avoid localStorage reads on every render
-  const customTailoringData = useMemo(() => {
-    if (typeof window === 'undefined' || cartItems.length === 0) return new Map();
-
-    const dataMap = new Map<string, {
-      customTailoringInfo: {
-        isCustomTailored: boolean;
-        customSize?: string;
-        customSizes?: Array<{ uniqueId: string; customSize: string; timestamp: number }>;
-      } | null;
-      customSizes: string[];
-    }>();
-
-    cartItems.forEach((item) => {
-      try {
-        const lineItemKey = `custom-tailoring-${item.id}`;
-        const variantKey = `custom-tailoring-${item.variantId}`;
-
-        let customTailoringInfo: {
-          isCustomTailored: boolean;
-          customSize?: string;
-          customSizes?: Array<{ uniqueId: string; customSize: string; timestamp: number }>;
-        } | null = null;
-        let customSizes: string[] = [];
-
-        const lineItemData = localStorage.getItem(lineItemKey);
-        if (lineItemData) {
-          customTailoringInfo = JSON.parse(lineItemData);
-          if (customTailoringInfo?.customSizes && Array.isArray(customTailoringInfo.customSizes)) {
-            customSizes = customTailoringInfo.customSizes.map((s: { customSize: string }) => s.customSize);
-          } else if (customTailoringInfo?.customSize) {
-            customSizes = [customTailoringInfo.customSize];
-          }
-        } else {
-          const variantData = localStorage.getItem(variantKey);
-          if (variantData) {
-            customTailoringInfo = JSON.parse(variantData);
-            if (customTailoringInfo?.customSize) {
-              customSizes = [customTailoringInfo.customSize];
-            }
-          }
-        }
-
-        dataMap.set(item.id, { customTailoringInfo, customSizes });
-      } catch (error) {
-        if (process.env.NODE_ENV === 'development') {
-          console.warn('Failed to read custom tailoring info:', error);
-        }
-        dataMap.set(item.id, { customTailoringInfo: null, customSizes: [] });
-      }
-    });
-
-    return dataMap;
-  }, [cartItems]);
-
   // Form validation
   const isFormValid = useMemo(() => {
     return (
@@ -215,7 +160,7 @@ export default function CheckoutPage() {
       createRazorpayOrder({
         amount: razorpayOrderResult.order.amount,
         currency: razorpayOrderResult.order.currency,
-        name: 'My Store',
+        name: 'Kalavista',
         description: `Order for ${cartItems.length} item(s)`,
         order_id: razorpayOrderResult.order.id,
         prefill: {
@@ -259,37 +204,6 @@ export default function CheckoutPage() {
         country: 'IN', // Default to India, can be made configurable
       };
 
-      // Check if any cart items have custom tailoring and collect custom size info
-      // Use the memoized customTailoringData instead of reading from localStorage again
-      const customTailoringInfo: Array<{ variantId: string; productTitle: string; customSize: string }> = [];
-      let hasCustomTailoring = false;
-
-      cartItems.forEach(item => {
-        const tailoringData = customTailoringData.get(item.id);
-        if (tailoringData?.customTailoringInfo) {
-          hasCustomTailoring = true;
-          const { customTailoringInfo: data, customSizes } = tailoringData;
-
-          // Handle both old format (single customSize) and new format (array of customSizes)
-          if (customSizes.length > 0) {
-            customSizes.forEach((customSize: string) => {
-              customTailoringInfo.push({
-                variantId: item.variantId,
-                productTitle: item.title,
-                customSize: customSize || 'CUSTOM TAILORED'
-              });
-            });
-          } else if (data.customSize) {
-            // Single custom size (legacy format)
-            customTailoringInfo.push({
-              variantId: item.variantId,
-              productTitle: item.title,
-              customSize: data.customSize || 'CUSTOM TAILORED'
-            });
-          }
-        }
-      });
-
       const verificationResponse = await fetch('/api/razorpay/verify-payment', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -300,27 +214,13 @@ export default function CheckoutPage() {
           cart_id: cart.id,
           email: formData.email,
           shipping_address: shippingAddress,
-          billing_address: shippingAddress, // Using same address for billing
-          hasCustomTailoring,
-          customTailoringInfo,
+          billing_address: shippingAddress,
         }),
       });
 
       const verificationResult = await verificationResponse.json();
 
       if (verificationResult.success && verificationResult.order) {
-        // Clean up custom tailoring localStorage entries after successful order
-        if (typeof window !== 'undefined') {
-          cartItems.forEach(item => {
-            const customTailoringKey = `custom-tailoring-${item.variantId}`;
-            try {
-              localStorage.removeItem(customTailoringKey);
-            } catch (error) {
-              console.warn('Failed to remove custom tailoring data from localStorage:', error);
-            }
-          });
-        }
-
         // Store full order data in sessionStorage to avoid re-fetching
         if (verificationResult.orderData) {
           sessionStorage.setItem(`order-${verificationResult.order.orderNumber}`, JSON.stringify(verificationResult.orderData));
@@ -492,18 +392,6 @@ export default function CheckoutPage() {
             <div className="rounded-2xl border border-gray-200 p-6 shadow-inner">
               <div className="space-y-4 mb-4">
                 {cartItems.map((item) => {
-                  const sizeOption = item.selectedOptions.find(opt => opt.name.toLowerCase() === 'size');
-                  const otherOptions = item.selectedOptions.filter(opt => opt.name.toLowerCase() !== 'size');
-
-                  // Get pre-computed custom tailoring data
-                  const tailoringData = customTailoringData.get(item.id) || { customTailoringInfo: null, customSizes: [] };
-                  const { customSizes } = tailoringData;
-
-                  // Calculate regular sizes: total quantity - custom sizes count
-                  const hasCustomSizes = customSizes.length > 0;
-                  const regularSizeCount = hasCustomSizes ? item.quantity - customSizes.length : 0;
-                  const displaySize = sizeOption?.value;
-
                   return (
                     <div key={item.id} className="bg-white rounded-lg border border-gray-200 p-4">
                       <div className="flex gap-4">
@@ -525,66 +413,6 @@ export default function CheckoutPage() {
                           <h3 className="font-semibold text-gray-900 text-sm mb-2 line-clamp-2">
                             {item.title}
                           </h3>
-
-                          {/* Variant Information */}
-                          {(item.selectedOptions.length > 0 || hasCustomSizes || regularSizeCount > 0) && (
-                            <div className="flex flex-col gap-1.5 mb-2">
-                              {/* Display Custom Sizes */}
-                              {hasCustomSizes && (
-                                <div className="flex flex-col gap-1">
-                                  <span className="text-xs text-gray-600 font-jost">Custom Sizes ({customSizes.length}):</span>
-                                  <div className="flex flex-col gap-0.5 pl-2">
-                                    {customSizes.map((size: string, idx: number) => (
-                                      <div key={idx} className="flex items-center gap-1.5">
-                                        <span className="text-xs text-gray-500 font-jost">•</span>
-                                        <span className="text-xs font-medium text-gray-800 font-jost">
-                                          {size}
-                                        </span>
-                                      </div>
-                                    ))}
-                                  </div>
-                                </div>
-                              )}
-
-                              {/* Display Regular Sizes - calculated from quantity difference */}
-                              {regularSizeCount > 0 && displaySize && (
-                                <div className="flex flex-col gap-1">
-                                  <span className="text-xs text-gray-600 font-jost">Regular Sizes ({regularSizeCount}):</span>
-                                  <div className="flex flex-col gap-0.5 pl-2">
-                                    {Array.from({ length: regularSizeCount }).map((_, idx) => (
-                                      <div key={idx} className="flex items-center gap-1.5">
-                                        <span className="text-xs text-gray-500 font-jost">•</span>
-                                        <span className="text-xs font-medium text-gray-800 font-jost">
-                                          {displaySize}
-                                        </span>
-                                      </div>
-                                    ))}
-                                  </div>
-                                </div>
-                              )}
-
-                              {/* Display regular size if no custom sizes tracked but sizeOption exists */}
-                              {!hasCustomSizes && regularSizeCount === 0 && displaySize && (
-                                <div className="flex items-center gap-2">
-                                  <span className="text-xs text-gray-600 font-jost">Size:</span>
-                                  <span className="text-xs font-medium text-gray-800 font-jost">
-                                    {displaySize}
-                                  </span>
-                                </div>
-                              )}
-
-                              {otherOptions.map((option, idx) => (
-                                <div key={idx} className="flex items-center gap-2">
-                                  <span className="text-xs text-gray-600 font-jost capitalize">
-                                    {option.name}:
-                                  </span>
-                                  <span className="text-xs font-medium text-gray-800 font-jost">
-                                    {option.value}
-                                  </span>
-                                </div>
-                              ))}
-                            </div>
-                          )}
 
                           <div className="flex justify-between items-center mt-2">
                             <span className="text-xs text-gray-500">Qty: {item.quantity}</span>

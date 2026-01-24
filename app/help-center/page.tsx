@@ -4,13 +4,13 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import Link from 'next/link';
 export const metadata: Metadata = {
-  title: 'Help Center - My Store',
+  title: 'Help Center - Kalavista',
   description: 'Find answers to common questions and get help with your orders, shipping, returns, and more.',
   keywords: ['help', 'support', 'faq', 'customer service', 'assistance'],
 };
 
 export default function HelpCenterPage() {
-  const storeName = 'My Store';
+  const storeName = 'Kalavista';
   const faqCategories = [
     {
       title: 'Orders & Payment',
@@ -64,12 +64,8 @@ export default function HelpCenterPage() {
       ]
     },
     {
-      title: 'Products & Sizing',
+      title: 'Products',
       questions: [
-        {
-          q: 'How do I find my size?',
-          a: 'Check our Size Guide page for detailed measurements and fitting tips for all product categories.'
-        },
         {
           q: 'Are your products authentic?',
           a: 'Yes, all products sold on our store are 100% authentic and sourced directly from authorized retailers.'
@@ -102,9 +98,6 @@ export default function HelpCenterPage() {
             </Button>
             <Button asChild variant="outline">
               <Link href="/shipping-info">Shipping Info</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link href="/size-guide">Size Guide</Link>
             </Button>
           </div>
         </div>
