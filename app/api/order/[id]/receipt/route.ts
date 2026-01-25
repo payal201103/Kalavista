@@ -7,10 +7,10 @@ import { escapeHtml } from '@/lib/utils/escapeHtml';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ orderId: string }> }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { orderId } = await params;
+    const { id: orderId } = await params;
     const requestedOrderNumber = parseInt(orderId, 10);
 
     if (isNaN(requestedOrderNumber)) {
