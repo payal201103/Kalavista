@@ -27,7 +27,7 @@ export default function FaqSection() {
     ];
 
     return (
-        <div className="container mx-auto px-4 sm:px-6 border mb-12 rounded-xl lg:px-8 py-12 
+        <div className="mx-4 md:mx-6 lg:container lg:mx-auto px-4 md:px-6 border mb-12 rounded-xl lg:px-8 py-12 
                         flex flex-col items-center justify-center lg:flex-row gap-10 lg:gap-20">
 
             {/* Left Text */}

@@ -98,7 +98,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     <>
       <div className="w-full">
         <Suspense fallback={
-          <div className="w-full h-[200px] sm:h-[300px] lg:h-[700px] bg-gray-200 animate-pulse rounded-b-2xl" />
+          <div className="w-full h-[200px] md:h-[300px] lg:h-[700px] bg-gray-200 animate-pulse rounded-b-2xl" />
         }>
           <Banner />
         </Suspense>

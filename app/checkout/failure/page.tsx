@@ -33,7 +33,7 @@ function CheckoutFailurePage() {
 
   return (
     <div className="min-h-screen bg-gray-50 py-8">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
         {/* Error Header */}
         <div className="text-center mb-8">
           <div className="flex justify-center mb-6">
@@ -199,14 +199,14 @@ function CheckoutFailurePage() {
               <li>Shipping address details</li>
             </ul>
             
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col md:flex-row gap-3">
               <Link href="/contact" className="flex-1">
                 <Button className="w-full">
                   <Mail className="h-4 w-4 mr-2" />
                   Contact Support
                 </Button>
               </Link>
-              <a href="mailto:support@example.com" className="flex-1">
+              <a href="mailto:kalavista.official@gmail.com" className="flex-1">
                 <Button variant="outline" className="w-full">
                   <Mail className="h-4 w-4 mr-2" />
                   Email Support
@@ -223,15 +223,15 @@ function CheckoutFailurePage() {
         </Card>
 
         {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8 mb-8">
+        <div className="flex flex-col md:flex-row gap-4 justify-center mt-8 mb-8">
           <Link href="/">
-            <Button variant="outline" size="lg" className="w-full sm:w-auto">
+            <Button variant="outline" size="lg" className="w-full md:w-auto">
               <ArrowLeft className="h-4 w-4 mr-2" />
               Return to Home
             </Button>
           </Link>
           <Link href="/shop">
-            <Button variant="outline" size="lg" className="w-full sm:w-auto">
+            <Button variant="outline" size="lg" className="w-full md:w-auto">
               Continue Shopping
             </Button>
           </Link>

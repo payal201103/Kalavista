@@ -195,7 +195,7 @@ export default function TrackOrderPage() {
         {/* Tracking Form */}
         <Card className="mb-8">
           <CardContent className="p-6">
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1">
                 <Input
                   placeholder="Enter your tracking number (e.g., TRK123456789)"
@@ -208,7 +208,7 @@ export default function TrackOrderPage() {
               <Button 
                 onClick={handleTrackPackage} 
                 disabled={isLoading}
-                className="sm:px-8"
+                className="md:px-8"
               >
                 {isLoading ? (
                   <>
@@ -378,7 +378,7 @@ export default function TrackOrderPage() {
                     <p className="text-sm text-muted-foreground mb-3">
                       You can also track your package directly on the carrier's website for additional details.
                     </p>
-                    <Button variant="outline" className="w-full sm:w-auto">
+                    <Button variant="outline" className="w-full md:w-auto">
                       <ExternalLink className="h-4 w-4 mr-2" />
                       Visit {trackingData.carrier} Website
                     </Button>
@@ -392,7 +392,7 @@ export default function TrackOrderPage() {
                       </div>
                       <div className="flex items-center gap-2">
                         <Mail className="h-4 w-4" />
-                        <span>support@{storeName}.com</span>
+                        <span>kalavista.official@gmail.com</span>
                       </div>
                       <p className="text-muted-foreground mt-2">
                         Monday - Friday: 9 AM - 6 PM EST
@@ -434,7 +434,7 @@ export default function TrackOrderPage() {
                 <div>
                   <h4 className="font-medium mb-2">Contact Customer Service</h4>
                   <p className="text-sm text-muted-foreground">
-                    Can't find your tracking number? Contact us at 1-800-123-4567 or support@{storeName}.com.
+                    Can't find your tracking number? Contact us at 1-800-123-4567 or kalavista.official@gmail.com.
                   </p>
                 </div>
               </div>

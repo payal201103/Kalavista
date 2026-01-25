@@ -4,7 +4,7 @@ import ModelSection from '../ModelSection';
 export default function ColorKit() {
     return (
         <section className="my-10">
-            <div className="relative bg-[#EBEBEB] rounded-3xl mx-4 sm:mx-10 lg:mx-20 p-6">
+            <div className="relative bg-[#EBEBEB] rounded-3xl mx-4 md:mx-10 lg:mx-20 p-6">
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 

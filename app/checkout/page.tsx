@@ -280,7 +280,7 @@ export default function CheckoutPage() {
         <div className="w-full max-w-5xl bg-white rounded-2xl shadow-2xl p-8 grid grid-cols-1 md:grid-cols-2 gap-10">
           {/* Left Side: Shipping Info */}
           <div>
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 mb-6">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-4 mb-6">
               <h2 className="text-2xl font-bold font-cardo text-gray-800">Shipping Information</h2>
               {customer && (
                 <div className="text-sm text-gray-600 font-jost break-words min-w-0">

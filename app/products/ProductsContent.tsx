@@ -206,7 +206,7 @@ function ProductsContent() {
             <div className="h-96 bg-gray-200 rounded animate-pulse"></div>
           </div>
           <div className="lg:col-span-3">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[...Array(6)].map((_, i) => (
                 <div key={i} className="h-96 bg-gray-200 rounded animate-pulse"></div>
               ))}
@@ -317,7 +317,7 @@ function ProductsContent() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
                 {currentProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}

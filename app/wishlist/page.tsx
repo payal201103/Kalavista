@@ -12,18 +12,18 @@ export default function WishlistPage() {
 
     if (wishlistItems.length === 0) {
         return (
-            <div className="container mx-auto px-4 py-8 sm:py-16 min-h-[calc(100vh-200px)]">
+            <div className="container mx-auto px-4 py-8 md:py-16 min-h-[calc(100vh-200px)]">
                 <div className="max-w-2xl mx-auto text-center">
-                    <div className="mb-6 sm:mb-8">
-                        <Heart className="h-16 w-16 sm:h-24 sm:w-24 mx-auto text-gray-300 mb-3 sm:mb-4" />
-                        <h1 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">Your Wishlist is Empty</h1>
-                        <p className="text-sm sm:text-base text-gray-600 mb-6 sm:mb-8">
+                    <div className="mb-6 md:mb-8">
+                        <Heart className="h-16 w-16 md:h-24 md:w-24 mx-auto text-gray-300 mb-3 md:mb-4" />
+                        <h1 className="text-2xl md:text-3xl font-bold mb-3 md:mb-4">Your Wishlist is Empty</h1>
+                        <p className="text-sm md:text-base text-gray-600 mb-6 md:mb-8">
                             Start adding items you love to your wishlist and shop them later!
                         </p>
                     </div>
-                    <Button asChild size="lg" className="rounded-full bg-[#323232] text-white w-full sm:w-auto">
+                    <Button asChild size="lg" className="rounded-full bg-[#323232] text-white w-full md:w-auto">
                         <Link href="/shop">
-                            <ShoppingBag className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+                            <ShoppingBag className="mr-2 h-4 w-4 md:h-5 md:w-5" />
                             Browse Products
                         </Link>
                     </Button>
@@ -33,11 +33,11 @@ export default function WishlistPage() {
     }
 
     return (
-        <div className="px-3 sm:px-4 py-6 sm:py-8 min-h-[calc(100vh-200px)]">
+        <div className="px-3 md:px-4 py-6 md:py-8 min-h-[calc(100vh-200px)]">
             {/* Header */}
-            <div className="flex justify-center lg:mx-20 border-b items-center mb-6 sm:mb-8">
-                <div className='flex items-center justify-center py-6 sm:py-10'>
-                    <h1 className="text-[#B50141] font-barlow text-3xl sm:text-4xl lg:text-5xl font-semibold">Wishlist</h1>
+            <div className="flex justify-center lg:mx-20 border-b items-center mb-6 md:mb-8">
+                <div className='flex items-center justify-center py-6 md:py-10'>
+                    <h1 className="text-[#B50141] font-barlow text-3xl md:text-4xl lg:text-5xl font-semibold">Wishlist</h1>
                 </div>
             </div>
 
@@ -49,11 +49,11 @@ export default function WishlistPage() {
                 </div>
             </div>
 
-            <div className="container mx-auto space-y-3 sm:space-y-4">
+            <div className="container mx-auto space-y-3 md:space-y-4">
                 {wishlistItems.map((item) => (
                     <div
                         key={item.id}
-                        className="border rounded-lg md:rounded-none md:border-0 md:border-b p-3 sm:p-4 md:p-0 md:pb-4"
+                        className="border rounded-lg md:rounded-none md:border-0 md:border-b p-3 md:p-0 md:pb-4"
                     >
                         <div className="md:hidden">
                             <div className="flex gap-3 mb-3">
@@ -81,16 +81,16 @@ export default function WishlistPage() {
 
                                 <div className="flex-1 min-w-0">
                                     <Link href={`/products/${item.handle}`}>
-                                        <h3 className="font-bangers text-base sm:text-lg text-[#323232] line-clamp-2 hover:underline mb-1">
+                                        <h3 className="font-bangers text-base md:text-lg text-[#323232] line-clamp-2 hover:underline mb-1">
                                             {item.title}
                                         </h3>
                                     </Link>
                                     {item.variant && (
-                                        <p className="text-xs sm:text-sm text-gray-600 mb-2">
+                                        <p className="text-xs md:text-sm text-gray-600 mb-2">
                                             {item.variant}
                                         </p>
                                     )}
-                                    <p className="text-base sm:text-lg font-bold text-[#323232]">{item.price}</p>
+                                    <p className="text-base md:text-lg font-bold text-[#323232]">{item.price}</p>
                                 </div>
                             </div>
                             <div className="flex gap-2">
@@ -185,12 +185,12 @@ export default function WishlistPage() {
             </div>
 
             {/* Action Buttons */}
-            <div className="container mx-auto mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-0 sm:justify-between sm:items-center">
+            <div className="container mx-auto mt-6 md:mt-8 flex flex-col md:flex-row gap-3 md:gap-0 md:justify-between md:items-center">
                 <Button
                     asChild
                     variant="outline"
                     size="lg"
-                    className="rounded-full w-full sm:w-auto order-2 sm:order-1"
+                    className="rounded-full w-full md:w-auto order-2 md:order-1"
                 >
                     <Link href="/shop">
                         Continue Shopping
@@ -206,7 +206,7 @@ export default function WishlistPage() {
                                 clearWishlist();
                             }
                         }}
-                        className="rounded-full text-red-600 hover:text-red-700 hover:bg-red-50 w-full sm:w-auto order-1 sm:order-2"
+                        className="rounded-full text-red-600 hover:text-red-700 hover:bg-red-50 w-full md:w-auto order-1 md:order-2"
                     >
                         <Trash2 className="h-4 w-4 mr-2" />
                         Clear All

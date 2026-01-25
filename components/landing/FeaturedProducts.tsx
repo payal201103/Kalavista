@@ -11,7 +11,7 @@ export default async function FeaturedProducts() {
 
         return (
             <section className="py-16">
-                <div className="mx-4 sm:mx-10 lg:mx-20 px-4">
+                <div className="mx-4 md:mx-10 lg:mx-20 px-4">
                     {/* Header Section */}
                     <div
                         className="
@@ -22,7 +22,7 @@ export default async function FeaturedProducts() {
                     >
                         {/* Title + Subtitle */}
                         <div className="text-center md:text-start">
-                            <h2 className="text-4xl sm:text-4xl font-normal text-[#B50141] font-bangers mb-2">
+                            <h2 className="text-4xl md:text-4xl font-normal text-[#B50141] font-bangers mb-2">
                                 Newest Selections
                             </h2>
                             <p className="text-muted-foreground font-comicNeue text-base max-w-xl mx-auto md:mx-0">
@@ -35,7 +35,7 @@ export default async function FeaturedProducts() {
                             <Button
                                 asChild
                                 size="lg"
-                                className="w-full sm:w-auto md:w-auto"
+                                className="w-full md:w-auto"
                             >
                                 <Link href="/shop">View All Products</Link>
                             </Button>
@@ -43,7 +43,7 @@ export default async function FeaturedProducts() {
                     </div>
 
                     {/* Product Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {products.map((product) => (
                             <ProductCard key={product.id} product={product} />
                         ))}

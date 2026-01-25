@@ -96,7 +96,7 @@ function SearchPageContent() {
 
   return (
     <div className="min-h-screen py-8 md:py-12">
-      <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-20">
+      <div className="container mx-auto px-4 md:px-12 lg:px-20">
         {/* Search Header */}
         <div className="mb-8">
           <h1 className="text-3xl md:text-4xl font-serif text-[#3a2e2a] tracking-wide mb-6">
@@ -174,7 +174,7 @@ function SearchPageContent() {
                             Collections ({results.collections.length})
                           </h2>
                         </div>
-                        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
                           {results.collections.map((collection) => (
                             <Link
                               key={collection.id}
@@ -223,7 +223,7 @@ function SearchPageContent() {
                             Products ({results.products.length})
                           </h2>
                         </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
                           {results.products.map((product) => (
                       <ProductCard key={product.id} product={product} />
                     ))}

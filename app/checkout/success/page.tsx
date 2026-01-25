@@ -191,7 +191,7 @@ function CheckoutSuccessPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 py-8">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
         {/* Success Header */}
         <div className="text-center mb-8">
           <div className="flex justify-center mb-6">
@@ -406,19 +406,19 @@ function CheckoutSuccessPage() {
         </div>
 
         {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mt-12 mb-8">
+        <div className="flex flex-col md:flex-row gap-4 justify-center mt-12 mb-8">
           <Link href="/">
-            <Button variant="outline" size="lg" className="w-full sm:w-auto">
+            <Button variant="outline" size="lg" className="w-full md:w-auto">
               <ArrowLeft className="h-4 w-4 mr-2" />
               Continue Shopping
             </Button>
           </Link>
           <Link href="/orders">
-            <Button size="lg" className="w-full sm:w-auto">
+            <Button size="lg" className="w-full md:w-auto">
               View Order History
             </Button>
           </Link>
-          <Button variant="outline" size="lg" className="w-full sm:w-auto">
+          <Button variant="outline" size="lg" className="w-full md:w-auto">
             <Download className="h-4 w-4 mr-2" />
             Download Receipt
           </Button>
@@ -430,7 +430,7 @@ function CheckoutSuccessPage() {
           <p className="text-gray-600 mb-4">
             Our customer service team is here to help with any questions about your order.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <div className="flex flex-col md:flex-row gap-3 justify-center">
             <Link href="/support">
               <Button variant="outline" size="sm">
                 Contact Support
