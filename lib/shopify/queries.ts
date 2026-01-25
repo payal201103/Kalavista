@@ -1587,7 +1587,6 @@ export const GET_ORDER_QUERY = `
         processedAt
         fulfillmentStatus
         financialStatus
-        cancelledAt
         cancelReason
         totalPrice {
           amount
@@ -1702,14 +1701,6 @@ export const GET_ORDER_QUERY = `
           country
           zip
           phone
-        }
-        fulfillments(first: 10) {
-          trackingCompany
-          trackingInfo {
-            number
-            url
-          }
-          trackingUrls
         }
         statusUrl
       }
