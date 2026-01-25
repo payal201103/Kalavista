@@ -264,7 +264,6 @@ export async function getCustomerOrders(customerAccessToken: string): Promise<Cu
                 processedAt
                 fulfillmentStatus
                 financialStatus
-                cancelledAt
                 cancelReason
                 totalPrice {
                   amount
@@ -379,14 +378,6 @@ export async function getCustomerOrders(customerAccessToken: string): Promise<Cu
                   country
                   zip
                   phone
-                }
-                fulfillments(first: 10) {
-                  trackingCompany
-                  trackingInfo {
-                    number
-                    url
-                  }
-                  trackingUrls
                 }
                 statusUrl
               }

@@ -1,4 +1,3 @@
-//checkout/success/page.tsx
 'use client';
 
 import { useState, useEffect, Suspense } from 'react';
@@ -8,12 +7,14 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
-import { CheckCircle, Package, Truck, Mail, Download, ArrowLeft, ExternalLink, MapPin, Phone, User } from 'lucide-react';
+import { CheckCircle, Package, Truck, Mail, ArrowLeft, ExternalLink, MapPin, Phone, User } from 'lucide-react';
 import Image from 'next/image';
+import DownloadReceiptButton from '@/components/DownloadReceiptButton';
+import { OrderSuccessSkeleton } from '@/components/OrderSuccessSkeleton';
 
 interface Order {
   id: string;
-  name: string;
+  name: string; // This is the order number like "DX1262"
   email: string;
   createdAt: string;
   totalPrice: { amount: string; currencyCode: string };
@@ -64,6 +65,7 @@ interface Order {
   currencyCode: string;
   fulfillmentStatus: string;
   financialStatus: string;
+  statusUrl?: string;
 }
 
 const formatDate = (dateString: string) => {
@@ -87,7 +89,7 @@ const formatPrice = (amount: string, currencyCode: string = 'INR') => {
 function CheckoutSuccessPage() {
   const searchParams = useSearchParams();
   const orderId = searchParams.get('orderId');
-
+  
   const [order, setOrder] = useState<Order | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -102,15 +104,93 @@ function CheckoutSuccessPage() {
     // Fetch real order data from API using numeric order ID
     const fetchOrderData = async () => {
       try {
-        const response = await fetch(`/api/order/${orderId}`);
+        // First, check if order data is in sessionStorage (from order creation)
+        const storedOrderData = typeof window !== 'undefined' 
+          ? sessionStorage.getItem(`order-${orderId}`)
+          : null;
 
+        if (storedOrderData) {
+          try {
+            const orderData = JSON.parse(storedOrderData);
+            // Transform the stored order data to match our interface
+            const transformedOrder: Order = {
+              id: orderData.id,
+              name: orderData.name,
+              email: orderData.email,
+              createdAt: orderData.createdAt,
+              totalPrice: orderData.totalPrice,
+              totalTax: orderData.totalTax,
+              totalDiscounts: orderData.totalDiscounts,
+              shippingAddress: orderData.shippingAddress,
+              billingAddress: orderData.billingAddress,
+              lineItems: orderData.lineItems.map((item: any) => ({
+                id: item.id,
+                title: item.title,
+                quantity: item.quantity,
+                variant: {
+                  id: item.variant.id,
+                  title: item.variant.title,
+                  price: item.variant.price,
+                  image: item.variant.image || undefined,
+                  product: item.variant.product || { 
+                    id: item.variant.id, 
+                    title: item.title, 
+                    handle: item.title.toLowerCase().replace(/\s+/g, '-') 
+                  }
+                },
+                originalUnitPriceSet: item.originalUnitPriceSet
+              })),
+              currencyCode: orderData.currencyCode,
+              fulfillmentStatus: orderData.fulfillmentStatus,
+              financialStatus: orderData.financialStatus || 'PAID'
+            };
+            
+            setOrder(transformedOrder);
+            setIsLoading(false);
+            // Clean up sessionStorage after using it
+            sessionStorage.removeItem(`order-${orderId}`);
+            return;
+          } catch (parseError) {
+            console.error('Error parsing stored order data:', parseError);
+            // Fall through to API fetch
+          }
+        }
+
+        // If not in sessionStorage, fetch from API
+        // Get customer access token from localStorage
+        let customerAccessToken: string | null = null;
+        if (typeof window !== 'undefined') {
+          try {
+            customerAccessToken = localStorage.getItem('shopify-customer-token');
+          } catch (error) {
+            
+            console.warn('Failed to get customer token from localStorage:', error);
+          }
+        }
+
+        if (!customerAccessToken) {
+          setError('Please log in to view your order details');
+          setIsLoading(false);
+          return;
+        }
+
+        // Get order key from URL if available
+        const orderKey = searchParams.get('key') || '';
+        
+        const url = `/api/order/${orderId}${orderKey ? `?key=${orderKey}` : ''}`;
+        const response = await fetch(url, {
+          headers: {
+            'Authorization': `Bearer ${customerAccessToken}`,
+          },
+        });
+        
         if (!response.ok) {
           const errorData = await response.json();
           throw new Error(errorData.error || `HTTP ${response.status}`);
         }
-
+        
         const orderData = await response.json();
-
+        
         // Transform the API response to match our interface
         const transformedOrder: Order = {
           id: orderData.id,
@@ -131,19 +211,20 @@ function CheckoutSuccessPage() {
               title: item.variant.title,
               price: item.variant.price,
               image: item.variant.image || undefined,
-              product: item.variant.product || {
-                id: item.variant.id,
-                title: item.title,
-                handle: item.title.toLowerCase().replace(/\s+/g, '-')
+              product: item.variant.product || { 
+                id: item.variant.id, 
+                title: item.title, 
+                handle: item.title.toLowerCase().replace(/\s+/g, '-') 
               }
             },
             originalUnitPriceSet: item.originalUnitPriceSet
           })),
           currencyCode: orderData.currencyCode,
           fulfillmentStatus: orderData.fulfillmentStatus,
-          financialStatus: orderData.financialStatus || 'PAID'
+          financialStatus: orderData.financialStatus || 'PAID',
+          statusUrl: orderData.statusUrl
         };
-
+        
         setOrder(transformedOrder);
         setIsLoading(false);
       } catch (error) {
@@ -154,17 +235,10 @@ function CheckoutSuccessPage() {
     };
 
     fetchOrderData();
-  }, [orderId]);
+  }, [orderId, searchParams]);
 
   if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading order details...</p>
-        </div>
-      </div>
-    );
+    return <OrderSuccessSkeleton />;
   }
 
   if (error || !order) {
@@ -199,23 +273,23 @@ function CheckoutSuccessPage() {
               <CheckCircle className="h-12 w-12 text-green-600" />
             </div>
           </div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="text-4xl font-bold text-[#433939] font-cardo mb-4">
             Thank you for your order!
           </h1>
-          <p className="text-gray-600 mb-6 text-lg">
+          <p className="ttext-[#433939] mb-6 text-lg font-jost">
             Your order has been confirmed and will be shipped soon.
           </p>
           <div className="flex items-center justify-center space-x-4 text-sm">
-            <Badge variant="outline" className="px-4 py-2 text-base">
+            <Badge variant="outline" className="px-4 py-2 text-base text-[#433939] font-jost">
               Order {order.name}
             </Badge>
-            <span className="text-gray-500">•</span>
-            <span className="text-gray-600 flex items-center">
+            <span className="text-[#433939]">•</span>
+            <span className="text-[#433939] flex items-center font-jost">
               <Mail className="h-4 w-4 mr-1" />
               Confirmation sent to {order.email}
             </span>
           </div>
-          <p className="text-sm text-gray-500 mt-2">
+          <p className="text-sm text-gray-500 font-jost mt-2">
             {formatDate(order.createdAt)}
           </p>
         </div>
@@ -227,7 +301,7 @@ function CheckoutSuccessPage() {
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
                   <Package className="h-5 w-5" />
-                  <span>Order Items</span>
+                  <span className='text-[#433939] font-figtree'>Order Items</span>
                   <Badge variant="secondary" className="ml-auto">
                     {order.lineItems.length} item{order.lineItems.length !== 1 ? 's' : ''}
                   </Badge>
@@ -236,7 +310,16 @@ function CheckoutSuccessPage() {
               <CardContent>
                 <div className="space-y-4">
                   {order.lineItems.map((item, index) => (
-                    <div key={item.id} className="flex items-center space-x-4 p-4 border rounded-lg">
+                    <div
+                      key={typeof item === 'object' && item !== null && 'id' in item && item.id
+                        ? item.id
+                        : typeof item === 'object' && item !== null && 'variant' in item && item.variant && item.variant.id
+                          ? item.variant.id
+                          : typeof item === 'object' && item !== null && 'title' in item && item.title
+                            ? item.title + '-' + index
+                            : index}
+                      className="flex items-center space-x-4 p-4 border rounded-lg"
+                    >
                       <div className="relative w-20 h-20 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
                         {item.variant.image ? (
                           <Image
@@ -255,13 +338,13 @@ function CheckoutSuccessPage() {
                         <h4 className="font-semibold text-gray-900 truncate">{item.title}</h4>
                         <p className="text-sm text-gray-600">
                           {item.variant.title !== 'Default Title' && (
-                            <span className="capitalize">{item.variant.title}</span>
+                            <span className="capitalize font-jost text-[#433939]">{item.variant.title}</span>
                           )}
                         </p>
                         <p className="text-sm text-gray-500">Qty: {item.quantity}</p>
                       </div>
                       <div className="text-right">
-                        <p className="font-semibold text-lg">
+                        <p className="font-semibold text-[#433939] text-lg">
                           {formatPrice(
                             (parseFloat(item.originalUnitPriceSet.shopMoney.amount) * item.quantity).toString(),
                             order.currencyCode
@@ -280,29 +363,29 @@ function CheckoutSuccessPage() {
             {/* Shipping Address */}
             <Card className="mt-6">
               <CardHeader>
-                <CardTitle className="flex items-center space-x-2">
+                <CardTitle className="flex items-center text-[#433939] space-x-2">
                   <Truck className="h-5 w-5" />
-                  <span>Shipping Address</span>
+                  <span className='font-figtree text-[#433939]'>Shipping Address</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="flex items-start space-x-3">
                   <MapPin className="h-5 w-5 text-gray-400 mt-0.5" />
                   <div>
-                    <p className="font-medium">
+                    <p className="font-medium font-jost text-[#433939]">
                       {order.shippingAddress.firstName} {order.shippingAddress.lastName}
                     </p>
                     {order.shippingAddress.company && (
                       <p className="text-gray-600">{order.shippingAddress.company}</p>
                     )}
-                    <p className="text-gray-600">
+                    <p className="text-gray-600 font-jost">
                       {order.shippingAddress.address1}
                       {order.shippingAddress.address2 && `, ${order.shippingAddress.address2}`}
                     </p>
-                    <p className="text-gray-600">
+                    <p className="text-gray-600 font-jost">
                       {order.shippingAddress.city}, {order.shippingAddress.provinceCode} {order.shippingAddress.zip}
                     </p>
-                    <p className="text-gray-600">{order.shippingAddress.countryCodeV2}</p>
+                    <p className="text-gray-600 font-jost">{order.shippingAddress.countryCodeV2}</p>
                     {order.shippingAddress.phone && (
                       <p className="text-gray-600 flex items-center mt-1">
                         <Phone className="h-4 w-4 mr-1" />
@@ -316,34 +399,34 @@ function CheckoutSuccessPage() {
           </div>
 
           {/* Order Summary */}
-          <div className="lg:col-span-1">
-            <Card className="sticky top-8">
+          <div className="lg:col-span-1 sticky top-8">
+            <Card>
               <CardHeader>
-                <CardTitle>Order Summary</CardTitle>
+                <CardTitle className='font-figtree text-[#433939]'>Order Summary</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-3">
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Subtotal</span>
+                    <span className="text-gray-600 font-jost">Subtotal</span>
                     <span>{formatPrice(subtotal.toString(), order.currencyCode)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Shipping</span>
-                    <span className="text-green-600">Free</span>
+                    <span className="text-gray-600 font-jost">Shipping</span>
+                    <span className="text-green-600 font-jost">Free</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Tax</span>
+                    <span className="text-gray-600 font-jost">Tax</span>
                     <span>{formatPrice(order.totalTax.amount, order.currencyCode)}</span>
                   </div>
                   {parseFloat(order.totalDiscounts.amount) > 0 && (
                     <div className="flex justify-between text-green-600">
-                      <span>Discount</span>
+                      <span className='font-jost text-[#433939]'>Discount</span>
                       <span>-{formatPrice(order.totalDiscounts.amount, order.currencyCode)}</span>
                     </div>
                   )}
                   <Separator />
                   <div className="flex justify-between text-lg font-semibold">
-                    <span>Total</span>
+                    <span className='font-jost'>Total</span>
                     <span>{formatPrice(order.totalPrice.amount, order.currencyCode)}</span>
                   </div>
                 </div>
@@ -352,13 +435,13 @@ function CheckoutSuccessPage() {
 
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-600">Payment Status</span>
+                    <span className="text-sm text-gray-600 font-jost">Payment Status</span>
                     <Badge variant="default" className="bg-green-100 text-green-800">
                       {order.financialStatus}
                     </Badge>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-600">Fulfillment Status</span>
+                    <span className="text-sm text-gray-600 font-jost">Fulfillment Status</span>
                     <Badge variant="outline">
                       {order.fulfillmentStatus}
                     </Badge>
@@ -418,10 +501,17 @@ function CheckoutSuccessPage() {
               View Order History
             </Button>
           </Link>
-          <Button variant="outline" size="lg" className="w-full md:w-auto">
-            <Download className="h-4 w-4 mr-2" />
-            Download Receipt
-          </Button>
+          {order && (
+            <DownloadReceiptButton
+              orderId={orderId || ''}
+              orderName={order.name}
+              orderKey={searchParams.get('key') || undefined}
+              statusUrl={order.statusUrl}
+              variant="outline"
+              size="lg"
+              className="w-full sm:w-auto"
+            />
+          )}
         </div>
 
         {/* Help Section */}
@@ -430,8 +520,8 @@ function CheckoutSuccessPage() {
           <p className="text-gray-600 mb-4">
             Our customer service team is here to help with any questions about your order.
           </p>
-          <div className="flex flex-col md:flex-row gap-3 justify-center">
-            <Link href="/support">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link href="/contact">
               <Button variant="outline" size="sm">
                 Contact Support
               </Button>
@@ -441,9 +531,11 @@ function CheckoutSuccessPage() {
                 Track Your Order
               </Button>
             </Link>
-            <Button variant="outline" size="sm">
-              FAQ
-            </Button>
+            <Link href="/faqs">
+              <Button variant="outline" size="sm">
+                FAQ
+              </Button>
+            </Link>
           </div>
         </div>
       </div>
@@ -453,12 +545,14 @@ function CheckoutSuccessPage() {
 
 export default function Page() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">
-      <div className="animate-pulse">
-        <div className="h-10 bg-gray-200 rounded w-64 mb-4"></div>
-        <div className="h-6 bg-gray-200 rounded w-96 animate-pulse"></div>
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading your order details...</p>
+        </div>
       </div>
-    </div>}>
+    }>
       <CheckoutSuccessPage />
     </Suspense>
   );
