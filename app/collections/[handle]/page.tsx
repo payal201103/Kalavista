@@ -127,7 +127,15 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
         break;
     }
 
-    const collection = await getCollection({
+    // CRITICAL FIX: Fetch the full, unfiltered collection for the filters sidebar
+    // This ensures the filter options (price range, vendors, product types) are always complete
+    const fullCollection = await getCollection({
+      handle: pageParams.handle,
+      first: 250, // Fetch more products to get all filter options
+    });
+
+    // Fetch the filtered collection for display
+    const filteredCollection = await getCollection({
       handle: pageParams.handle,
       first,
       after,
@@ -135,27 +143,27 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
       filters: filters.length > 0 ? filters : undefined,
     });
 
-    if (!collection) {
+    if (!filteredCollection || !fullCollection) {
       notFound();
     }
 
     return (
       <div>
-        {/* <CollectionHeader collection={collection} /> */}
+        {/* <CollectionHeader collection={filteredCollection} /> */}
         <Banner />
         <div className="lg:mx-20 px-4 py-8">
           <div className="flex flex-col lg:flex-row gap-8">
-            {/* Filters Sidebar */}
-            <aside className="lg:w-64 flex-shrink-0">
-              <CollectionFilters collection={collection} />
+            {/* Filters Sidebar - Uses FULL collection for filter options */}
+            <aside className="flex-shrink-0">
+              <CollectionFilters collection={fullCollection} />
             </aside>
 
-            {/* Products Grid */}
+            {/* Products Grid - Shows FILTERED products */}
             <main className="flex-1">
-              <FilteredProductGrid products={collection.products} />
+              <FilteredProductGrid products={filteredCollection.products} />
 
               {/* Pagination could be added here */}
-              {collection.pageInfo?.hasNextPage && (
+              {filteredCollection.pageInfo?.hasNextPage && (
                 <div className="mt-8 text-center">
                   <p className="text-sm text-muted-foreground">
                     Load more products functionality can be added here

@@ -31,6 +31,7 @@ function ProductsContent() {
     inStockOnly: false,
     priceRange: [0, 800],
     collections: [],
+    sortBy: 'CREATED_NEW_OLD',
   });
 
   useEffect(() => {
@@ -96,9 +97,10 @@ function ProductsContent() {
     loadAllProducts();
   }, [minPriceParam, maxPriceParam, hasBudgetFilter]);
 
-  const filteredProducts = useMemo(() => {
+  const filteredAndSortedProducts = useMemo(() => {
     let filtered = [...products];
 
+    // Apply availability filter
     if (filters.inStockOnly) {
       filtered = filtered.filter((p) => {
         const variantEdges = p?.variants?.edges || [];
@@ -113,11 +115,13 @@ function ProductsContent() {
       });
     }
 
+    // Apply price range filter
     filtered = filtered.filter((p) => {
       const price = parseFloat(p.priceRange.minVariantPrice.amount);
       return price >= filters.priceRange[0] && price <= filters.priceRange[1];
     });
 
+    // Apply collection filter
     if (filters.collections.length > 0) {
       filtered = filtered.filter((p) => {
         const productCollections = p.collections?.edges?.map(edge => edge.node.title) || [];
@@ -127,6 +131,44 @@ function ProductsContent() {
       });
     }
 
+    // Apply sorting
+    const sortOptions = (filters.sortBy || 'CREATED_NEW_OLD').split(',').filter(Boolean);
+    const primarySort = sortOptions[0] || 'CREATED_NEW_OLD';
+
+    filtered.sort((a, b) => {
+      switch (primarySort) {
+        case 'CREATED_NEW_OLD':
+          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+
+        case 'CREATED_OLD_NEW':
+          return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
+
+        case 'PRICE_LOW_HIGH':
+          return parseFloat(a.priceRange.minVariantPrice.amount) - parseFloat(b.priceRange.minVariantPrice.amount);
+
+        case 'PRICE_HIGH_LOW':
+          return parseFloat(b.priceRange.minVariantPrice.amount) - parseFloat(a.priceRange.minVariantPrice.amount);
+
+        case 'TITLE_A_Z':
+          return a.title.localeCompare(b.title);
+
+        case 'TITLE_Z_A':
+          return b.title.localeCompare(a.title);
+
+        case 'BEST_SELLING':
+          // If you have sales data, use it here
+          // For now, just maintain current order
+          return 0;
+
+        case 'RELEVANCE':
+          // Implement relevance logic if needed
+          return 0;
+
+        default:
+          return 0;
+      }
+    });
+
     return filtered;
   }, [filters, products]);
 
@@ -135,12 +177,12 @@ function ProductsContent() {
   }, [filters]);
 
   const { totalPages, currentProducts } = useMemo(() => {
-    const total = Math.ceil(filteredProducts.length / itemsPerPage);
+    const total = Math.ceil(filteredAndSortedProducts.length / itemsPerPage);
     const startIndex = (currentPage - 1) * itemsPerPage;
     const endIndex = startIndex + itemsPerPage;
-    const current = filteredProducts.slice(startIndex, endIndex);
+    const current = filteredAndSortedProducts.slice(startIndex, endIndex);
     return { totalPages: total, currentProducts: current };
-  }, [filteredProducts, currentPage, itemsPerPage]);
+  }, [filteredAndSortedProducts, currentPage, itemsPerPage]);
 
   const goToPage = (page: number) => {
     setCurrentPage(page);
@@ -263,7 +305,7 @@ function ProductsContent() {
         </div>
 
         <div className="lg:col-span-3">
-          {filteredProducts.length === 0 ? (
+          {filteredAndSortedProducts.length === 0 ? (
             <div className="text-center py-16">
               <h2 className="text-2xl font-bold mb-4">No products found</h2>
               <p className="text-muted-foreground mb-4">
@@ -312,8 +354,8 @@ function ProductsContent() {
                 )}
 
                 <div className="mb-4 text-sm text-muted-foreground">
-                  Showing {currentProducts.length} of {filteredProducts.length} products
-                  {filteredProducts.length !== products.length && ` (${products.length} total)`}
+                  Showing {currentProducts.length} of {filteredAndSortedProducts.length} products
+                  {filteredAndSortedProducts.length !== products.length && ` (${products.length} total)`}
                 </div>
               </div>
 

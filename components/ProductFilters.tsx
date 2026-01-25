@@ -14,6 +14,7 @@ export interface FilterState {
     inStockOnly: boolean;
     priceRange: [number, number];
     collections: string[];
+    sortBy: string;
 }
 
 interface ProductFiltersProps {
@@ -29,14 +30,30 @@ export default function ProductFilters({
     collections,
     maxPrice = 800,
 }: ProductFiltersProps) {
-    const [localFilters, setLocalFilters] = useState<FilterState>(filters);
+    const [localFilters, setLocalFilters] = useState<FilterState>({
+        ...filters,
+        sortBy: filters.sortBy || 'CREATED_NEW_OLD'
+    });
+    const [sortOpen, setSortOpen] = useState(true);
     const [priceOpen, setPriceOpen] = useState(true);
+    const [collectionsOpen, setCollectionsOpen] = useState(true);
 
     const updateFilters = (updates: Partial<FilterState>) => {
         const newFilters = { ...localFilters, ...updates };
         setLocalFilters(newFilters);
         onFilterChange(newFilters);
     };
+
+    const sortOptions = [
+        { value: 'CREATED_NEW_OLD', label: 'Newest First' },
+        { value: 'CREATED_OLD_NEW', label: 'Oldest First' },
+        { value: 'BEST_SELLING', label: 'Best Selling' },
+        { value: 'PRICE_LOW_HIGH', label: 'Price: Low to High' },
+        { value: 'PRICE_HIGH_LOW', label: 'Price: High to Low' },
+        { value: 'TITLE_A_Z', label: 'Name: A to Z' },
+        { value: 'TITLE_Z_A', label: 'Name: Z to A' },
+        { value: 'RELEVANCE', label: 'Most Relevant' },
+    ];
 
     return (
         <div className="w-full bg-gray-100 p-6 rounded-lg">
@@ -45,6 +62,45 @@ export default function ProductFilters({
                 <SlidersHorizontal className="w-5 h-5" />
                 <h2 className="text-lg font-semibold">Filters</h2>
             </div>
+
+            {/* Sort By */}
+            <div className="mb-6">
+                <Collapsible open={sortOpen} onOpenChange={setSortOpen}>
+                    <CollapsibleTrigger className="flex items-center justify-between w-full py-2">
+                        <Label className="text-sm font-medium">Sort By</Label>
+                        {sortOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="mt-2 space-y-3">
+                        {sortOptions.map((option) => (
+                            <div key={option.value} className="flex items-center space-x-2">
+                                <Checkbox
+                                    id={`sort-${option.value}`}
+                                    checked={(localFilters.sortBy || 'CREATED_NEW_OLD').split(',').includes(option.value)}
+                                    onCheckedChange={(checked) => {
+                                        let selected = (localFilters.sortBy || 'CREATED_NEW_OLD').split(',').filter(Boolean);
+
+                                        if (checked) {
+                                            selected.push(option.value);
+                                        } else {
+                                            selected = selected.filter((v) => v !== option.value);
+                                        }
+
+                                        updateFilters({ sortBy: selected.join(',') || 'CREATED_NEW_OLD' });
+                                    }}
+                                />
+                                <label
+                                    htmlFor={`sort-${option.value}`}
+                                    className="text-sm cursor-pointer flex-1"
+                                >
+                                    {option.label}
+                                </label>
+                            </div>
+                        ))}
+                    </CollapsibleContent>
+                </Collapsible>
+            </div>
+
+            <hr className="my-4 border-gray-300" />
 
             {/* In Stock Only */}
             <div className="mb-6">
@@ -118,40 +174,45 @@ export default function ProductFilters({
 
             {/* Collection List */}
             <div className="mb-6">
-                <Label className="text-sm font-medium mb-4 block">
-                    Collection List ({collections.length})
-                </Label>
-
-                {collections.length === 0 ? (
-                    <div className="text-sm text-gray-500 py-4">
-                        Loading collections...
-                    </div>
-                ) : (
-                    <div className="space-y-3 max-h-64 overflow-y-auto pr-2">
-                        {collections.map((collection) => (
-                            <div key={collection} className="flex items-center space-x-2">
-                                <Checkbox
-                                    id={`collection-${collection}`}
-                                    checked={localFilters.collections.includes(collection)}
-                                    onCheckedChange={(checked) => {
-                                        const newCollections = checked
-                                            ? [...localFilters.collections, collection]
-                                            : localFilters.collections.filter((c) => c !== collection);
-                                        updateFilters({ collections: newCollections });
-                                    }}
-                                />
-                                <label
-                                    htmlFor={`collection-${collection}`}
-                                    className="text-sm cursor-pointer flex-1"
-                                >
-                                    {collection}
-                                </label>
+                <Collapsible open={collectionsOpen} onOpenChange={setCollectionsOpen}>
+                    <CollapsibleTrigger className="flex items-center justify-between w-full py-2">
+                        <Label className="text-sm font-medium">
+                            Collection List ({collections.length})
+                        </Label>
+                        {collectionsOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="mt-2">
+                        {collections.length === 0 ? (
+                            <div className="text-sm text-gray-500 py-4">
+                                Loading collections...
                             </div>
-                        ))}
-                    </div>
-                )}
+                        ) : (
+                            <div className="space-y-3 max-h-64 overflow-y-auto pr-2">
+                                {collections.map((collection) => (
+                                    <div key={collection} className="flex items-center space-x-2">
+                                        <Checkbox
+                                            id={`collection-${collection}`}
+                                            checked={localFilters.collections.includes(collection)}
+                                            onCheckedChange={(checked) => {
+                                                const newCollections = checked
+                                                    ? [...localFilters.collections, collection]
+                                                    : localFilters.collections.filter((c) => c !== collection);
+                                                updateFilters({ collections: newCollections });
+                                            }}
+                                        />
+                                        <label
+                                            htmlFor={`collection-${collection}`}
+                                            className="text-sm cursor-pointer flex-1"
+                                        >
+                                            {collection}
+                                        </label>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </CollapsibleContent>
+                </Collapsible>
             </div>
-
 
             <hr className="my-4 border-gray-300" />
 

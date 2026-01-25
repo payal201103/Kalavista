@@ -24,7 +24,7 @@ export default async function BudgetCardSection() {
                 </div>
 
                 {/* GRID LAYOUT */}
-                <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {cards.map((card: any, index: number) => {
                         const currentPrice = parseInt(card.price);
                         const previousPrice = index > 0 ? parseInt(cards[index - 1].price) : 0;
