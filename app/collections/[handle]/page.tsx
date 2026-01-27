@@ -103,7 +103,7 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
 
     const collection = await getCollection({
       handle: pageParams.handle,
-      first: 250,
+      first: 250, // Fetch all products (Shopify max is typically 250)
       sortKey: sortKeyParsed,
     });
 
@@ -123,7 +123,10 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
 
             {/* Products Grid with Client-Side Pagination */}
             <main className="flex-1">
-              <FilteredProductGrid products={collection.products} />
+              <FilteredProductGrid
+                products={collection.products}
+                handle={pageParams.handle}
+              />
             </main>
           </div>
         </div>
