@@ -50,8 +50,8 @@ export default function SupportPage() {
                 <Phone className="h-5 w-5 text-muted-foreground" />
                 <div>
                   <p className="font-medium">Phone Support</p>
-                  <p className="text-sm text-muted-foreground">1-800-{storeName}</p>
-                  <p className="text-xs text-muted-foreground">Mon-Fri 9AM-6PM EST</p>
+                  <p className="text-sm text-muted-foreground">+91 7703979811</p>
+                  <p className="text-xs text-muted-foreground">Mon-Fri 9AM-6PM IST</p>
                 </div>
               </div>
 
@@ -133,8 +133,8 @@ export default function SupportPage() {
               <div>
                 <h3 className="font-semibold mb-2">What is your return policy?</h3>
                 <p className="text-sm text-muted-foreground">
-                  We offer a 30-day return policy for most items. Items must be in original condition with tags attached.
-                  Some restrictions apply for certain products like intimate apparel and customized items.
+                  We have a strict NO RETURN policy. All sales are final. The only exception is for defective or damaged products with verified video evidence.
+                  See our Return & Exchange Policy page for complete details.
                 </p>
               </div>
 

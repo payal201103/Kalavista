@@ -4,7 +4,7 @@ import { Separator } from '@/components/ui/separator';
 
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy - Shopify eCommerce Template',
+  title: 'Privacy Policy - Kalavista',
   description: 'Our privacy policy explains how we collect, use, and protect your personal information.',
   keywords: ['privacy policy', 'data protection', 'personal information', 'cookies', 'gdpr'],
 };
@@ -19,9 +19,6 @@ export default function PrivacyPolicyPage() {
         {/* Header */}
         <div className="mb-12">
           <h1 className="text-4xl md:text-5xl text-[#B50141]  font-bold mb-4">Privacy Policy</h1>
-          {/* <p className="text-muted-foreground">
-            Last updated: {lastUpdated}
-          </p> */}
         </div>
 
         <Card>
@@ -205,8 +202,8 @@ export default function PrivacyPolicyPage() {
               </p>
               <div className="space-y-2 text-muted-foreground">
                 <p><strong>Email:</strong> kalavista.official@gmail.com</p>
-                <p><strong>Phone:</strong> ++91 7703979811</p>
-                <p><strong>Mail:</strong> Noida,Uttar Pradesh,India, 201301</p>
+                <p><strong>Phone:</strong> +91 7703979811</p>
+                <p><strong>Location:</strong> Noida, Uttar Pradesh, India, 201301</p>
               </div>
             </section>
           </CardContent>

@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy - Shopify eCommerce Template',
+  title: 'Cookie Policy - Kalavista',
   description: 'Learn about how we use cookies and similar technologies on our website.',
   keywords: ['cookie policy', 'cookies', 'tracking', 'privacy', 'data protection'],
 };
@@ -267,14 +267,14 @@ export default function CookiePolicyPage() {
 
             {/* Contact Information */}
             <section>
-              <h2 className="text-2xl font-bold mb-4">Contact Us</h2>
+              <h2 className="text-2xl font-bold mb-4">Contact Information</h2>
               <p className="text-muted-foreground mb-4">
                 If you have any questions about our use of cookies or this Cookie Policy, please contact us:
               </p>
               <div className="space-y-2 text-muted-foreground">
                 <p><strong>Email:</strong> kalavista.official@gmail.com</p>
-                <p><strong>Phone:</strong> ++91 7703979811</p>
-                <p><strong>Mail:</strong> Noida,Uttar Pradesh,India, 201301</p>
+                <p><strong>Phone:</strong> +91 7703979811</p>
+                <p><strong>Location:</strong> Noida, Uttar Pradesh, India, 201301</p>
               </div>
               <p className="text-muted-foreground mt-4">
                 You can also manage your cookie preferences by visiting our Privacy Center or using the 

@@ -4,8 +4,8 @@ import { Separator } from '@/components/ui/separator';
 
 
 export const metadata: Metadata = {
-  title: 'Terms of Service - Shopify eCommerce Template',
-  description: 'Terms and conditions for using our eCommerce website and services.',
+  title: 'Terms of Service - Kalavista',
+  description: 'Terms and conditions for using Kalavista eCommerce website and services.',
   keywords: ['terms of service', 'terms and conditions', 'legal', 'user agreement'],
 };
 
@@ -19,9 +19,6 @@ export default function TermsOfServicePage() {
         {/* Header */}
         <div className="mb-12">
           <h1 className="text-4xl md:text-5xl text-[#B50141] font-bold mb-4">Terms of Service</h1>
-          {/* <p className="text-muted-foreground">
-            Last updated: {lastUpdated}
-          </p> */}
         </div>
 
         <Card>
@@ -42,7 +39,7 @@ export default function TermsOfServicePage() {
               <h2 className="text-2xl font-bold mb-4">Definitions</h2>
               <div className="space-y-3">
                 <div>
-                  <p><strong>"Company"</strong> (referred to as "we", "us", or "our") refers to the operator of this website.</p>
+                  <p><strong>"Company"</strong> (referred to as "we", "us", or "our") refers to Kalavista, operator of this website.</p>
                 </div>
                 <div>
                   <p><strong>"Service"</strong> refers to the website and all related services provided.</p>
@@ -150,14 +147,21 @@ export default function TermsOfServicePage() {
             <section>
               <h2 className="text-2xl font-bold mb-4">Returns and Refunds</h2>
               <p className="text-muted-foreground mb-4">
-                Our return policy is detailed on our Returns & Exchanges page. Key points include:
+                <strong>Our Strict No-Return, No-Exchange Policy:</strong> All products are sold as-is with no return or exchange option under any circumstances. 
+                This is a final sale policy with no exceptions for personal preference, fit, color, or satisfaction issues.
+              </p>
+              <p className="text-muted-foreground mb-4">
+                <strong>Damage Claims Only Exception:</strong> The only exception to our no-return policy is for products that arrive defective or damaged. 
+                Damage claims MUST be supported by clear, unedited video evidence of package opening and product inspection submitted within 48 hours of delivery.
               </p>
               <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-                <li>30-day return window for most items</li>
-                <li>Items must be in original condition</li>
-                <li>Some items are not eligible for return</li>
-                <li>Refunds will be processed to the original payment method</li>
-                <li>Return shipping costs may apply</li>
+                <li>All sales are final - no returns accepted</li>
+                <li>No exchanges for any reason</li>
+                <li>Damage claims require video proof (unedited, continuous recording)</li>
+                <li>Video must show unopened package, opening process, and damage</li>
+                <li>Claims without video will be automatically rejected</li>
+                <li>Valid damage claims processed within 7-10 business days</li>
+                <li>See Return & Exchange Policy page for complete details</li>
               </ul>
             </section>
 
@@ -176,6 +180,7 @@ export default function TermsOfServicePage() {
                 <li>To upload or transmit viruses or any other type of malicious code</li>
                 <li>To collect or track the personal information of others</li>
                 <li>To spam, phish, pharm, pretext, spider, crawl, or scrape</li>
+                <li>To file fraudulent damage claims or provide false video evidence</li>
               </ul>
             </section>
 
@@ -184,7 +189,7 @@ export default function TermsOfServicePage() {
             {/* Intellectual Property */}
             <section>
               <h2 className="text-2xl font-bold mb-4">Intellectual Property</h2>
-              <p className="text-muted-foreground mb-4">
+              <p className="text-muted-foreground">
                 The service and its original content, features, and functionality are and will remain the 
                 exclusive property of the company and its licensors. The service is protected by copyright, 
                 trademark, and other laws.
@@ -228,8 +233,8 @@ export default function TermsOfServicePage() {
             <section>
               <h2 className="text-2xl font-bold mb-4">Governing Law</h2>
               <p className="text-muted-foreground">
-                These terms and conditions are governed by and construed in accordance with the laws of [Your Jurisdiction] 
-                and you irrevocably submit to the exclusive jurisdiction of the courts in that state or location.
+                These terms and conditions are governed by and construed in accordance with the laws of India. 
+                You irrevocably submit to the exclusive jurisdiction of the courts located in Noida, Uttar Pradesh, India.
               </p>
             </section>
 
@@ -256,8 +261,8 @@ export default function TermsOfServicePage() {
               </p>
               <div className="space-y-2 text-muted-foreground">
                 <p><strong>Email:</strong> kalavista.official@gmail.com</p>
-                <p><strong>Phone:</strong> ++91 7703979811</p>
-                <p><strong>Mail:</strong> Noida,Uttar Pradesh,India, 201301</p>
+                <p><strong>Phone:</strong> +91 7703979811</p>
+                <p><strong>Location:</strong> Noida, Uttar Pradesh, India, 201301</p>
               </div>
             </section>
           </CardContent>
