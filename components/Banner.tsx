@@ -7,10 +7,10 @@ export default async function Banner() {
 
     if (!banner || !banner.image) {
       return (
-        <div className="w-full h-[200px] sm:h-[300px] lg:h-[700px] relative overflow-hidden bg-gradient-to-r from-pink-100 to-purple-100">
+        <div className="w-full h-[200px] md:h-[300px] lg:h-[700px] relative overflow-hidden bg-gradient-to-r from-pink-100 to-purple-100">
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="text-[#323232] text-center">
-              <h1 className="text-4xl sm:text-6xl lg:text-8xl font-bangers font-bold">Welcome</h1>
+              <h1 className="text-4xl md:text-6xl lg:text-8xl font-bangers font-bold">Welcome</h1>
               <p className="text-lg font-inter mt-2">Discover our amazing products</p>
             </div>
           </div>
@@ -19,7 +19,7 @@ export default async function Banner() {
     }
 
     return (
-      <div className="w-full h-[200px] sm:h-[300px] lg:h-[700px] relative overflow-hidden">
+      <div className="w-full h-[200px] md:h-[300px] lg:h-[700px] relative overflow-hidden">
         <Image
           src={banner.image.url}
           alt={banner.image.altText || banner.title || 'Banner'}
@@ -39,10 +39,10 @@ export default async function Banner() {
   } catch (error) {
     console.error('Error loading banner:', error);
     return (
-      <div className="w-full h-[200px] sm:h-[300px] lg:h-[700px] relative rounded-b-2xl overflow-hidden bg-gradient-to-r from-pink-100 to-purple-100">
+      <div className="w-full h-[200px] md:h-[300px] lg:h-[700px] relative rounded-b-2xl overflow-hidden bg-gradient-to-r from-pink-100 to-purple-100">
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-[#323232] text-center">
-            <h1 className="text-4xl sm:text-6xl lg:text-8xl font-bangers font-bold">Welcome</h1>
+            <h1 className="text-4xl md:text-6xl lg:text-8xl font-bangers font-bold">Welcome</h1>
             <p className="text-lg font-inter mt-2">Discover our amazing products</p>
           </div>
         </div>

@@ -13,8 +13,8 @@ export default async function CollectionCardSection() {
         }
 
         return (
-            <section className="lg:mx-20 mx-4 lg:py-10">
-                <div className="text-center mb-6 lg:text-start">
+            <section className="lg:mx-20 mx-4 md:mx-6 lg:py-10">
+                <div className="text-center mb-6 md:text-start">
                     <h2 className="text-4xl font-normal text-[#B50141] font-bangers mb-2">
                         Shop by Categories
                     </h2>
@@ -23,7 +23,7 @@ export default async function CollectionCardSection() {
                     </p>
                 </div>
 
-                <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="lg:container lg:mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {collections.map((collection: any) => {
                         return (
                             <Link

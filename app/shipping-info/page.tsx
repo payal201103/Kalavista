@@ -18,7 +18,7 @@ export default function ShippingInfoPage() {
       name: 'Standard Shipping',
       icon: <Truck className="h-6 w-6" />,
       time: '5-7 Business Days',
-      cost: 'FREE on orders $75+',
+      cost: 'FREE on orders ₹75+',
       description: 'Our most popular shipping option with reliable delivery times.',
       features: ['Tracking included', 'Insurance included', 'Signature not required'],
     },
@@ -26,7 +26,7 @@ export default function ShippingInfoPage() {
       name: 'Express Shipping',
       icon: <Clock className="h-6 w-6" />,
       time: '2-3 Business Days',
-      cost: '$9.99',
+      cost: '₹9.99',
       description: 'Faster delivery for when you need your items quickly.',
       features: ['Priority handling', 'Tracking included', 'Insurance included'],
     },
@@ -34,7 +34,7 @@ export default function ShippingInfoPage() {
       name: 'Overnight Shipping',
       icon: <Package className="h-6 w-6" />,
       time: '1 Business Day',
-      cost: '$24.99',
+      cost: '₹24.99',
       description: 'Next-day delivery for urgent orders placed before 2 PM.',
       features: ['Next-day delivery', 'Signature required', 'Full insurance'],
     },
@@ -49,20 +49,20 @@ export default function ShippingInfoPage() {
   ];
 
   const domesticZones = [
-    { zone: 'Zone 1', regions: 'Same State', time: '1-2 days', cost: '$4.99' },
-    { zone: 'Zone 2', regions: 'Adjacent States', time: '2-3 days', cost: '$6.99' },
-    { zone: 'Zone 3', regions: 'Central US', time: '3-4 days', cost: '$8.99' },
-    { zone: 'Zone 4', regions: 'Coast to Coast', time: '4-5 days', cost: '$10.99' },
-    { zone: 'Zone 5', regions: 'Alaska/Hawaii', time: '5-7 days', cost: '$15.99' },
+    { zone: 'Zone 1', regions: 'Same State', time: '1-2 days', cost: '₹4.99' },
+    { zone: 'Zone 2', regions: 'Adjacent States', time: '2-3 days', cost: '₹6.99' },
+    { zone: 'Zone 3', regions: 'Central US', time: '3-4 days', cost: '₹8.99' },
+    { zone: 'Zone 4', regions: 'Coast to Coast', time: '4-5 days', cost: '₹10.99' },
+    { zone: 'Zone 5', regions: 'Alaska/Hawaii', time: '5-7 days', cost: '₹15.99' },
   ];
 
   const internationalRegions = [
-    { region: 'Canada', time: '7-10 days', cost: '$15.99' },
-    { region: 'Mexico', time: '10-14 days', cost: '$18.99' },
-    { region: 'Europe', time: '10-15 days', cost: '$25.99' },
-    { region: 'Asia Pacific', time: '12-18 days', cost: '$28.99' },
-    { region: 'South America', time: '14-21 days', cost: '$32.99' },
-    { region: 'Africa', time: '15-21 days', cost: '$35.99' },
+    { region: 'Canada', time: '7-10 days', cost: '₹15.99' },
+    { region: 'Mexico', time: '10-14 days', cost: '₹18.99' },
+    { region: 'Europe', time: '10-15 days', cost: '₹25.99' },
+    { region: 'Asia Pacific', time: '12-18 days', cost: '₹28.99' },
+    { region: 'South America', time: '14-21 days', cost: '₹32.99' },
+    { region: 'Africa', time: '15-21 days', cost: '₹35.99' },
   ];
 
   return (
@@ -245,7 +245,7 @@ export default function ShippingInfoPage() {
                   <li>• All packages fully insured</li>
                   <li>• Secure packaging for fragile items</li>
                   <li>• Tracking provided for all shipments</li>
-                  <li>• Signature required for orders over $200</li>
+                  <li>• Signature required for orders over ₹200</li>
                 </ul>
               </CardContent>
             </Card>

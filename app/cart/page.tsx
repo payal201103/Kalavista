@@ -67,14 +67,14 @@ export default function CartPage() {
 
   if (!cart || cartItems.length === 0) {
     return (
-      <div className="container mx-auto px-3 sm:px-4 py-8 sm:py-16 text-center">
+      <div className="container mx-auto px-3 md:px-4 py-8 md:py-16 text-center">
         <div className="max-w-md mx-auto">
-          <ShoppingBag className="h-16 w-16 sm:h-24 sm:w-24 mx-auto mb-4 sm:mb-6 text-muted-foreground" />
-          <h1 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Your cart is empty</h1>
-          <p className="text-sm sm:text-base text-muted-foreground mb-6 sm:mb-8">
+          <ShoppingBag className="h-16 w-16 md:h-24 md:w-24 mx-auto mb-4 md:mb-6 text-muted-foreground" />
+          <h1 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Your cart is empty</h1>
+          <p className="text-sm md:text-base text-muted-foreground mb-6 md:mb-8">
             Discover amazing products and add them to your cart to get started.
           </p>
-          <Button asChild size="lg" className="w-full sm:w-auto">
+          <Button asChild size="lg" className="w-full md:w-auto">
             <Link href="/shop">
               Continue Shopping
               <ArrowRight className="ml-2 h-4 w-4" />
@@ -94,15 +94,15 @@ export default function CartPage() {
   const giftWrappingCost = giftWrapping ? 120 : 0;
 
   return (
-    <div className="px-3 sm:px-4 py-6 sm:py-8 min-h-[calc(100vh-200px)]">
+    <div className="px-3 md:px-4 py-6 md:py-8 min-h-[calc(100vh-200px)]">
       {/* Header */}
-      <div className="flex justify-center border-b items-center mb-6 sm:mb-8">
-        <div className='flex items-center justify-center py-6 sm:py-10'>
-          <h1 className="text-[#B50141] font-barlow text-3xl sm:text-4xl lg:text-5xl font-semibold">Cart</h1>
+      <div className="flex justify-center border-b items-center mb-6 md:mb-8">
+        <div className='flex items-center justify-center py-6 md:py-10'>
+          <h1 className="text-[#B50141] font-barlow text-3xl md:text-4xl lg:text-5xl font-semibold">Cart</h1>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 max-w-7xl mx-auto">
         {/* Left Side - Cart Items */}
         <div className="lg:col-span-2">
           {/* Cart Table Header - Desktop Only */}
@@ -115,7 +115,7 @@ export default function CartPage() {
           </div>
 
           {/* Cart Items */}
-          <div className="space-y-3 sm:space-y-4">
+          <div className="space-y-3 md:space-y-4">
             {cartItems.map((item) => {
               const isUpdating = updatingItems.has(item.id);
               const lineTotal = parseFloat(item.price.amount) * item.quantity;
@@ -123,14 +123,14 @@ export default function CartPage() {
               return (
                 <div
                   key={item.id}
-                  className="border rounded-lg md:rounded-none md:border-0 md:border-b p-3 sm:p-4 md:p-0 md:pb-4"
+                  className="border rounded-lg md:rounded-none md:border-0 md:border-b p-3 md:p-0 md:pb-4"
                 >
                   {/* Mobile Layout */}
                   <div className="md:hidden">
                     <div className="flex gap-3 mb-3">
                       <Link
                         href={item.productHandle ? `/products/${item.productHandle}` : '#'}
-                        className="relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0"
+                        className="relative w-20 h-20 md:w-24 md:h-24 flex-shrink-0"
                       >
                         {item.image ? (
                           <Image
@@ -149,12 +149,12 @@ export default function CartPage() {
                       <div className="flex-1 min-w-0">
                         <Link
                           href={item.productHandle ? `/products/${item.productHandle}` : '#'}
-                          className="font-bangers text-base sm:text-lg text-[#323232] line-clamp-2 hover:underline mb-1"
+                          className="font-bangers text-base md:text-lg text-[#323232] line-clamp-2 hover:underline mb-1"
                         >
                           {item.title}
                         </Link>
                         {item.selectedOptions.length > 0 && (
-                          <p className="text-xs sm:text-sm text-gray-600 mb-2">
+                          <p className="text-xs md:text-sm text-gray-600 mb-2">
                             {item.selectedOptions.map((option, index) => (
                               <span key={option.name}>
                                 {option.value}
@@ -163,7 +163,7 @@ export default function CartPage() {
                             ))}
                           </p>
                         )}
-                        <p className="text-base sm:text-lg font-bold text-[#323232] mb-2">
+                        <p className="text-base md:text-lg font-bold text-[#323232] mb-2">
                           {formatPrice(lineTotal.toString(), item.price.currencyCode)}
                         </p>
                       </div>
@@ -289,8 +289,8 @@ export default function CartPage() {
           </div>
 
           {/* Gift Wrapping & Message */}
-          <div className="mt-6 sm:mt-8 space-y-3 sm:space-y-4">
-            <div className="flex items-start gap-3 p-3 sm:p-4 bg-gray-50 rounded-lg">
+          <div className="mt-6 md:mt-8 space-y-3 md:space-y-4">
+            <div className="flex items-start gap-3 p-3 md:p-4 bg-gray-50 rounded-lg">
               <input
                 type="checkbox"
                 id="gift-wrapping"
@@ -298,18 +298,18 @@ export default function CartPage() {
                 onChange={(e) => setGiftWrapping(e.target.checked)}
                 className="mt-1 flex-shrink-0"
               />
-              <label htmlFor="gift-wrapping" className="text-xs sm:text-sm text-gray-700 flex-1">
+              <label htmlFor="gift-wrapping" className="text-xs md:text-sm text-gray-700 flex-1">
                 <span className="font-medium">Gift Wrapping For Rs. 120.00,</span> please gift wrap all the products in this order.
               </label>
             </div>
 
-            <div className="p-3 sm:p-4 bg-gray-50 rounded-lg">
+            <div className="p-3 md:p-4 bg-gray-50 rounded-lg">
               <input
                 type="text"
                 placeholder="Gift message"
                 value={giftMessage}
                 onChange={(e) => setGiftMessage(e.target.value)}
-                className="w-full px-3 sm:px-4 py-2 bg-white border border-gray-300 rounded-md text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gray-400"
+                className="w-full px-3 md:px-4 py-2 bg-white border border-gray-300 rounded-md text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-gray-400"
               />
             </div>
           </div>
@@ -318,10 +318,10 @@ export default function CartPage() {
         {/* Right Side - Order Summary */}
         <div className="lg:col-span-1">
           <Card className="lg:sticky lg:top-4">
-            <CardContent className="p-4 sm:p-6">
-              <h2 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4">Order Summary</h2>
+            <CardContent className="p-4 md:p-6">
+              <h2 className="text-base md:text-lg font-semibold mb-3 md:mb-4">Order Summary</h2>
               
-              <div className="space-y-2 sm:space-y-3 text-sm sm:text-base">
+              <div className="space-y-2 md:space-y-3 text-sm md:text-base">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
                   <span>{formatPrice(cartSubtotal.toString(), currencyCode)}</span>
@@ -341,41 +341,41 @@ export default function CartPage() {
                   </div>
                 )}
                 
-                <div className="flex justify-between text-xs sm:text-sm text-muted-foreground">
+                <div className="flex justify-between text-xs md:text-sm text-muted-foreground">
                   <span>Shipping</span>
                   <span>Calculated at checkout</span>
                 </div>
                 
                 <Separator />
                 
-                <div className="flex justify-between text-base sm:text-lg font-semibold">
+                <div className="flex justify-between text-base md:text-lg font-semibold">
                   <span>Total</span>
                   <span>{formatPrice((cartTotal + giftWrappingCost).toString(), currencyCode)}</span>
                 </div>
               </div>
 
               <Button 
-                className="w-full mt-4 sm:mt-6 rounded-full bg-[#323232] text-white text-sm sm:text-base" 
+                className="w-full mt-4 md:mt-6 rounded-full bg-[#323232] text-white text-sm md:text-base" 
                 size="lg"
                 asChild
               >
                 <a href="/checkout" rel="noopener noreferrer">
-                  <ShoppingBag className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+                  <ShoppingBag className="mr-2 h-4 w-4 md:h-5 md:w-5" />
                   Checkout
                 </a>
               </Button>
 
-              <div className="mt-3 sm:mt-4 text-center">
+              <div className="mt-3 md:mt-4 text-center">
                 <Link 
                   href="/shop" 
-                  className="text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  className="text-xs md:text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   ← Continue Shopping
                 </Link>
               </div>
 
               {/* Security & Trust Indicators */}
-              <div className="mt-4 sm:mt-6 pt-4 sm:pt-6 border-t">
+              <div className="mt-4 md:mt-6 pt-4 md:pt-6 border-t">
                 <div className="text-xs text-muted-foreground text-center">
                   <p className="mb-2">Secure checkout with Shopify</p>
                   <p>Free shipping on orders over $50</p>

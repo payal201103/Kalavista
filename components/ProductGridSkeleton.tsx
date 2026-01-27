@@ -11,7 +11,7 @@ export function ProductCardSkeleton() {
         <div className="w-full aspect-[3/4] bg-gray-200 rounded-sm" />
         <div className="absolute top-2 right-2 w-8 h-8 bg-gray-300 rounded-full" />
       </div>
-      <div className="mt-2 sm:mt-3 flex justify-between items-start gap-2">
+      <div className="mt-2 md:mt-3 flex justify-between items-start gap-2">
         <div className="flex-1 min-w-0">
           <div className="h-4 bg-gray-200 rounded mb-2" />
           <div className="h-3 bg-gray-200 rounded w-20" />
@@ -25,7 +25,7 @@ export function ProductCardSkeleton() {
 // Product Grid Skeleton
 export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
       {Array.from({ length: count }).map((_, i) => (
         <ProductCardSkeleton key={i} />
       ))}
@@ -36,8 +36,8 @@ export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
 export function CategoryCardSkeleton() {
 
   return (
-    <div className="hidden lg:grid grid-cols-3 gap-1 sm:gap-1 col-span-2 lg:col-span-3">
-      <div className="space-y-1 sm:space-y-1">
+    <div className="hidden lg:grid grid-cols-3 gap-1 md:gap-1 col-span-2 lg:col-span-3">
+      <div className="space-y-1 md:space-y-1">
         {Array.from({ length: 2 }).map((_, i) => (
           <div key={i} className="w-full aspect-[1/1] bg-gray-200 rounded-sm h-auto" />
         ))}
@@ -45,7 +45,7 @@ export function CategoryCardSkeleton() {
 
       <div className="w-full aspect-[1/2] bg-gray-200 rounded-sm h-auto" />
 
-      <div className="space-y-1 sm:space-y-1">
+      <div className="space-y-1 md:space-y-1">
         {Array.from({ length: 2 }).map((_, i) => (
           <div key={i} className="w-full aspect-[1/1] bg-gray-200 rounded-sm h-auto" />
         ))}

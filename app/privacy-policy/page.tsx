@@ -19,9 +19,9 @@ export default function PrivacyPolicyPage() {
         {/* Header */}
         <div className="mb-12">
           <h1 className="text-4xl md:text-5xl text-[#B50141]  font-bold mb-4">Privacy Policy</h1>
-          <p className="text-muted-foreground">
+          {/* <p className="text-muted-foreground">
             Last updated: {lastUpdated}
-          </p>
+          </p> */}
         </div>
 
         <Card>

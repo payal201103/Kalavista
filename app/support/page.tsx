@@ -41,7 +41,7 @@ export default function SupportPage() {
                 <Mail className="h-5 w-5 text-muted-foreground" />
                 <div>
                   <p className="font-medium">Email Support</p>
-                  <p className="text-sm text-muted-foreground">support@{storeName}.com</p>
+                  <p className="text-sm text-muted-foreground">kalavista.official@gmail.com</p>
                   <p className="text-xs text-muted-foreground">Response within 24 hours</p>
                 </div>
               </div>
@@ -178,9 +178,9 @@ export default function SupportPage() {
             <p className="text-muted-foreground mb-6">
               Our support team is ready to assist you with any questions or concerns.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <div className="flex flex-col md:flex-row gap-3 justify-center">
               <Button asChild>
-                <a href={`mailto:support@${storeName}.com`}>
+                <a href={`mailto:kalavista.official@gmail.com`}>
                   <Mail className="mr-2 h-4 w-4" />
                   Email Support
                 </a>

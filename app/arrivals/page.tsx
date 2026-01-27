@@ -21,8 +21,8 @@ export default async function Arrival() {
         <>
             <ColorKitPopup />
             <div className="py-12 md:py-16">
-                <div className="px-4 sm:px-6 md:px-12 lg:px-20">
-                    <div className="text-center space-y-6 mb-8 sm:mb-10">
+                <div className="px-4 md:px-12 lg:px-20">
+                    <div className="text-center space-y-6 mb-8 md:mb-10">
                         <h2 className="text-[#B50141] font-barlow text-4xl lg:text-5xl font-semibold">
                             New Arrivals
                         </h2>
@@ -30,7 +30,7 @@ export default async function Arrival() {
                     </div>
 
                     {products.length > 0 ? (
-                        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 font-jost">
+                        <div className="grid grid-cols-2  md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8 font-jost">
                             {products.map((product: ShopifyProduct) => (
                                 <ProductCard key={product.id} product={product} />
                             ))}

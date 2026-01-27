@@ -78,7 +78,7 @@ export default function Navbar() {
             </div>
 
             {/* Spacer - Responsive Heights */}
-            <div className="h-[64px] sm:h-[80px] md:h-[96px] lg:h-[100px] xl:h-[113px]" aria-hidden="true" />
+            <div className="h-[64px] md:h-[96px] lg:h-[100px] xl:h-[113px]" aria-hidden="true" />
 
             {/* Main Navbar */}
             <nav className="bg-[#323232] border-b border-[#323232] fixed top-0 left-0 right-0 z-50">
@@ -87,7 +87,7 @@ export default function Navbar() {
 
                         {/* Logo - Responsive sizing */}
                         <Link href="/" className="z-10 flex-shrink-0">
-                            <div className="scale-75 sm:scale-90 md:scale-100 origin-left">
+                            <div className="scale-75 md:scale-100 origin-left">
                                 <Logo />
                             </div>
                         </Link>
@@ -102,7 +102,7 @@ export default function Navbar() {
                         </div>
 
                         {/* ICONS + MOBILE MENU BUTTON */}
-                        <div className="flex items-center gap-2.5 sm:gap-3 md:gap-4 z-10 relative">
+                        <div className="flex items-center gap-2.5 md:gap-4 z-10 relative">
                             <button
                                 onClick={handleSearchToggle}
                                 className="p-1 hover:opacity-80 transition-opacity"
@@ -249,7 +249,7 @@ export default function Navbar() {
                     </div>
                 </div>
             </div>
-            <div className="bg-[#B50141] overflow-hidden py-2 sm:py-3 md:py-4">
+            <div className="bg-[#B50141] overflow-hidden py-2 md:py-4">
                 <style>{`
         @keyframes marquee {
             0% { transform: translateX(0); }

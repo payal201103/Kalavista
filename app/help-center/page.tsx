@@ -34,7 +34,7 @@ export default function HelpCenterPage() {
       questions: [
         {
           q: 'How long does shipping take?',
-          a: 'Standard shipping takes 3-7 business days. Express shipping takes 1-3 business days. Free shipping on orders over $50.'
+          a: 'Standard shipping takes 3-7 business days. Express shipping takes 1-3 business days. Free shipping on orders over ₹50.'
         },
         {
           q: 'Do you ship internationally?',
@@ -139,7 +139,7 @@ export default function HelpCenterPage() {
                   Our customer service team is available 24/7 to assist you with any questions or concerns.
                 </p>
                 <div className="space-y-2">
-                  <p><strong>Email:</strong> support@{storeName}.com</p>
+                  <p><strong>Email:</strong> kalavista.official@gmail.com</p>
                   <p><strong>Phone:</strong> 1-800-123-4567</p>
                   <p><strong>Live Chat:</strong> Available on our website</p>
                 </div>
