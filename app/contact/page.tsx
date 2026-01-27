@@ -44,7 +44,7 @@ export default function ContactPage() {
 						<MdPhone size={22} className="text-[#323232]" />
 					</div>
 					<p className="text-[#323232] font-semibold">Phone</p>
-					<p className="text-gray-600 text-sm text-center">++91 7703979811</p>
+					<p className="text-gray-600 text-sm text-center">+91 7703979811</p>
 				</div>
 
 				{/* INSTAGRAM */}
@@ -74,8 +74,7 @@ export default function ContactPage() {
 					DO YOU HAVE ANY QUESTION?
 				</h2>
 				<p className="text-[#6E6E6E] font-comicNeue font-normal text-base mt-2">
-					Lorem Ipsum is simply dummy text of the printing and typesetting
-					industry.
+					We’re here to help - reach out anytime with your questions.
 				</p>
 			</div>
 

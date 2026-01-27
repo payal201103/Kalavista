@@ -75,8 +75,8 @@ export default function Footer() {
                                 </a>
                             </li>
                             <li>
-                                <a href="/cookie-policy" className="text-gray-300 hover:text-white transition-colors">
-                                    Refund Policy
+                                <a href="/returns-exchanges" className="text-gray-300 hover:text-white transition-colors">
+                                    Return Policy
                                 </a>
                             </li>
                         </ul>
@@ -85,23 +85,46 @@ export default function Footer() {
                     <div className="text-sm space-y-2">
                         <p>
                             <span className="font-semibold">Email:</span>{' '}
-                            <a href="mailto:kalavista.official@gmail.com" className="text-gray-300 hover:text-white">
+                            <a
+                                href="mailto:kalavista.official@gmail.com"
+                                className="text-gray-300 hover:text-white"
+                            >
                                 kalavista.official@gmail.com
                             </a>
                         </p>
+
                         <p>
                             <span className="font-semibold">WhatsApp:</span>{' '}
-                            <span className="text-gray-300">+91 7703979811</span>
+                            <a
+                                href="https://api.whatsapp.com/send?phone=917703979811"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-gray-300 hover:text-white"
+                            >
+                                +91 7703979811
+                            </a>
                         </p>
+
                         <p>
                             <span className="font-semibold">Phone:</span>{' '}
-                            <span className="text-gray-300">+91 7703979811</span>
+                            <a
+                                href="tel:+917703979811"
+                                className="text-gray-300 hover:text-white"
+                            >
+                                +91 7703979811
+                            </a>
                         </p>
+
                         <p>
                             <span className="font-semibold">Address:</span>{' '}
-                            <span className="text-gray-300">
-                                Noida,Uttar Pradesh,India, 201301
-                            </span>
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=Noida,Uttar+Pradesh,India,201301"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-gray-300 hover:text-white"
+                            >
+                                Noida, Uttar Pradesh, India, 201301
+                            </a>
                         </p>
                     </div>
                 </div>

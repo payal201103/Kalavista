@@ -83,7 +83,7 @@ export default function SupportPage() {
               </Button>
 
               <Button variant="outline" className="w-full justify-start" asChild>
-                <Link href="/returns">
+                <Link href="/returns-exchanges">
                   <HelpCircle className="mr-2 h-4 w-4" />
                   Return & Exchange Policy
                 </Link>
@@ -93,13 +93,6 @@ export default function SupportPage() {
                 <Link href="/shipping-info">
                   <Mail className="mr-2 h-4 w-4" />
                   Shipping Information
-                </Link>
-              </Button>
-
-              <Button variant="outline" className="w-full justify-start" asChild>
-                <Link href="/size-guide">
-                  <FileText className="mr-2 h-4 w-4" />
-                  Size Guide
                 </Link>
               </Button>
 
@@ -163,7 +156,6 @@ export default function SupportPage() {
               <div>
                 <h3 className="font-semibold mb-2">How can I change or cancel my order?</h3>
                 <p className="text-sm text-muted-foreground">
-                  Orders can typically be modified or cancelled within 1 hour of placement. After this time,
                   the order may have already been processed for shipping. Contact our support team for assistance.
                 </p>
               </div>
@@ -185,10 +177,17 @@ export default function SupportPage() {
                   Email Support
                 </a>
               </Button>
-              <Button variant="outline">
-                <MessageCircle className="mr-2 h-4 w-4" />
-                Start Live Chat
-              </Button>
+              {/* <Button variant="outline" asChild>
+                <a
+                  href="https://api.whatsapp.com/send?phone=91703979811"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle className="mr-2 h-4 w-4" />
+                  Start Live Chat
+                </a>
+              </Button> */}
+
             </div>
           </CardContent>
         </Card>

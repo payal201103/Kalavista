@@ -6,7 +6,6 @@ import FilteredProductGrid from '@/components/collection/filtered-product-grid';
 import CollectionFilters from '@/components/collection/collection-filters';
 import CollectionHeader from '@/components/collection/collection-header';
 import { ProductDetailSkeleton } from '@/components/ui/loading-skeleton';
-import { Ban } from 'lucide-react';
 import Banner from '@/components/Banner';
 
 // Use dynamic rendering to avoid build-time API calls
@@ -62,39 +61,13 @@ export async function generateMetadata({ params }: { params: Promise<{ handle: s
     };
   }
 }
+
 async function CollectionContent({ params, searchParams }: CollectionPageProps) {
   try {
     const pageParams = await params;
     const pageSearchParams = await searchParams;
 
     const sortKey = pageSearchParams?.sort || 'CREATED_NEW_OLD';
-    const page = parseInt(pageSearchParams?.page || '1');
-    const first = 20;
-    const after = page > 1 ? btoa(`arrayconnection:${(page - 1) * first - 1}`) : undefined;
-    const filters: any[] = [];
-
-    if (pageSearchParams?.priceMin || pageSearchParams?.priceMax) {
-      const priceFilter: any = { price: {} };
-      if (pageSearchParams?.priceMin) {
-        priceFilter.price.min = parseFloat(pageSearchParams.priceMin);
-      }
-      if (pageSearchParams?.priceMax) {
-        priceFilter.price.max = parseFloat(pageSearchParams.priceMax);
-      }
-      filters.push(priceFilter);
-    }
-
-    if (pageSearchParams?.productType) {
-      filters.push({ productType: pageSearchParams.productType });
-    }
-
-    if (pageSearchParams?.vendor) {
-      filters.push({ productVendor: pageSearchParams.vendor });
-    }
-
-    if (pageSearchParams?.collectionHandle) {
-      filters.push({ collectionHandle: pageSearchParams.collectionHandle });
-    }
 
     // Parse sort key
     let sortKeyParsed: any = { key: 'CREATED', reverse: true };
@@ -123,53 +96,34 @@ async function CollectionContent({ params, searchParams }: CollectionPageProps) 
       case 'RELEVANCE':
         sortKeyParsed = { key: 'RELEVANCE', reverse: false };
         break;
-      default: sortKeyParsed = { key: 'CREATED', reverse: true };
+      default:
+        sortKeyParsed = { key: 'CREATED', reverse: true };
         break;
     }
 
-    // CRITICAL FIX: Fetch the full, unfiltered collection for the filters sidebar
-    // This ensures the filter options (price range, vendors, product types) are always complete
-    const fullCollection = await getCollection({
+    const collection = await getCollection({
       handle: pageParams.handle,
-      first: 250, // Fetch more products to get all filter options
-    });
-
-    // Fetch the filtered collection for display
-    const filteredCollection = await getCollection({
-      handle: pageParams.handle,
-      first,
-      after,
+      first: 250,
       sortKey: sortKeyParsed,
-      filters: filters.length > 0 ? filters : undefined,
     });
 
-    if (!filteredCollection || !fullCollection) {
+    if (!collection) {
       notFound();
     }
 
     return (
       <div>
-        {/* <CollectionHeader collection={filteredCollection} /> */}
         <Banner />
         <div className="lg:mx-20 px-4 py-8">
           <div className="flex flex-col lg:flex-row gap-8">
-            {/* Filters Sidebar - Uses FULL collection for filter options */}
+            {/* Filters Sidebar */}
             <aside className="flex-shrink-0">
-              <CollectionFilters collection={fullCollection} />
+              <CollectionFilters collection={collection} />
             </aside>
 
-            {/* Products Grid - Shows FILTERED products */}
+            {/* Products Grid with Client-Side Pagination */}
             <main className="flex-1">
-              <FilteredProductGrid products={filteredCollection.products} />
-
-              {/* Pagination could be added here */}
-              {filteredCollection.pageInfo?.hasNextPage && (
-                <div className="mt-8 text-center">
-                  <p className="text-sm text-muted-foreground">
-                    Load more products functionality can be added here
-                  </p>
-                </div>
-              )}
+              <FilteredProductGrid products={collection.products} />
             </main>
           </div>
         </div>

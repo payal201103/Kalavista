@@ -40,9 +40,8 @@ function ProductsContent() {
         let allProducts: ShopifyProduct[] = [];
         let hasNextPage = true;
         let cursor: string | undefined = undefined;
-        const batchSize = 100; // Fetch 100 products at a time (max allowed by Shopify)
+        const batchSize = 100;
 
-        // Keep fetching until we have all products
         while (hasNextPage) {
           const { products: fetchedProducts, pageInfo } = await getProducts({
             first: batchSize,
@@ -52,8 +51,6 @@ function ProductsContent() {
           allProducts = [...allProducts, ...fetchedProducts];
           hasNextPage = pageInfo?.hasNextPage || false;
           cursor = pageInfo?.endCursor;
-
-          // Optional: Update UI progressively as products load
           setProducts([...allProducts]);
         }
 
@@ -156,12 +153,9 @@ function ProductsContent() {
           return b.title.localeCompare(a.title);
 
         case 'BEST_SELLING':
-          // If you have sales data, use it here
-          // For now, just maintain current order
           return 0;
 
         case 'RELEVANCE':
-          // Implement relevance logic if needed
           return 0;
 
         default:
