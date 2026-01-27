@@ -154,7 +154,7 @@ export default function ShippingInfoPage() {
         <section className="mb-16">
           <h2 className="text-3xl font-bold mb-8">International Shipping</h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <Card>
+            {/* <Card>
               <CardContent className="p-6">
                 <h3 className="text-xl font-semibold mb-4">International Rates & Times</h3>
                 <div className="space-y-3">
@@ -169,7 +169,7 @@ export default function ShippingInfoPage() {
                   ))}
                 </div>
               </CardContent>
-            </Card>
+            </Card> */}
             <Card>
               <CardContent className="p-6">
                 <h3 className="text-xl font-semibold mb-4">International Shipping Notes</h3>
@@ -177,21 +177,21 @@ export default function ShippingInfoPage() {
                   <div>
                     <h4 className="font-medium mb-2">Customs & Duties</h4>
                     <p className="text-sm text-muted-foreground">
-                      International orders may be subject to customs duties, taxes, and fees imposed by the destination country. 
+                      International orders may be subject to customs duties, taxes, and fees imposed by the destination country.
                       These charges are the responsibility of the recipient.
                     </p>
                   </div>
                   <div>
                     <h4 className="font-medium mb-2">Restricted Items</h4>
                     <p className="text-sm text-muted-foreground">
-                      Some products cannot be shipped internationally due to shipping restrictions or local regulations. 
+                      Some products cannot be shipped internationally due to shipping restrictions or local regulations.
                       These items will be noted during checkout.
                     </p>
                   </div>
                   <div>
                     <h4 className="font-medium mb-2">Address Requirements</h4>
                     <p className="text-sm text-muted-foreground">
-                      Please ensure your international shipping address is complete and accurate, including postal codes 
+                      Please ensure your international shipping address is complete and accurate, including postal codes
                       and any required regional information.
                     </p>
                   </div>
@@ -265,14 +265,14 @@ export default function ShippingInfoPage() {
                   <div>
                     <h4 className="font-medium mb-2">Tracking Updates</h4>
                     <p className="text-sm text-muted-foreground">
-                      You'll receive tracking information via email once your order ships. Track your package 
+                      You'll receive tracking information via email once your order ships. Track your package
                       in real-time using our order tracking system.
                     </p>
                   </div>
                   <div>
                     <h4 className="font-medium mb-2">Delivery Attempts</h4>
                     <p className="text-sm text-muted-foreground">
-                      Carriers will attempt delivery up to 3 times. If unsuccessful, packages will be held 
+                      Carriers will attempt delivery up to 3 times. If unsuccessful, packages will be held
                       at the local facility for pickup.
                     </p>
                   </div>
@@ -285,7 +285,7 @@ export default function ShippingInfoPage() {
                   <div>
                     <h4 className="font-medium mb-2">Damage or Defective Items</h4>
                     <p className="text-sm text-muted-foreground">
-                      If you receive a damaged or defective product, record an unedited video from package opening 
+                      If you receive a damaged or defective product, record an unedited video from package opening
                       and submit it within 48 hours. See our Return & Exchange Policy for complete details.
                     </p>
                   </div>
@@ -299,21 +299,21 @@ export default function ShippingInfoPage() {
                   <div>
                     <h4 className="font-medium mb-2">Lost or Damaged Packages</h4>
                     <p className="text-sm text-muted-foreground">
-                      Contact us immediately if your package is lost or damaged. We'll work with the carrier 
+                      Contact us immediately if your package is lost or damaged. We'll work with the carrier
                       to resolve the issue and ensure you receive your order.
                     </p>
                   </div>
                   <div>
                     <h4 className="font-medium mb-2">Incorrect Address</h4>
                     <p className="text-sm text-muted-foreground">
-                      If you provided an incorrect address, additional shipping charges may apply for 
+                      If you provided an incorrect address, additional shipping charges may apply for
                       address correction or rerouting.
                     </p>
                   </div>
                   <div>
                     <h4 className="font-medium mb-2">Weather Delays</h4>
                     <p className="text-sm text-muted-foreground">
-                      Severe weather conditions may cause shipping delays. We'll notify you of any 
+                      Severe weather conditions may cause shipping delays. We'll notify you of any
                       significant delays affecting your order.
                     </p>
                   </div>

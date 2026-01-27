@@ -336,9 +336,11 @@ function ProductsContent() {
                         <button
                           onClick={() => {
                             const newCollections = filters.collections.filter(c => c !== collection);
-                            setFilters(prev => ({ ...prev, collections: newCollections }));
+                            setFilters({ ...filters, collections: newCollections });
                           }}
-                          className="hover:text-gray-300"
+                          className="hover:text-gray-300 cursor-pointer transition-colors"
+                          title={`Remove ${collection} filter`}
+                          aria-label={`Remove ${collection} filter`}
                         >
                           ✕
                         </button>
