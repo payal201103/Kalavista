@@ -4,7 +4,7 @@ export default function AboutUs() {
 			<div className="lg:mx-20 px-4">
 				<div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
 					<div>
-						<h2 className="text-4xl font-bangers font-normal text-[#B50141] dark:text-white mb-6 text-center md:text-left">
+						<h2 className="text-4xl font-bangers font-normal text-[#B50141] mb-2 dark:text-white text-center md:text-left">
 							About Us
 						</h2>
 						<h3 className="text-base font-comicNeue font-normal text-[#6E6E6E] dark:text-gray-100 mb-6">

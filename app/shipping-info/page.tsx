@@ -6,7 +6,7 @@ import { Truck, Clock, MapPin, Package, Shield, Globe } from 'lucide-react';
 
 
 export const metadata: Metadata = {
-  title: 'Shipping Information - Shopify eCommerce Template',
+  title: 'Shipping Information - Kalavista',
   description: 'Complete shipping information including delivery options, costs, and tracking details.',
   keywords: ['shipping', 'delivery', 'tracking', 'shipping costs', 'international shipping'],
 };
@@ -282,6 +282,13 @@ export default function ShippingInfoPage() {
                       Someone 18+ must be available to receive packages requiring signature. Valid ID may be required.
                     </p>
                   </div>
+                  <div>
+                    <h4 className="font-medium mb-2">Damage or Defective Items</h4>
+                    <p className="text-sm text-muted-foreground">
+                      If you receive a damaged or defective product, record an unedited video from package opening 
+                      and submit it within 48 hours. See our Return & Exchange Policy for complete details.
+                    </p>
+                  </div>
                 </div>
               </CardContent>
             </Card>
@@ -338,8 +345,8 @@ export default function ShippingInfoPage() {
                     <p className="text-sm text-muted-foreground">+91 7703979811</p>
                   </div>
                   <div>
-                    <h4 className="font-medium mb-2">Live Chat</h4>
-                    <p className="text-sm text-muted-foreground">Available on our website</p>
+                    <h4 className="font-medium mb-2">Damage Claims</h4>
+                    <p className="text-sm text-muted-foreground">claims@kalavista.official@gmail.com</p>
                   </div>
                 </div>
               </div>
