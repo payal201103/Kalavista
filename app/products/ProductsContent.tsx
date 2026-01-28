@@ -10,6 +10,8 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import ProductCard from '@/components/product/product-card';
 import { ShopifyProduct } from '@/types/shopify';
 import { getCollections } from '@/lib/shopify/collections';
+import { usePaginationManager } from '@/hooks/usePaginationManager';
+import PaginationControls from '@/components/pagination/pagination-controls';
 
 function ProductsContent() {
   const searchParams = useSearchParams();
@@ -23,8 +25,6 @@ function ProductsContent() {
   const [collections, setCollections] = useState<string[]>([]);
   const [maxPrice, setMaxPrice] = useState(800);
 
-  // Pagination state
-  const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 9;
 
   const [filters, setFilters] = useState<FilterState>({
@@ -40,9 +40,8 @@ function ProductsContent() {
         let allProducts: ShopifyProduct[] = [];
         let hasNextPage = true;
         let cursor: string | undefined = undefined;
-        const batchSize = 100; // Fetch 100 products at a time (max allowed by Shopify)
+        const batchSize = 100;
 
-        // Keep fetching until we have all products
         while (hasNextPage) {
           const { products: fetchedProducts, pageInfo } = await getProducts({
             first: batchSize,
@@ -52,8 +51,6 @@ function ProductsContent() {
           allProducts = [...allProducts, ...fetchedProducts];
           hasNextPage = pageInfo?.hasNextPage || false;
           cursor = pageInfo?.endCursor;
-
-          // Optional: Update UI progressively as products load
           setProducts([...allProducts]);
         }
 
@@ -156,12 +153,9 @@ function ProductsContent() {
           return b.title.localeCompare(a.title);
 
         case 'BEST_SELLING':
-          // If you have sales data, use it here
-          // For now, just maintain current order
           return 0;
 
         case 'RELEVANCE':
-          // Implement relevance logic if needed
           return 0;
 
         default:
@@ -172,69 +166,19 @@ function ProductsContent() {
     return filtered;
   }, [filters, products]);
 
+  const {
+    currentPage,
+    totalPages,
+    paginatedItems: currentProducts,
+    goToPage,
+  } = usePaginationManager({
+    items: filteredAndSortedProducts,
+    pageSize: itemsPerPage,
+  });
+
   useEffect(() => {
-    setCurrentPage(1);
-  }, [filters]);
-
-  const { totalPages, currentProducts } = useMemo(() => {
-    const total = Math.ceil(filteredAndSortedProducts.length / itemsPerPage);
-    const startIndex = (currentPage - 1) * itemsPerPage;
-    const endIndex = startIndex + itemsPerPage;
-    const current = filteredAndSortedProducts.slice(startIndex, endIndex);
-    return { totalPages: total, currentProducts: current };
-  }, [filteredAndSortedProducts, currentPage, itemsPerPage]);
-
-  const goToPage = (page: number) => {
-    setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const goToPrevious = () => {
-    if (currentPage > 1) {
-      goToPage(currentPage - 1);
-    }
-  };
-
-  const goToNext = () => {
-    if (currentPage < totalPages) {
-      goToPage(currentPage + 1);
-    }
-  };
-
-  const getPageNumbers = () => {
-    const pages = [];
-    const maxPagesToShow = 5;
-
-    if (totalPages <= maxPagesToShow) {
-      for (let i = 1; i <= totalPages; i++) {
-        pages.push(i);
-      }
-    } else {
-      if (currentPage <= 3) {
-        for (let i = 1; i <= 4; i++) {
-          pages.push(i);
-        }
-        pages.push('...');
-        pages.push(totalPages);
-      } else if (currentPage >= totalPages - 2) {
-        pages.push(1);
-        pages.push('...');
-        for (let i = totalPages - 3; i <= totalPages; i++) {
-          pages.push(i);
-        }
-      } else {
-        pages.push(1);
-        pages.push('...');
-        pages.push(currentPage - 1);
-        pages.push(currentPage);
-        pages.push(currentPage + 1);
-        pages.push('...');
-        pages.push(totalPages);
-      }
-    }
-
-    return pages;
-  };
+    goToPage(1);
+  }, [filters, goToPage]);
 
   if (loading) {
     return (
@@ -342,9 +286,11 @@ function ProductsContent() {
                         <button
                           onClick={() => {
                             const newCollections = filters.collections.filter(c => c !== collection);
-                            setFilters(prev => ({ ...prev, collections: newCollections }));
+                            setFilters({ ...filters, collections: newCollections });
                           }}
-                          className="hover:text-gray-300"
+                          className="hover:text-gray-300 cursor-pointer transition-colors"
+                          title={`Remove ${collection} filter`}
+                          aria-label={`Remove ${collection} filter`}
                         >
                           ✕
                         </button>
@@ -355,7 +301,6 @@ function ProductsContent() {
 
                 <div className="mb-4 text-sm text-muted-foreground">
                   Showing {currentProducts.length} of {filteredAndSortedProducts.length} products
-                  {filteredAndSortedProducts.length !== products.length && ` (${products.length} total)`}
                 </div>
               </div>
 
@@ -365,49 +310,11 @@ function ProductsContent() {
                 ))}
               </div>
 
-              {totalPages > 1 && (
-                <div className="flex justify-center items-center gap-2 mt-8">
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    onClick={goToPrevious}
-                    disabled={currentPage === 1}
-                    className="rounded-full"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </Button>
-
-                  {getPageNumbers().map((page, index) => (
-                    page === '...' ? (
-                      <span key={`ellipsis-${index}`} className="px-2">
-                        ...
-                      </span>
-                    ) : (
-                      <Button
-                        key={page}
-                        variant={currentPage === page ? "default" : "outline"}
-                        onClick={() => goToPage(page as number)}
-                        className={`rounded-full min-w-[40px] ${currentPage === page
-                          ? 'bg-[#323232] text-white hover:bg-[#323232]/90'
-                          : ''
-                          }`}
-                      >
-                        {page}
-                      </Button>
-                    )
-                  ))}
-
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    onClick={goToNext}
-                    disabled={currentPage === totalPages}
-                    className="rounded-full"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </Button>
-                </div>
-              )}
+              <PaginationControls
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={goToPage}
+              />
             </>
           )}
         </div>
@@ -422,7 +329,7 @@ export default function Page() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-pulse">
           <div className="h-10 bg-gray-200 rounded w-64 mb-4"></div>
-          <div className="h-6 bg-gray-200 rounded w-96 animate-pulse"></div>
+          <div className="h-6 bg-gray-200 rounded w-96"></div>
         </div>
       </div>
     }>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -37,6 +37,14 @@ export default function ProductFilters({
     const [sortOpen, setSortOpen] = useState(true);
     const [priceOpen, setPriceOpen] = useState(true);
     const [collectionsOpen, setCollectionsOpen] = useState(true);
+
+    // Sync localFilters with parent filters
+    useEffect(() => {
+        setLocalFilters({
+            ...filters,
+            sortBy: filters.sortBy || 'CREATED_NEW_OLD'
+        });
+    }, [filters]);
 
     const updateFilters = (updates: Partial<FilterState>) => {
         const newFilters = { ...localFilters, ...updates };

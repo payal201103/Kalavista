@@ -84,6 +84,66 @@ export async function getCollection({
   };
 }
 
+export async function getCollectionProductsPaginated({
+  handle,
+  pageSize = 20,
+  cursor,
+  direction = 'forward',
+  sortKey = { key: 'CREATED', reverse: true },
+  filters,
+}: {
+  handle: string;
+  pageSize?: number;
+  cursor?: string;
+  direction?: 'forward' | 'backward';
+  sortKey?: CollectionProductSortKey;
+  filters?: any[];
+}) {
+  const variables: any = {
+    handle,
+    sortKey: sortKey.key,
+    reverse: sortKey.reverse,
+    filters,
+  };
+
+  if (direction === 'forward') {
+    variables.first = pageSize;
+    if (cursor) variables.after = cursor;
+  } else {
+    variables.last = pageSize;
+    if (cursor) variables.before = cursor;
+  }
+
+  const result = await shopifyFetch<{
+    collection: ShopifyCollection & {
+      products: {
+        edges: Array<{ node: ShopifyProduct }>;
+        pageInfo: {
+          hasNextPage: boolean;
+          hasPreviousPage: boolean;
+          startCursor: string;
+          endCursor: string;
+        };
+      };
+    };
+  }>({
+    query: GET_COLLECTION_QUERY,
+    variables,
+    tags: [`collection-${handle}`, 'collections'],
+  });
+
+  const collection = result.data.collection;
+  if (!collection) return null;
+
+  return {
+    collection: {
+      ...collection,
+      products: collection.products.edges.map(edge => edge.node),
+    },
+    pageInfo: collection.products.pageInfo,
+  };
+}
+
 export async function getFeaturedCollections(limit: number = 6) {
   const collections = await getCollections(limit);
   return collections.filter(collection => 

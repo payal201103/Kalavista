@@ -533,3 +533,31 @@ export interface StockStatus {
   quantity: number;
   message: string;
 }
+
+// Cursor-based pagination types
+export interface CursorPageInfo {
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+  startCursor: string | null;
+  endCursor: string | null;
+}
+
+export interface ProductEdge {
+  cursor: string;
+  node: ShopifyProduct;
+}
+
+export interface ProductConnection {
+  edges: ProductEdge[];
+  pageInfo: CursorPageInfo;
+}
+
+export interface CollectionEdge {
+  cursor: string;
+  node: ShopifyCollection;
+}
+
+export interface CollectionConnection {
+  edges: CollectionEdge[];
+  pageInfo: CursorPageInfo;
+}
