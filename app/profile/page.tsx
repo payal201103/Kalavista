@@ -5,9 +5,6 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { User, Mail, Phone, MapPin, Package, LogOut, Edit, ShoppingBag, Clock, CheckCircle, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
@@ -34,10 +31,10 @@ const validateAddress = (data: any) => {
   }
 
   // Address Line 1 validation
-  if (!data.address1 || data.address1.trim() === '') {
-    errors.address1 = 'Address is required';
-  } else if (data.address1.trim().length < 5) {
-    errors.address1 = 'Address must be at least 5 characters';
+  if (!data.address || data.address.trim() === '') {
+    errors.address = 'Address is required';
+  } else if (data.address.trim().length < 5) {
+    errors.address = 'Address must be at least 5 characters';
   }
 
   // City validation
@@ -86,8 +83,7 @@ export default function ProfilePage() {
     lastName: '',
     email: '',
     phone: '',
-    address1: '',
-    address2: '',
+    address: '',
     city: '',
     province: '',
     zip: '',
@@ -130,8 +126,7 @@ export default function ProfilePage() {
         lastName: customer.lastName || '',
         email: customer.email || '',
         phone: customer.phone || '',
-        address1: customer.defaultAddress?.address1 || '',
-        address2: customer.defaultAddress?.address2 || '',
+        address: customer.defaultAddress?.address1 || '',
         city: customer.defaultAddress?.city || '',
         province: customer.defaultAddress?.province || '',
         zip: customer.defaultAddress?.zip || '',
@@ -173,11 +168,10 @@ export default function ProfilePage() {
         phone: editedData.phone,
       });
 
-      if (editedData.address1 && editedData.city && editedData.country) {
+      if (editedData.address && editedData.city && editedData.country) {
         if (customer?.defaultAddress?.id) {
           await customerManager.updateAddress(customer.defaultAddress.id, {
-            address1: editedData.address1,
-            address2: editedData.address2,
+            address1: editedData.address,
             city: editedData.city,
             province: editedData.province,
             zip: editedData.zip,
@@ -188,8 +182,7 @@ export default function ProfilePage() {
           });
         } else {
           await customerManager.createAddress({
-            address1: editedData.address1,
-            address2: editedData.address2,
+            address1: editedData.address,
             city: editedData.city,
             province: editedData.province,
             zip: editedData.zip,
@@ -308,7 +301,7 @@ export default function ProfilePage() {
                   <h3 className="text-lg font-semibold text-gray-900 mb-2">No orders yet</h3>
                   <p className="text-gray-600 mb-6">Start shopping to see your orders here</p>
                   <Button asChild className="bg-gray-900 hover:bg-gray-800">
-                    <Link href="/">Start Shopping</Link>
+                    <Link href="/shop">Start Shopping</Link>
                   </Button>
                 </div>
               ) : (
@@ -368,8 +361,15 @@ export default function ProfilePage() {
                           className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-6"
                           asChild
                         >
-                          <Link href={`/orders/${order.id}`}>Track Order</Link>
+                          <a
+                            href={order.statusUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Track Order
+                          </a>
                         </Button>
+
                       </div>
                     </div>
                   ))}
@@ -383,12 +383,12 @@ export default function ProfilePage() {
               {customer.defaultAddress ? (
                 <div className="rounded-2xl p-8 bg-white border-r-4 border-b-4 border-r-[#323232] border-b-[#323232]">
                   <div className="flex items-start justify-between mb-6">
-                    <h3 className="text-base font-bold text-[#626262] ">Default address</h3>
+                    <h3 className="text-base font-bold text-[#626262]">Default Address</h3>
                     <div className="flex gap-2">
                       <Button
                         size="sm"
                         variant="outline"
-                        className="border-gray-900 text-white bg-[#323232] hover:bg-gray-50 rounded-full px-6"
+                        className="border-gray-900 text-white bg-[#323232] hover:bg-gray-50 hover:text-gray-900 rounded-full px-6"
                         onClick={() => {
                           setIsEditing(!isEditing);
                           if (!isEditing) {
@@ -401,7 +401,7 @@ export default function ProfilePage() {
                       <Button
                         size="sm"
                         variant="outline"
-                        className="border-gray-900 text-white bg-[#323232] hover:bg-gray-50 rounded-full px-6"
+                        className="border-gray-900 text-white bg-[#323232] hover:bg-gray-50 hover:text-gray-900 rounded-full px-6"
                       >
                         Delete
                       </Button>
@@ -438,23 +438,16 @@ export default function ProfilePage() {
                       </div>
                       <div>
                         <Input
-                          name="address1"
-                          value={editedData.address1}
+                          name="address"
+                          value={editedData.address}
                           onChange={handleInputChange}
                           placeholder="Address Line 1"
-                          className={`border-gray-300 ${errors.address1 ? 'border-red-500' : ''}`}
+                          className={`border-gray-300 ${errors.address ? 'border-red-500' : ''}`}
                         />
-                        {errors.address1 && (
-                          <p className="text-red-500 text-sm mt-1">{errors.address1}</p>
+                        {errors.address && (
+                          <p className="text-red-500 text-sm mt-1">{errors.address}</p>
                         )}
                       </div>
-                      <Input
-                        name="address2"
-                        value={editedData.address2}
-                        onChange={handleInputChange}
-                        placeholder="Address Line 2"
-                        className="border-gray-300"
-                      />
                       <div className="grid grid-cols-2 gap-4">
                         <div>
                           <Input
@@ -536,15 +529,14 @@ export default function ProfilePage() {
                       <p className="leading-relaxed font-comicNeue">
                         <span className="font-semibold">Address:</span>{' '}
                         {customer.defaultAddress.address1}
-                        {customer.defaultAddress.address2 && `, ${customer.defaultAddress.address2}`}
                       </p>
-                      <p className='font-comicNeue'>
+                      <p className="font-comicNeue">
                         {customer.defaultAddress.city}, {customer.defaultAddress.province}{' '}
                         {customer.defaultAddress.zip}
                       </p>
-                      <p className='font-comicNeue'>{customer.defaultAddress.country}</p>
+                      <p className="font-comicNeue">{customer.defaultAddress.country}</p>
                       {customer.phone && (
-                        <p className='font-comicNeue'>
+                        <p className="font-comicNeue">
                           <span className="font-semibold">Phone No:</span> {customer.phone}
                         </p>
                       )}
@@ -552,159 +544,170 @@ export default function ProfilePage() {
                   )}
                 </div>
               ) : (
-                <div className="text-center py-16">
-                  <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
-                    <MapPin className="h-10 w-10 text-gray-400" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">No address saved</h3>
-                  <p className="text-gray-600 mb-6">Add your default address</p>
-                  <Button
-                    className="bg-gray-900 hover:bg-gray-800 rounded-full px-8"
-                    onClick={() => {
-                      setIsEditing(true);
-                      setErrors({});
-                    }}
-                  >
-                    Add Address
-                  </Button>
-                </div>
-              )}
-
-              {!customer.defaultAddress && isEditing && (
-                <div className="border-4 border-gray-900 rounded-2xl p-8 bg-white max-w-2xl">
-                  <h3 className="text-lg font-bold text-gray-900 mb-6">Add New Address</h3>
-                  <div className="space-y-4">
-                    <div className="grid grid-cols-2 gap-4">
-                      <div>
-                        <Input
-                          name="firstName"
-                          value={editedData.firstName}
-                          onChange={handleInputChange}
-                          placeholder="First Name"
-                          className={`border-gray-300 ${errors.firstName ? 'border-red-500' : ''}`}
-                        />
-                        {errors.firstName && (
-                          <p className="text-red-500 text-sm mt-1">{errors.firstName}</p>
+                <>
+                  {!isEditing ? (
+                    <div className="rounded-2xl p-8 bg-white border-r-4 border-b-4 border-r-[#323232] border-b-[#323232]">
+                      <h3 className="text-base font-bold text-[#626262] mb-6">Default Address</h3>
+                      <div className="space-y-2 text-gray-700 mb-8">
+                        <p className="font-normal font-bangers text-2xl text-gray-900">
+                          {customer.firstName} {customer.lastName}
+                        </p>
+                        <p className="font-comicNeue">
+                          <span className="font-semibold">Email:</span> {customer.email}
+                        </p>
+                        {customer.phone && (
+                          <p className="font-comicNeue">
+                            <span className="font-semibold">Phone:</span> {customer.phone}
+                          </p>
                         )}
                       </div>
-                      <div>
-                        <Input
-                          name="lastName"
-                          value={editedData.lastName}
-                          onChange={handleInputChange}
-                          placeholder="Last Name"
-                          className={`border-gray-300 ${errors.lastName ? 'border-red-500' : ''}`}
-                        />
-                        {errors.lastName && (
-                          <p className="text-red-500 text-sm mt-1">{errors.lastName}</p>
-                        )}
+                      <div className="text-center py-8">
+                        <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+                          <MapPin className="h-10 w-10 text-gray-400" />
+                        </div>
+                        <h3 className="text-lg font-semibold text-gray-900 mb-2">No address added</h3>
+                        <p className="text-gray-600 mb-6">Add your delivery address</p>
+                        <Button
+                          className="bg-gray-900 hover:bg-gray-800 rounded-full px-8"
+                          onClick={() => {
+                            setIsEditing(true);
+                            setErrors({});
+                          }}
+                        >
+                          Add Address
+                        </Button>
                       </div>
                     </div>
-                    <div>
-                      <Input
-                        name="address1"
-                        value={editedData.address1}
-                        onChange={handleInputChange}
-                        placeholder="Address Line 1"
-                        className={`border-gray-300 ${errors.address1 ? 'border-red-500' : ''}`}
-                      />
-                      {errors.address1 && (
-                        <p className="text-red-500 text-sm mt-1">{errors.address1}</p>
-                      )}
-                    </div>
-                    <Input
-                      name="address2"
-                      value={editedData.address2}
-                      onChange={handleInputChange}
-                      placeholder="Address Line 2"
-                      className="border-gray-300"
-                    />
-                    <div className="grid grid-cols-2 gap-4">
-                      <div>
-                        <Input
-                          name="city"
-                          value={editedData.city}
-                          onChange={handleInputChange}
-                          placeholder="City"
-                          className={`border-gray-300 ${errors.city ? 'border-red-500' : ''}`}
-                        />
-                        {errors.city && (
-                          <p className="text-red-500 text-sm mt-1">{errors.city}</p>
-                        )}
+                  ) : (
+                    <div className="rounded-2xl p-8 bg-white border-r-4 border-b-4 border-r-[#323232] border-b-[#323232]">
+                      <h3 className="text-lg font-bold text-gray-900 mb-6">Add New Address</h3>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <Input
+                              name="firstName"
+                              value={editedData.firstName}
+                              onChange={handleInputChange}
+                              placeholder="First Name"
+                              className={`border-gray-300 ${errors.firstName ? 'border-red-500' : ''}`}
+                            />
+                            {errors.firstName && (
+                              <p className="text-red-500 text-sm mt-1">{errors.firstName}</p>
+                            )}
+                          </div>
+                          <div>
+                            <Input
+                              name="lastName"
+                              value={editedData.lastName}
+                              onChange={handleInputChange}
+                              placeholder="Last Name"
+                              className={`border-gray-300 ${errors.lastName ? 'border-red-500' : ''}`}
+                            />
+                            {errors.lastName && (
+                              <p className="text-red-500 text-sm mt-1">{errors.lastName}</p>
+                            )}
+                          </div>
+                        </div>
+                        <div>
+                          <Input
+                            name="address"
+                            value={editedData.address}
+                            onChange={handleInputChange}
+                            placeholder="Address Line 1"
+                            className={`border-gray-300 ${errors.address ? 'border-red-500' : ''}`}
+                          />
+                          {errors.address && (
+                            <p className="text-red-500 text-sm mt-1">{errors.address}</p>
+                          )}
+                        </div>
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <Input
+                              name="city"
+                              value={editedData.city}
+                              onChange={handleInputChange}
+                              placeholder="City"
+                              className={`border-gray-300 ${errors.city ? 'border-red-500' : ''}`}
+                            />
+                            {errors.city && (
+                              <p className="text-red-500 text-sm mt-1">{errors.city}</p>
+                            )}
+                          </div>
+                          <div>
+                            <Input
+                              name="province"
+                              value={editedData.province}
+                              onChange={handleInputChange}
+                              placeholder="State/Province"
+                              className={`border-gray-300 ${errors.province ? 'border-red-500' : ''}`}
+                            />
+                            {errors.province && (
+                              <p className="text-red-500 text-sm mt-1">{errors.province}</p>
+                            )}
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <Input
+                              name="zip"
+                              value={editedData.zip}
+                              onChange={handleInputChange}
+                              placeholder="Postal Code"
+                              className={`border-gray-300 ${errors.zip ? 'border-red-500' : ''}`}
+                            />
+                            {errors.zip && (
+                              <p className="text-red-500 text-sm mt-1">{errors.zip}</p>
+                            )}
+                          </div>
+                          <div>
+                            <Input
+                              name="country"
+                              value={editedData.country}
+                              onChange={handleInputChange}
+                              placeholder="Country"
+                              className={`border-gray-300 ${errors.country ? 'border-red-500' : ''}`}
+                            />
+                            {errors.country && (
+                              <p className="text-red-500 text-sm mt-1">{errors.country}</p>
+                            )}
+                          </div>
+                        </div>
+                        <div>
+                          <Input
+                            name="phone"
+                            value={editedData.phone}
+                            onChange={handleInputChange}
+                            placeholder="Phone Number"
+                            type="tel"
+                            className={`border-gray-300 ${errors.phone ? 'border-red-500' : ''}`}
+                          />
+                          {errors.phone && (
+                            <p className="text-red-500 text-sm mt-1">{errors.phone}</p>
+                          )}
+                        </div>
+                        <div className="flex gap-4">
+                          <Button
+                            variant="outline"
+                            className="flex-1 border-gray-900 text-gray-900 hover:bg-gray-50 rounded-full"
+                            onClick={() => {
+                              setIsEditing(false);
+                              setErrors({});
+                            }}
+                          >
+                            Cancel
+                          </Button>
+                          <Button
+                            className="flex-1 bg-gray-900 hover:bg-gray-800 rounded-full"
+                            onClick={handleSave}
+                            disabled={isSaving}
+                          >
+                            {isSaving ? 'Saving...' : 'Save Address'}
+                          </Button>
+                        </div>
                       </div>
-                      <div>
-                        <Input
-                          name="province"
-                          value={editedData.province}
-                          onChange={handleInputChange}
-                          placeholder="State/Province"
-                          className={`border-gray-300 ${errors.province ? 'border-red-500' : ''}`}
-                        />
-                        {errors.province && (
-                          <p className="text-red-500 text-sm mt-1">{errors.province}</p>
-                        )}
-                      </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
-                      <div>
-                        <Input
-                          name="zip"
-                          value={editedData.zip}
-                          onChange={handleInputChange}
-                          placeholder="Postal Code"
-                          className={`border-gray-300 ${errors.zip ? 'border-red-500' : ''}`}
-                        />
-                        {errors.zip && (
-                          <p className="text-red-500 text-sm mt-1">{errors.zip}</p>
-                        )}
-                      </div>
-                      <div>
-                        <Input
-                          name="country"
-                          value={editedData.country}
-                          onChange={handleInputChange}
-                          placeholder="Country"
-                          className={`border-gray-300 ${errors.country ? 'border-red-500' : ''}`}
-                        />
-                        {errors.country && (
-                          <p className="text-red-500 text-sm mt-1">{errors.country}</p>
-                        )}
-                      </div>
-                    </div>
-                    <div>
-                      <Input
-                        name="phone"
-                        value={editedData.phone}
-                        onChange={handleInputChange}
-                        placeholder="Phone Number"
-                        type="tel"
-                        className={`border-gray-300 ${errors.phone ? 'border-red-500' : ''}`}
-                      />
-                      {errors.phone && (
-                        <p className="text-red-500 text-sm mt-1">{errors.phone}</p>
-                      )}
-                    </div>
-                    <div className="flex gap-4">
-                      <Button
-                        variant="outline"
-                        className="flex-1 border-gray-900 text-gray-900 hover:bg-gray-50 rounded-full"
-                        onClick={() => {
-                          setIsEditing(false);
-                          setErrors({});
-                        }}
-                      >
-                        Cancel
-                      </Button>
-                      <Button
-                        className="flex-1 bg-gray-900 hover:bg-gray-800 rounded-full"
-                        onClick={handleSave}
-                        disabled={isSaving}
-                      >
-                        {isSaving ? 'Saving...' : 'Save Address'}
-                      </Button>
-                    </div>
-                  </div>
-                </div>
+                  )}
+                </>
               )}
             </div>
           )}

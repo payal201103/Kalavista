@@ -239,3 +239,65 @@ export async function getAllProductHandles() {
     return [];
   }
 }
+
+/**
+ * Get all products with pagination support
+ */
+export async function getAllProductsPaginated({
+  pageSize = 20,
+  cursor,
+  direction = 'forward',
+  sortKey = { key: 'CREATED_AT', reverse: true },
+  query,
+  collectionHandle,
+}: {
+  pageSize?: number;
+  cursor?: string;
+  direction?: 'forward' | 'backward';
+  sortKey?: ProductSortKey;
+  query?: string;
+  collectionHandle?: string;
+} = {}) {
+  let queryString = query || '';
+  const targetCollection = collectionHandle || process.env.NEXT_PUBLIC_COLLECTION_HANDLE;
+
+  if (targetCollection) {
+    const collectionQuery = `collection:${targetCollection}`;
+    queryString = queryString ? `${queryString} AND ${collectionQuery}` : collectionQuery;
+  }
+
+  const variables: any = {
+    sortKey: sortKey.key,
+    reverse: sortKey.reverse,
+    query: queryString,
+  };
+
+  if (direction === 'forward') {
+    variables.first = pageSize;
+    if (cursor) variables.after = cursor;
+  } else {
+    variables.last = pageSize;
+    if (cursor) variables.before = cursor;
+  }
+
+  const result = await shopifyFetch<{
+    products: {
+      edges: Array<{ node: ShopifyProduct }>;
+      pageInfo: {
+        hasNextPage: boolean;
+        hasPreviousPage: boolean;
+        startCursor: string;
+        endCursor: string;
+      };
+    };
+  }>({
+    query: GET_PRODUCTS_QUERY,
+    variables,
+    tags: ['products'],
+  });
+
+  return {
+    products: result.data.products.edges.map(edge => edge.node),
+    pageInfo: result.data.products.pageInfo,
+  };
+}

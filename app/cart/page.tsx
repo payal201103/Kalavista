@@ -91,7 +91,7 @@ export default function CartPage() {
     ? parseFloat(cart.estimatedCost.totalTaxAmount.amount) 
     : 0;
   const currencyCode = cart?.estimatedCost.totalAmount.currencyCode || 'USD';
-  const giftWrappingCost = giftWrapping ? 120 : 0;
+  const giftWrappingCost = giftWrapping ? 70 : 0;
 
   return (
     <div className="px-3 md:px-4 py-6 md:py-8 min-h-[calc(100vh-200px)]">
@@ -299,7 +299,7 @@ export default function CartPage() {
                 className="mt-1 flex-shrink-0"
               />
               <label htmlFor="gift-wrapping" className="text-xs md:text-sm text-gray-700 flex-1">
-                <span className="font-medium">Gift Wrapping For Rs. 120.00,</span> please gift wrap all the products in this order.
+                <span className="font-medium">Gift Wrapping For Rs. 70.00,</span> please gift wrap all the products in this order.
               </label>
             </div>
 
@@ -330,7 +330,7 @@ export default function CartPage() {
                 {giftWrapping && (
                   <div className="flex justify-between">
                     <span>Gift Wrapping</span>
-                    <span>Rs. 120.00</span>
+                    <span>Rs. 70.00</span>
                   </div>
                 )}
                 
