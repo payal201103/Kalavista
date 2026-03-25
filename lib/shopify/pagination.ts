@@ -143,7 +143,7 @@ export const GET_COLLECTION_PRODUCTS_WITH_CURSOR_QUERY = `
                 }
               }
             }
-            variants(first: 250) {
+            variants(first: 20) {
               edges {
                 node {
                   id
